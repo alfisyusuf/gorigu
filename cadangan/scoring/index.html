@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengolah Nilai Ujian</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2433;--mu:#5d6b82;--bd:#dde3ee;--pr:#2457d6;--prt:#fff;--ok:#1a7f4b;--okb:#dff3e7;--wn:#9a6700;--wnb:#fff1cc;--er:#b42318;--erb:#fde4e1;--hv:#eef2fb}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#182030;--tx:#e8edf6;--mu:#9aa8c0;--bd:#2a3550;--pr:#6b97ff;--prt:#0b1220;--ok:#5ad08f;--okb:#17382a;--wn:#f0c45a;--wnb:#3b3115;--er:#ff8a7e;--erb:#43201c;--hv:#202a40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0}.sub{color:var(--mu);margin:2px 0 16px}
+.steps{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.st{flex:1;min-width:150px;padding:10px 14px;border-radius:12px;background:var(--card);border:2px solid var(--bd);color:var(--mu);font-weight:600;cursor:default}
+.st b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--bd);color:var(--tx);margin-right:8px;font-size:14px}
+.st.on{border-color:var(--pr);color:var(--tx)}.st.on b{background:var(--pr);color:var(--prt)}
+.st.done{cursor:pointer;color:var(--tx)}.st.done b{background:var(--ok);color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 4px}.hint{color:var(--mu);margin:0 0 14px;font-size:14px}
+.drop{border:2.5px dashed var(--bd);border-radius:14px;padding:36px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.over{border-color:var(--pr);background:var(--hv)}
+.drop .big{font-size:18px;font-weight:700}.drop small{color:var(--mu)}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;background:var(--pr);color:var(--prt);cursor:pointer}
+button.ghost{background:transparent;color:var(--pr);border:1.5px solid var(--pr)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{flex:1}
+.msg{padding:10px 14px;border-radius:10px;margin:8px 0;font-size:15px}
+.msg.ok{background:var(--okb);color:var(--ok)}.msg.wn{background:var(--wnb);color:var(--wn)}.msg.er{background:var(--erb);color:var(--er)}
+input,select{font:inherit;padding:7px 9px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx)}
+input[type=number]{width:80px}
+.grid{max-height:420px;overflow:auto;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--bd);font-size:15px}
+th{position:sticky;top:0;background:var(--card);z-index:1;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.03em}
+th.s{cursor:pointer}th.s:hover{color:var(--pr)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.cl:hover{background:var(--hv);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kp{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px}.kp span{color:var(--mu);font-size:13px}.kp div{font-size:26px;font-weight:700}
+.chip{display:inline-grid;place-items:center;min-width:30px;height:30px;margin:2px;border-radius:8px;font-size:13px;font-weight:700}
+.chip.full{background:var(--okb);color:var(--ok)}.chip.part{background:var(--wnb);color:var(--wn)}.chip.zero{background:var(--erb);color:var(--er)}
+.low{color:var(--er);font-weight:700}
+.bar{height:10px;border-radius:5px;background:var(--bd);min-width:90px}.bar i{display:block;height:100%;border-radius:5px;background:var(--pr)}
+.bar i.h{background:var(--er)}
+.hide{display:none!important}
+details summary{cursor:pointer;font-weight:600}
+@media print{body{background:#fff;color:#000}.steps,.noprint,button,.drop{display:none!important}.card{border:0;padding:0}.grid{max-height:none;overflow:visible}th{position:static}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📊 Pengolah Nilai Ujian</h1>
+<p class="sub">Unggah hasil unduhan LMS (Excel), nilai dihitung otomatis dengan penskoran sebagian. Data tetap di komputer Anda.</p>
+
+<div class="steps" id="steps">
+<div class="st on" data-s="1"><b>1</b>Unggah Excel</div>
+<div class="st" data-s="2"><b>2</b>Kunci &amp; Aturan</div>
+<div class="st" data-s="3"><b>3</b>Hasil</div>
+</div>
+
+<section id="p1" class="card">
+<h2>Langkah 1 — Unggah file hasil LMS</h2>
+<p class="hint">Boleh banyak file sekaligus (satu file per kelas). Format .xlsx seperti yang diunduh dari LMS.</p>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Pilih file Excel">
+<div class="big">📂 Tarik file ke sini, atau klik untuk memilih</div>
+<small>Contoh: Mission_Physics_XII_..._jawaban.xlsx</small>
+</div>
+<input type="file" id="fi" accept=".xlsx" multiple class="hide">
+<div id="flist"></div>
+<div class="row" style="margin-top:12px"><span class="sp"></span><button id="to2" disabled>Lanjut: Cek Kunci →</button></div>
+</section>
+
+<section id="p2" class="card hide">
+<h2>Langkah 2 — Periksa kunci &amp; aturan skor</h2>
+<p class="hint">Kunci dibaca otomatis dari file. Periksa saja; ubah bila perlu. Aturan bawaan mengikuti rubrik: PG benar = 1 · MCMA: semua benar = skor penuh, sebagian benar tanpa pilihan salah = sebanding, ada pilihan salah = 0 · Benar/Salah: semua benar = penuh, kurang satu = setengah.</p>
+<div id="kmsg"></div>
+<div class="row" style="margin-bottom:12px">
+<label>KKM <input type="number" id="kkm" value="75" min="0" max="100"></label>
+<span class="sp"></span>
+<button class="ghost" id="saveP">💾 Simpan aturan</button>
+<button class="ghost" id="loadP">📥 Buka aturan</button>
+<input type="file" id="pf" accept=".json" class="hide">
+</div>
+<details style="margin-bottom:12px"><summary>Atur jenis &amp; skor untuk satu rentang soal sekaligus</summary>
+<div class="row" style="margin-top:10px">
+Soal <input type="number" id="rf" value="1" min="1"> sampai <input type="number" id="rt" value="30" min="1">
+<select id="rty"><option value="pg">Pilihan Ganda</option><option value="mcma">PG Kompleks (MCMA)</option><option value="bs">Benar/Salah</option></select>
+Skor/soal <input type="number" id="rp" value="1" min="0" step="0.5">
+<button class="ghost" id="rap">Terapkan</button></div></details>
+<div class="grid"><table><thead><tr><th>No</th><th>Jenis</th><th>Kunci</th><th>Skor</th></tr></thead><tbody id="kb"></tbody></table></div>
+<p class="hint" style="margin-top:8px">Penulisan kunci: PG <code>c</code> · MCMA <code>a,e</code> (urutan bebas) · Benar/Salah <code>b,s,b</code> (b = benar, s = salah, sesuai urutan pernyataan).</p>
+<div class="row"><b id="mx"></b><span class="sp"></span><button id="to3">Hitung Nilai →</button></div>
+</section>
+
+<section id="p3" class="hide">
+<div class="card noprint row">
+<b>Hasil Penilaian</b><span class="sp"></span>
+<label>Kelas <select id="cf"></select></label>
+<button class="ghost" id="csv">⬇ Unduh Excel (CSV)</button>
+<button class="ghost" id="prt">🖨 Cetak</button>
+</div>
+<div class="cards" id="kpi"></div>
+<div id="bmsg"></div>
+<div class="card"><h2>Nilai per siswa</h2><p class="hint noprint">Klik judul kolom untuk mengurutkan. Klik nama siswa untuk melihat rincian tiap soal (hijau = benar penuh, kuning = sebagian, merah = nol).</p>
+<div class="grid"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></div>
+<div class="card"><h2>Analisis butir soal</h2><p class="hint">Persentase siswa yang menjawab benar penuh. Merah = di bawah 30% (soal sulit atau kunci perlu dicek).</p>
+<div class="grid"><table><thead><tr><th>No</th><th>Jenis</th><th>Kunci</th><th>% benar</th><th></th><th>Jawaban terbanyak</th></tr></thead><tbody id="ib"></tbody></table></div></div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TL={pg:'PG',mcma:'MCMA',bs:'B/S'};
+let files=[],items=[],res=[],sortK='nilai',sortD=-1,open=null;
+
+/* ---------- baca xlsx tanpa library ---------- */
+async function inflate(u){const s=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+async function unzip(buf){const v=new DataView(buf),u=new Uint8Array(buf);let e=-1;
+for(let i=buf.byteLength-22;i>=0;i--)if(v.getUint32(i,true)===0x06054b50){e=i;break}
+if(e<0)throw Error('bukan xlsx');const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);const o={};
+for(let i=0;i<n;i++){const nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true);
+o[new TextDecoder().decode(u.subarray(p+46,p+46+nl))]={m:v.getUint16(p+10,true),cs:v.getUint32(p+20,true),lo:v.getUint32(p+42,true)};p+=46+nl+xl+cl}
+return{names:Object.keys(o),get:async nm=>{const f=o[nm];if(!f)return null;const a=f.lo+30+v.getUint16(f.lo+26,true)+v.getUint16(f.lo+28,true);
+const d=u.subarray(a,a+f.cs);return new TextDecoder().decode(f.m===0?d:await inflate(d))}}}
+async function readXlsx(buf){const z=await unzip(buf),dom=t=>new DOMParser().parseFromString(t,'application/xml');let ss=[];
+const sst=await z.get('xl/sharedStrings.xml');
+if(sst)ss=[...dom(sst).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join(''));
+const sh=z.names.filter(n=>/^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a,b)=>parseInt(a.match(/\d+/g).pop())-parseInt(b.match(/\d+/g).pop()))[0];
+if(!sh)throw Error('lembar tidak ditemukan');const rows=[];
+for(const c of dom(await z.get(sh)).getElementsByTagName('c')){const r=c.getAttribute('r'),t=c.getAttribute('t'),
+col=[...r.match(/[A-Z]+/)[0]].reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1,row=parseInt(r.match(/\d+/)[0])-1,vv=c.getElementsByTagName('v')[0];let val='';
+if(t==='s')val=vv?ss[+vv.textContent]:'';else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(vv)val=vv.textContent;
+(rows[row]=rows[row]||[])[col]=val}return rows}
+
+function parseSheet(rows,fname){
+const hi=rows.findIndex(r=>r&&String(r[0]).trim()==='No'&&r.some(c=>/^No\s*\d+$/i.test(String(c).trim())));
+if(hi<0)throw Error('kolom "No 1, No 2, ..." tidak ditemukan. Pastikan ini file hasil unduhan LMS.');
+const cols=[];rows[hi].forEach((c,i)=>{if(/^No\s*\d+$/i.test(String(c).trim()))cols.push(i)});
+const meta={};for(let i=0;i<hi;i++){const r=rows[i];if(r&&r[0])meta[String(r[0]).trim()]=r[1]}
+let key=cols.map(()=>'');const stu=[];
+for(let i=hi+1;i<rows.length;i++){const r=rows[i];if(!r)continue;
+if(r.some(c=>/KUNCI/i.test(String(c)))){key=cols.map(c=>r[c]||'');continue}
+if(!r[1])continue;stu.push({name:String(r[1]).trim(),status:String(r[2]||''),ans:cols.map(c=>r[c]==null?'':String(r[c]))})}
+return{fname,kelas:meta['Kelas / Rombel']||fname,judul:meta['Misi / Judul']||'',key,stu}}
+
+/* ---------- penskoran ---------- */
+const parts=x=>String(x==null?'':x).split(',').map(s=>s.trim().toLowerCase());
+const setOf=x=>[...new Set(parts(x).filter(p=>p&&p!=='-'))];
+function scoreItem(it,a){const mx=+it.pts||0;
+if(it.type==='pg'){const x=String(a).trim().toLowerCase();return x&&x===String(it.key).trim().toLowerCase()?{s:mx,st:'full'}:{s:0,st:'zero'}}
+if(it.type==='mcma'){const k=setOf(it.key),g=setOf(a);if(!g.length||!k.length)return{s:0,st:'zero'};
+if(g.some(x=>!k.includes(x)))return{s:0,st:'zero'};const r=g.length;
+return r===k.length?{s:mx,st:'full'}:{s:Math.round(mx*r/k.length*100)/100,st:'part'}}
+const k=parts(it.key),g=parts(a);let n=0;k.forEach((x,i)=>{if(g[i]===x)n++});
+if(n===k.length&&k.length)return{s:mx,st:'full'};if(n===k.length-1&&k.length>1)return{s:Math.round(mx/2*100)/100,st:'part'};return{s:0,st:'zero'}}
+const maxTot=()=>items.reduce((a,b)=>a+(+b.pts||0),0);
+function autoItems(key){return key.map(k=>{const p=parts(k);let t='pg';if(String(k).includes(',')){t=p.every(x=>x==='b'||x==='s')?'bs':'mcma'}return{key:String(k),type:t,pts:t==='pg'?1:2}})}
+
+/* ---------- langkah 1 ---------- */
+const drop=$('#drop'),fi=$('#fi');
+drop.onclick=()=>fi.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files)};
+fi.onchange=()=>{addFiles(fi.files);fi.value=''};
+async function addFiles(fl){for(const f of fl){
+if(!/\.xlsx$/i.test(f.name)){files.push({err:'Bukan file .xlsx',fname:f.name});continue}
+try{files.push(parseSheet(await readXlsx(await f.arrayBuffer()),f.name))}catch(e){files.push({err:e.message,fname:f.name})}}
+renderFiles()}
+function renderFiles(){const L=$('#flist');L.innerHTML=files.map((f,i)=>{
+if(f.err)return`<div class="msg er">❌ <b>${esc(f.fname)}</b> — ${esc(f.err)} <a href="#" data-d="${i}">hapus</a></div>`;
+const sel=f.stu.filter(s=>/selesai/i.test(s.status)).length,bl=f.stu.length-sel;
+return`<div class="msg ok">✅ <b>${esc(f.kelas)}</b> — ${sel} siswa selesai${bl?`, ${bl} belum mulai (tidak dinilai)`:''}, ${f.key.length} soal <a href="#" data-d="${i}">hapus</a></div>`}).join('');
+L.querySelectorAll('[data-d]').forEach(a=>a.onclick=e=>{e.preventDefault();files.splice(+a.dataset.d,1);renderFiles()});
+$('#to2').disabled=!files.some(f=>!f.err)}
+$('#to2').onclick=()=>{const ok=files.filter(f=>!f.err);if(!ok.length)return;
+const n=ok[0].key.length;if(items.length!==n)items=autoItems(ok[0].key);
+const msgs=[];ok.forEach(f=>{if(f.key.length!==n)msgs.push(`<div class="msg er">⚠️ ${esc(f.kelas)}: jumlah soal (${f.key.length}) berbeda dengan file pertama (${n}).</div>`);
+else if(f.key.some((k,i)=>String(k).trim().toLowerCase()!==String(ok[0].key[i]).trim().toLowerCase()))msgs.push(`<div class="msg wn">⚠️ ${esc(f.kelas)}: kunci di file ini berbeda dengan file pertama. Yang dipakai adalah kunci di layar ini.</div>`)});
+if(items.some(i=>!i.key))msgs.push(`<div class="msg wn">⚠️ Ada soal tanpa kunci. Lengkapi di tabel di bawah.</div>`);
+$('#kmsg').innerHTML=msgs.join('')||`<div class="msg ok">✅ Kunci terbaca dari file (${n} soal).</div>`;
+renderKey();go(2)};
+
+/* ---------- langkah 2 ---------- */
+function renderKey(){$('#kb').innerHTML=items.map((it,i)=>`<tr><td><b>${i+1}</b></td>
+<td><select data-i="${i}" data-f="type">${Object.entries({pg:'Pilihan Ganda',mcma:'PG Kompleks (MCMA)',bs:'Benar/Salah'}).map(([v,l])=>`<option value="${v}"${it.type===v?' selected':''}>${l}</option>`).join('')}</select></td>
+<td><input data-i="${i}" data-f="key" value="${esc(it.key)}" size="10"></td>
+<td><input type="number" data-i="${i}" data-f="pts" value="${it.pts}" min="0" step="0.5"></td></tr>`).join('');
+$('#kb').querySelectorAll('[data-i]').forEach(el=>el.oninput=el.onchange=()=>{items[+el.dataset.i][el.dataset.f]=el.value;mx()});mx()}
+function mx(){$('#mx').textContent='Skor maksimum: '+maxTot()}
+$('#rap').onclick=()=>{const a=+$('#rf').value,b=+$('#rt').value;for(let i=a;i<=b&&i<=items.length;i++){items[i-1].type=$('#rty').value;items[i-1].pts=+$('#rp').value}renderKey()};
+$('#saveP').onclick=()=>dl(JSON.stringify({items,kkm:+$('#kkm').value},null,1),'aturan-penilaian.json','application/json');
+$('#loadP').onclick=()=>$('#pf').click();
+$('#pf').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(Array.isArray(j.items)){items=j.items;$('#kkm').value=j.kkm||75;renderKey();$('#kmsg').innerHTML='<div class="msg ok">✅ Aturan dibuka.</div>'}}catch(x){$('#kmsg').innerHTML='<div class="msg er">❌ File aturan tidak valid.</div>'}e.target.value=''};
+
+/* ---------- hitung ---------- */
+$('#to3').onclick=()=>{if(items.some(i=>!String(i.key).trim())){$('#kmsg').innerHTML='<div class="msg er">❌ Masih ada soal tanpa kunci. Lengkapi dulu.</div>';return}
+res=[];const warn=[],belum=[];
+files.filter(f=>!f.err).forEach(f=>f.stu.forEach(s=>{
+if(!/selesai/i.test(s.status)){belum.push(s.name+' ('+f.kelas+')');return}
+const det=items.map((it,i)=>{const a=s.ans[i]==null?'':s.ans[i];const r=scoreItem(it,a);
+if(it.type==='bs'){const g=parts(a);if(g.length&&g.some(x=>!x))warn.push(`${s.name} no ${i+1}: ada pernyataan kosong ("${a}")`)}
+return{a,...r}});
+const by={};items.forEach((it,i)=>by[it.type]=(by[it.type]||0)+det[i].s);
+const tot=det.reduce((a,b)=>a+b.s,0),m=maxTot();
+res.push({name:s.name,kelas:f.kelas,det,by,tot:Math.round(tot*100)/100,nilai:m?Math.round(tot/m*1000)/10:0})}));
+const cs=[...new Set(res.map(r=>r.kelas))];$('#cf').innerHTML='<option value="">Semua kelas</option>'+cs.map(c=>`<option>${esc(c)}</option>`).join('');
+let b='';if(belum.length)b+=`<div class="msg wn">ℹ️ ${belum.length} siswa berstatus Belum Mulai tidak dimasukkan: ${esc(belum.join('; '))}</div>`;
+if(warn.length)b+=`<div class="msg wn">⚠️ Perlu dicek guru: ${esc(warn.join('; '))}. Pernyataan kosong dinilai salah.</div>`;
+$('#bmsg').innerHTML=b;open=null;renderRes();go(3)};
+$('#cf').onchange=()=>{open=null;renderRes()};
+
+/* ---------- hasil ---------- */
+const cur=()=>res.filter(r=>!$('#cf').value||r.kelas===$('#cf').value);
+const f1=n=>(Math.round(n*10)/10).toString().replace('.',',');
+function renderRes(){const d=cur(),kkm=+$('#kkm').value,ns=d.map(r=>r.nilai);
+const avg=ns.length?ns.reduce((a,b)=>a+b,0)/ns.length:0;
+$('#kpi').innerHTML=[['Siswa dinilai',d.length],['Rata-rata',f1(avg)],['Tertinggi',ns.length?f1(Math.max(...ns)):'-'],['Terendah',ns.length?f1(Math.min(...ns)):'-'],['Di bawah KKM '+kkm,ns.filter(n=>n<kkm).length]].map(([l,v])=>`<div class="kp"><span>${l}</span><div>${v}</div></div>`).join('');
+const types=[...new Set(items.map(i=>i.type))],ty=t=>items.filter(i=>i.type===t).reduce((a,b)=>a+(+b.pts||0),0);
+const cols=[['name','Nama'],['kelas','Kelas'],...types.map(t=>['by.'+t,TL[t]+' (maks '+ty(t)+')']),['tot','Total (maks '+maxTot()+')'],['nilai','Nilai']];
+$('#th').innerHTML='<tr><th>#</th>'+cols.map(([k,l],i)=>`<th class="s${i>1?' n':''}" data-k="${k}">${l}${sortK===k?(sortD>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+$('#th').querySelectorAll('[data-k]').forEach(h=>h.onclick=()=>{const k=h.dataset.k;sortD=sortK===k?-sortD:(k==='name'||k==='kelas'?1:-1);sortK=k;renderRes()});
+const gv=(r,k)=>k.startsWith('by.')?(r.by[k.slice(3)]||0):r[k];
+d.sort((a,b)=>{const x=gv(a,sortK),y=gv(b,sortK);return(typeof x==='string'?x.localeCompare(y):x-y)*sortD});
+$('#tb').innerHTML=d.map((r,i)=>`<tr class="cl" data-r="${i}"><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.kelas)}</td>${types.map(t=>`<td class="n">${f1(r.by[t]||0)}</td>`).join('')}<td class="n">${f1(r.tot)}</td><td class="n${r.nilai<kkm?' low':''}"><b>${f1(r.nilai)}</b></td></tr>`
++(open===r.name+r.kelas?`<tr><td colspan="${5+types.length}">${r.det.map((x,j)=>`<span class="chip ${x.st}" title="Soal ${j+1} | Jawaban: ${esc(x.a||'-')} | Kunci: ${esc(items[j].key)} | Skor ${f1(x.s)}">${j+1}</span>`).join('')}</td></tr>`:'')).join('');
+$('#tb').querySelectorAll('[data-r]').forEach(tr=>tr.onclick=()=>{const r=d[+tr.dataset.r],k=r.name+r.kelas;open=open===k?null:k;renderRes()});
+const iw=items.map((it,i)=>{let ok=0;const c={};d.forEach(r=>{if(r.det[i].st==='full')ok++;const a=(r.det[i].a||'-');c[a]=(c[a]||0)+1});
+const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([a,n])=>`${esc(a)} (${n})`).join(' · ');const p=d.length?ok/d.length*100:0;
+return`<tr><td><b>${i+1}</b></td><td>${TL[it.type]}</td><td>${esc(it.key)}</td><td class="n${p<30?' low':''}">${Math.round(p)}%</td><td><div class="bar"><i class="${p<30?'h':''}" style="width:${p}%"></i></div></td><td>${top}</td></tr>`}).join('');
+$('#ib').innerHTML=iw}
+
+/* ---------- ekspor ---------- */
+function dl(txt,name,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#csv').onclick=()=>{const d=cur(),types=[...new Set(items.map(i=>i.type))];const q=v=>'"'+String(v).replace(/"/g,'""')+'"',n=v=>String(v).replace('.',',');
+const h=['No','Nama','Kelas',...types.map(t=>'Skor '+TL[t]),'Total','Nilai',...items.map((_,i)=>'No '+(i+1))];
+const L=[h.map(q).join(';')];d.forEach((r,i)=>L.push([i+1,q(r.name),q(r.kelas),...types.map(t=>n(r.by[t]||0)),n(r.tot),n(r.nilai),...r.det.map(x=>n(x.s))].join(';')));
+dl('\ufeff'+L.join('\r\n'),'rekap-nilai.csv','text/csv;charset=utf-8')};
+$('#prt').onclick=()=>window.print();
+
+/* ---------- navigasi ---------- */
+function go(n){[1,2,3].forEach(i=>{$('#p'+i).classList.toggle('hide',i!==n);const s=document.querySelector(`.st[data-s="${i}"]`);s.className='st'+(i===n?' on':(i<n?' done':''))});window.scrollTo(0,0)}
+document.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(s.classList.contains('done'))go(+s.dataset.s)});
+</script>
+</body>
+</html>
