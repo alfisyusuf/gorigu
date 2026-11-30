@@ -74,7 +74,7 @@ details summary{cursor:pointer;font-weight:600}
 
 <section id="p2" class="card hide">
 <h2>Langkah 2 — Periksa kunci &amp; aturan skor</h2>
-<p class="hint">Kunci dibaca otomatis dari file. Periksa saja; ubah bila perlu. Aturan bawaan mengikuti rubrik: PG benar = 1 · MCMA: semua benar = skor penuh, sebagian benar tanpa pilihan salah = sebanding, ada pilihan salah = 0 · Benar/Salah: semua benar = penuh, kurang satu = setengah.</p>
+<p class="hint">Kunci dibaca otomatis dari file. Periksa saja; ubah bila perlu. Aturan bawaan mengikuti rubrik: PG benar = 1 · MCMA: semua benar = skor penuh, sebagian benar tanpa pilihan salah = sebanding, ada pilihan salah = 0 · Benar/Salah: 3 poin per soal, tiap pernyataan benar bernilai sama (1 poin).</p>
 <div id="kmsg"></div>
 <div class="row" style="margin-bottom:12px">
 <label>KKM <input type="number" id="kkm" value="75" min="0" max="100"></label>
@@ -155,9 +155,9 @@ if(it.type==='mcma'){const k=setOf(it.key),g=setOf(a);if(!g.length||!k.length)re
 if(g.some(x=>!k.includes(x)))return{s:0,st:'zero'};const r=g.length;
 return r===k.length?{s:mx,st:'full'}:{s:Math.round(mx*r/k.length*100)/100,st:'part'}}
 const k=parts(it.key),g=parts(a);let n=0;k.forEach((x,i)=>{if(g[i]===x)n++});
-if(n===k.length&&k.length)return{s:mx,st:'full'};if(n===k.length-1&&k.length>1)return{s:Math.round(mx/2*100)/100,st:'part'};return{s:0,st:'zero'}}
+if(!k.length)return{s:0,st:'zero'};return{s:Math.round(mx*n/k.length*100)/100,st:n===k.length?'full':(n>0?'part':'zero')}}
 const maxTot=()=>items.reduce((a,b)=>a+(+b.pts||0),0);
-function autoItems(key){return key.map(k=>{const p=parts(k);let t='pg';if(String(k).includes(',')){t=p.every(x=>x==='b'||x==='s')?'bs':'mcma'}return{key:String(k),type:t,pts:t==='pg'?1:2}})}
+function autoItems(key){return key.map(k=>{const p=parts(k);let t='pg';if(String(k).includes(',')){t=p.every(x=>x==='b'||x==='s')?'bs':'mcma'}return{key:String(k),type:t,pts:t==='pg'?1:(t==='bs'?3:2)}})}
 
 /* ---------- langkah 1 ---------- */
 const drop=$('#drop'),fi=$('#fi');
