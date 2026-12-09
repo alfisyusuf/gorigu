@@ -1928,36 +1928,38 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 function at(P,d){let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m].d<=d)lo=m;else hi=m}
  const a=P[lo],b=P[hi],k=b.d>a.d?Math.min(1,Math.max(0,(d-a.d)/(b.d-a.d))):0;
- return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,e:a.e+(b.e-a.e)*k}}
+ return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,e:a.e+(b.e-a.e)*k,v:a.v+(b.v-a.v)*k,h:a.h+(b.h-a.h)*k,c:a.c+(b.c-a.c)*k}}
 
 function load(txt){
  const doc=new DOMParser().parseFromString(txt,'text/xml');
  const g=(e,n)=>{const x=e.getElementsByTagName(n)[0];return x?x.textContent:null};
+ const ext=(e,ns)=>{for(const n of ns){const x=e.getElementsByTagNameNS('*',n)[0];if(x&&x.textContent.trim()!==''&&isFinite(+x.textContent))return +x.textContent}return NaN};
  const raw=[...doc.querySelectorAll('trkpt,rtept')].map(e=>({lat:+e.getAttribute('lat'),lon:+e.getAttribute('lon'),
-  e:g(e,'ele')==null?NaN:+g(e,'ele'),t:g(e,'time')==null?NaN:Date.parse(g(e,'time'))/1000})).filter(p=>isFinite(p.lat)&&isFinite(p.lon));
+  e:g(e,'ele')==null?NaN:+g(e,'ele'),t:g(e,'time')==null?NaN:Date.parse(g(e,'time'))/1000,h:ext(e,['hr','heartrate','heart_rate']),c:ext(e,['cad','cadence'])})).filter(p=>isFinite(p.lat)&&isFinite(p.lon));
  if(raw.length<10)throw Error('Titik GPS terlalu sedikit, atau ini bukan file GPX.');
- const hasT=raw.every(p=>isFinite(p.t)),hasE=raw.filter(p=>isFinite(p.e)).length>raw.length*.9;
+ const hasT=raw.every(p=>isFinite(p.t)),hasE=raw.filter(p=>isFinite(p.e)).length>raw.length*.9,hasH=hasT&&raw.filter(p=>p.h>0).length>raw.length*.5,hasC=hasT&&raw.filter(p=>p.c>=0).length>raw.length*.5;
  const la=raw.reduce((a,p)=>a+p.lat,0)/raw.length,lo=raw[0].lon,kx=Math.cos(la*Math.PI/180)*111320;
- let P=[],last=null,le=raw.find(p=>isFinite(p.e));le=le?le.e:0;
+ let P=[],last=null,le=raw.find(p=>isFinite(p.e));le=le?le.e:0;const f1=raw.find(p=>p.h>0),f2=raw.find(p=>p.c>=0);let lh=f1?f1.h:0,lc=f2?f2.c:0;
  for(const r of raw){
-  if(isFinite(r.e))le=r.e;
-  const p={x:(r.lon-lo)*kx,y:-(r.lat-la)*110540,e:le,t:r.t};
+  if(isFinite(r.e))le=r.e;if(r.h>0)lh=r.h;if(r.c>=0)lc=r.c;
+  const p={x:(r.lon-lo)*kx,y:-(r.lat-la)*110540,e:le,h:lh,c:lc,t:r.t};
   if(last){const dd=Math.hypot(p.x-last.x,p.y-last.y);
    if(hasT){const dt=p.t-last.t;if(dt<=0||dd/dt>50)continue}else if(dd>1000)continue}
   P.push(p);last=p}
  if(P.length<10)throw Error('Data GPS tidak terbaca dengan benar.');
- P=P.map((p,i)=>{const a=Math.max(0,i-2),b=Math.min(P.length-1,i+2),n=b-a+1;let x=0,y=0,e=0;
-  for(let j=a;j<=b;j++){x+=P[j].x;y+=P[j].y;e+=P[j].e}return{x:x/n,y:y/n,e:e/n,t:p.t}});
+ P=P.map((p,i)=>{const a=Math.max(0,i-2),b=Math.min(P.length-1,i+2),n=b-a+1;let x=0,y=0,e=0,hh=0,cc=0;
+  for(let j=a;j<=b;j++){x+=P[j].x;y+=P[j].y;e+=P[j].e;hh+=P[j].h;cc+=P[j].c}return{x:x/n,y:y/n,e:e/n,h:hh/n,c:cc/n,t:p.t}});
  P[0].d=0;for(let i=1;i<P.length;i++)P[i].d=P[i-1].d+Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);
  const total=P[P.length-1].d;
  if(total<200)throw Error('Rute terlalu pendek.');
- const st={total,hasT,hasE};
+ const st={total,hasT,hasE,hasH,hasC};
  if(hasT){let mt=0,md=0;
   for(let i=1;i<P.length;i++){const dt=P[i].t-P[i-1].t,dd=P[i].d-P[i-1].d;if(dt>0&&dd/dt>=.8){mt+=dt;md+=dd}}
-  let j=0,mx=0;
-  for(let i=0;i<P.length;i++){if(j<i)j=i;while(j<P.length-1&&P[j].t-P[i].t<8)j++;
-   const dt=P[j].t-P[i].t;if(dt>=8)mx=Math.max(mx,(P[j].d-P[i].d)/dt)}
-  st.mt=mt;st.avg=mt>0?md/mt*3.6:0;st.max=mx*3.6;
+  let lo=0,hi=0,mx=0,mi=0;
+  for(let i=0;i<P.length;i++){while(P[lo].t<P[i].t-3)lo++;if(hi<i)hi=i;while(hi<P.length-1&&P[hi+1].t<=P[i].t+3)hi++;
+   const dt=P[hi].t-P[lo].t;P[i].v=dt>0?(P[hi].d-P[lo].d)/dt*3.6:0;if(dt>=3&&P[i].v>mx){mx=P[i].v;mi=i}}
+  st.mt=mt;st.avg=mt>0?md/mt*3.6:0;st.max=mx;st.maxD=P[mi].d;
+  if(hasH)st.hr=P.reduce((a,p)=>a+p.h,0)/P.length;
   const h=new Date(raw[0].t*1000).getHours();
   D_h=h;st.date=new Date(raw[0].t*1000).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
  if(hasE){let gn=0;for(let i=1;i<P.length;i++){const z=P[i].e-P[i-1].e;if(z>0)gn+=z}st.gain=gn}
@@ -1970,14 +1972,27 @@ function buildRoute(){
  const mn=a=>Math.min(...a),mx=a=>Math.max(...a);
  const x0=mn(R.x),x1=mx(R.x),y0=mn(R.y),y1=mx(R.y);
  R.cx=(x0+x1)/2;R.cy=(y0+y1)/2;R.fit=Math.min(900/Math.max(x1-x0,1),800/Math.max(y1-y0,1));
- R.emin=mn(R.e);R.emax=mx(R.e);D.R=R;
+ R.emin=mn(R.e);R.emax=mx(R.e);R.d0=tr;R.dl=st.total-2*tr;D.R=R;plan();
 }
 
+function plan(){
+ const st=D.st,tr=priv&&st.total>2000?300:0,um=st.hasT?(st.maxD-tr)/(st.total-2*tr):-1,M=400,cum=[0];
+ const ok=um>.03&&um<.97,sg=.015,amp=ok?1/(dur*sg*1.7725):0;
+ for(let i=1;i<M;i++){const a=(i-.5)/(M-1);cum.push(cum[i-1]+(1+amp*Math.exp(-(((a-um)/sg)**2)))/(M-1))}
+ const W={cum,E:cum[M-1],A:dur*cum[M-1],tp:-1e9};D.W=W;
+ if(ok)for(let q=0;q<=1000;q++){if(uAt(q/1000)>=um){W.tp=.5+q/1000*(W.A-.5);break}}
+}
+function uAt(tau){const W=D.W,c=(tau*.6+sm(tau)*.4)*W.E,cm=W.cum;let lo=0,hi=cm.length-1;
+ while(hi-lo>1){const m=(lo+hi)>>1;if(cm[m]<=c)lo=m;else hi=m}
+ const k=cm[hi]>cm[lo]?(c-cm[lo])/(cm[hi]-cm[lo]):0;return Math.min(1,(lo+k)/(cm.length-1))}
+function live(dh,total){const P=D.P,sp=total/P.length,o={v:0,h:0,c:0};
+ for(let k=-4;k<=4;k++){const q=at(P,Math.min(total,Math.max(0,dh+k*sp)));o.v+=q.v;o.h+=q.h;o.c+=q.c}
+ o.v/=9;o.h/=9;o.c/=9;return o}
 function draw(ctx,S,t){
  const s=ST[style],R=D.R,st=D.st,N=R.x.length;
  ctx.setTransform(S,0,0,S,0,0);ctx.globalAlpha=1;
  ctx.fillStyle=s.bg;ctx.fillRect(0,0,W0,H0);
- const rw=Math.min(1,Math.max(0,(t-.5)/(dur-.5))),u=rw*.6+sm(rw)*.4;
+ const A=D.W.A,rw=Math.min(1,Math.max(0,(t-.5)/(A-.5))),u=uAt(rw);
  const fi=u*(N-1),i0=Math.floor(fi),i1=Math.min(N-1,i0+1),k=fi-i0;
  const hx=R.x[i0]+(R.x[i1]-R.x[i0])*k,hy=R.y[i0]+(R.y[i1]-R.y[i0])*k;
  let fx=0,fy=0;
@@ -2002,6 +2017,8 @@ function draw(ctx,S,t){
  ctx.lineWidth=s.lw;ctx.stroke(pr);
  ctx.fillStyle=s.ac;ctx.beginPath();ctx.arc(X(hx),Y(hy),s.lw*2.2,0,7);ctx.fill();
  ctx.globalAlpha=.4;ctx.lineWidth=4;ctx.beginPath();ctx.arc(X(hx),Y(hy),s.lw*4.2,0,7);ctx.stroke();ctx.globalAlpha=1;
+ const se=t-D.W.tp;
+ if(se>=0&&se<2.4){for(let r=0;r<3;r++){const ph=(se*.8+r/3)%1;ctx.globalAlpha=(1-ph)*.75*Math.min(1,(2.4-se)/.6);ctx.lineWidth=5;ctx.beginPath();ctx.arc(X(hx),Y(hy),s.lw*2.5+ph*110,0,7);ctx.stroke()}ctx.globalAlpha=1}
  // gradients
  let g=ctx.createLinearGradient(0,0,0,520);g.addColorStop(0,s.bg);g.addColorStop(.5,s.bg);g.addColorStop(1,s.bg+'00');
  ctx.fillStyle=g;ctx.fillRect(0,0,W0,520);
@@ -2023,20 +2040,37 @@ function draw(ctx,S,t){
  const num=fk(st.total/1000*u);
  F(s.nw,200,-4);ctx.fillStyle=s.ink;ctx.fillText(num,90,1500);
  const w=ctx.measureText(num).width;F(600,54,0);ctx.fillStyle=s.dim;ctx.fillText('km',90+w+18,1500);
- const it=[];
- if(st.hasT){it.push(['WAKTU',fT(st.mt*u)],['RATA-RATA',fk(st.avg)+' km/j'],['MAKSIMUM',fk(st.max)+' km/j'])}
- if(st.hasE)it.push(['ELEVASI','+'+Math.round(st.gain*u)+' m']);
- const cw=900/Math.max(it.length,1);
- it.forEach((c,i)=>{const x=90+i*cw;
-  F(600,22,3);ctx.fillStyle=s.dim;ctx.fillText(c[0],x,1575);
-  F(s.tw,42,0);ctx.fillStyle=s.ink;ctx.fillText(c[1],x,1632)});
+ const base=Math.min(1,t/.7);
+ if(st.hasT){
+  ctx.textAlign='right';F(600,22,3);ctx.fillStyle=s.dim;ctx.fillText('WAKTU',990,1440);
+  F(s.tw,54,0);ctx.fillStyle=s.ink;ctx.fillText(fT(st.mt*u),990,1500);ctx.textAlign='left';
+  const lv=live(R.d0+R.dl*u,st.total),cols=[['KECEPATAN · KM/J',fk(lv.v)]];
+  if(st.hasH)cols.push(['HR · BPM',Math.round(lv.h)+'']);
+  if(st.hasC)cols.push(['KADENS · RPM',Math.round(lv.c)+'']);
+  ctx.globalAlpha=base*(1-sm((t-(A-1.4))/.8));
+  const cw=900/cols.length;
+  cols.forEach((c,i)=>{const x=90+i*cw,hot=i===0&&se>0&&se<2.2?Math.min(1,se/.25,(2.2-se)/.5):0;
+   F(600,22,3);ctx.fillStyle=s.dim;ctx.fillText(c[0],x,1575);
+   F(s.tw,(i?54:64)+hot*14,0);ctx.fillStyle=hot>.01?s.ac:s.ink;ctx.fillText(c[1],x,1640)});
+  const it=[['RATA-RATA',fk(st.avg)+' km/j'],['MAKSIMUM',fk(st.max)+' km/j']];
+  if(st.hasH)it.push(['HR RATA-RATA',Math.round(st.hr)+' bpm']);
+  if(st.hasE)it.push(['ELEVASI','+'+Math.round(st.gain)+' m']);
+  const c2=900/it.length;
+  it.forEach((c,i)=>{const x=90+i*c2;ctx.globalAlpha=base*sm((t-(A-.6)-i*.3)/.5);
+   F(600,22,3);ctx.fillStyle=s.dim;ctx.fillText(c[0],x,1575);F(s.tw,42,0);ctx.fillStyle=s.ink;ctx.fillText(c[1],x,1632)});
+  if(se>=0&&se<2.4){const a=Math.min(1,se/.25,(2.4-se)/.5),tx='MAKS '+fk(st.max)+' KM/J';
+   F(700,36,2);const tw=ctx.measureText(tx).width+56,lx=Math.min(1080-tw/2-30,Math.max(tw/2+30,X(hx))),ly=Y(hy)-100+(1-Math.min(1,se/.4))*18;
+   ctx.globalAlpha=a;ctx.fillStyle=s.bg;ctx.strokeStyle=s.ac;ctx.lineWidth=3;ctx.beginPath();
+   if(ctx.roundRect)ctx.roundRect(lx-tw/2,ly-40,tw,64,32);else ctx.rect(lx-tw/2,ly-40,tw,64);ctx.fill();ctx.stroke();
+   ctx.textAlign='center';ctx.fillStyle=s.ac;ctx.fillText(tx,lx,ly+2);ctx.textAlign='left'}
+ }else if(st.hasE){ctx.globalAlpha=base;F(600,22,3);ctx.fillStyle=s.dim;ctx.fillText('ELEVASI',90,1575);F(s.tw,42,0);ctx.fillStyle=s.ink;ctx.fillText('+'+Math.round(st.gain)+' m',90,1632)}
  ctx.globalAlpha=1;ctx.letterSpacing='0px';
 }
 
 // preview
 const pv=$('pv'),pc=pv.getContext('2d');pv.width=540;pv.height=960;
 function loop(now){
- if(D&&!busy){const T=dur+2.5,t=(now/1000)%(T+.6);draw(pc,.5,Math.min(t,T))}
+ if(D&&!busy){const T=D.W.A+2.5,t=(now/1000)%(T+.6);draw(pc,.5,Math.min(t,T))}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 
@@ -2049,13 +2083,13 @@ $('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;
  catch(err){alert(err.message||'File tidak bisa dibaca.')}};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;style=b.dataset.s;
  [...$('seg').children].forEach(x=>x.classList.toggle('on',x===b))};
-$('dur').oninput=e=>{dur=+e.target.value;$('dv').textContent=dur};
+$('dur').oninput=e=>{dur=+e.target.value;$('dv').textContent=dur;if(D)plan()};
 $('priv').onchange=e=>{priv=e.target.checked;if(D)buildRoute()};
 $('cx').onclick=()=>cancel=true;
 
 function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
 $('png').onclick=()=>{const c=document.createElement('canvas');c.width=W0;c.height=H0;
- draw(c.getContext('2d'),1,dur+2.5);c.toBlob(b=>dl(b,'rute-story.png'),'image/png')};
+ draw(c.getContext('2d'),1,D.W.A+2.5);c.toBlob(b=>dl(b,'rute-story.png'),'image/png')};
 
 $('go').onclick=async()=>{
  if(!window.VideoEncoder||!window.Mp4Muxer){alert('Browser ini belum mendukung. Pakai Chrome terbaru.');return}
@@ -2073,7 +2107,7 @@ $('go').onclick=async()=>{
   let err=null;
   enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>err=e});
   enc.configure(cfg);
-  const n=Math.round((dur+2.5)*FPS);
+  const n=Math.round((D.W.A+2.5)*FPS);
   for(let i=0;i<n;i++){
    if(cancel||err)break;
    draw(ctx,W/W0,i/FPS);
