@@ -26,8 +26,8 @@ video{width:100%;border-radius:14px;margin-top:12px}
 <h1>GPX ke Story</h1>
 <p class="s">Ubah rekaman gowes jadi video 9:16 untuk IG dan WA. Semua diproses di HP, file tidak diunggah.</p>
 <p id="nosup" class="warn hide">Browser ini belum mendukung perekam video (WebCodecs). Pakai Chrome terbaru, dan buka lewat alamat https.</p>
-<label class="btn" for="file" style="margin:0">Pilih file GPX</label>
-<input id="file" type="file" accept=".gpx,application/gpx+xml,text/xml,application/xml" class="hide">
+<label class="btn" for="file" style="margin:0">Pilih file rute (GPX, TCX, KML)</label>
+<input id="file" type="file" class="hide">
 <div id="app" class="hide">
  <label>Judul</label><input type="text" id="title" maxlength="40">
  <label>Gaya</label>
@@ -1930,14 +1930,31 @@ function at(P,d){let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m
  const a=P[lo],b=P[hi],k=b.d>a.d?Math.min(1,Math.max(0,(d-a.d)/(b.d-a.d))):0;
  return{x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k,e:a.e+(b.e-a.e)*k,v:a.v+(b.v-a.v)*k,h:a.h+(b.h-a.h)*k,c:a.c+(b.c-a.c)*k}}
 
+const ok=p=>isFinite(p.lat)&&isFinite(p.lon),num=v=>v==null||v===''?NaN:+v,tm=v=>v?Date.parse(v)/1000:NaN;
+const T1=(e,n)=>{const x=e.getElementsByTagNameNS('*',n)[0];return x?x.textContent.trim():null};
+const ext=(e,ns)=>{for(const n of ns){const v=num(T1(e,n));if(isFinite(v))return v}return NaN};
+const NS=(d,n)=>[...d.getElementsByTagNameNS('*',n)];
+function hasEle(r){const v=r.map(p=>p.e).filter(isFinite);return v.length>r.length*.9&&v.reduce((a,x)=>Math.max(a,x),-1e9)>v.reduce((a,x)=>Math.min(a,x),1e9)+1}
+function lapHR(doc){for(const l of NS(doc,'Lap'))for(const c of l.children)if(/^(Average)?HeartRateBpm$/.test(c.localName)){const v=num(T1(c,'Value')??c.textContent.trim());if(v>0)return v}return NaN}
+function readPts(doc){
+ let a=NS(doc,'trkpt');if(!a.length)a=NS(doc,'rtept');
+ if(a.length)return a.map(e=>({lat:+e.getAttribute('lat'),lon:+e.getAttribute('lon'),e:num(T1(e,'ele')),t:tm(T1(e,'time')),h:ext(e,['hr','heartrate','heart_rate']),c:ext(e,['cad','cadence'])})).filter(ok);
+ a=NS(doc,'Trackpoint');
+ if(a.length)return a.map(e=>{const hb=e.getElementsByTagNameNS('*','HeartRateBpm')[0];
+  return{lat:num(T1(e,'LatitudeDegrees')),lon:num(T1(e,'LongitudeDegrees')),e:num(T1(e,'AltitudeMeters')),t:tm(T1(e,'Time')),
+   h:hb?num(T1(hb,'Value')??hb.textContent.trim()):NaN,c:ext(e,['Cadence','RunCadence'])}}).filter(ok);
+ a=NS(doc,'Placemark').filter(e=>e.getElementsByTagNameNS('*','Point')[0]);
+ if(a.length)return a.map(e=>{const c=(T1(e,'coordinates')||'').split(',');return{lat:+c[1],lon:+c[0],e:c.length>2&&+c[2]!==0?+c[2]:NaN,t:tm(T1(e,'when')),h:NaN,c:NaN}}).filter(ok);
+ const wh=NS(doc,'when'),co=NS(doc,'coord');
+ if(co.length)return co.map((e,i)=>{const c=e.textContent.trim().split(/\s+/);return{lat:+c[1],lon:+c[0],e:c[2]&&+c[2]!==0?+c[2]:NaN,t:wh[i]?tm(wh[i].textContent.trim()):NaN,h:NaN,c:NaN}}).filter(ok);
+ const ls=NS(doc,'LineString')[0];
+ if(ls)return (T1(ls,'coordinates')||'').split(/\s+/).filter(Boolean).map(s=>{const c=s.split(',');return{lat:+c[1],lon:+c[0],e:+c[2]||NaN,t:NaN,h:NaN,c:NaN}}).filter(ok);
+ return[]}
 function load(txt){
  const doc=new DOMParser().parseFromString(txt,'text/xml');
- const g=(e,n)=>{const x=e.getElementsByTagName(n)[0];return x?x.textContent:null};
- const ext=(e,ns)=>{for(const n of ns){const x=e.getElementsByTagNameNS('*',n)[0];if(x&&x.textContent.trim()!==''&&isFinite(+x.textContent))return +x.textContent}return NaN};
- const raw=[...doc.querySelectorAll('trkpt,rtept')].map(e=>({lat:+e.getAttribute('lat'),lon:+e.getAttribute('lon'),
-  e:g(e,'ele')==null?NaN:+g(e,'ele'),t:g(e,'time')==null?NaN:Date.parse(g(e,'time'))/1000,h:ext(e,['hr','heartrate','heart_rate']),c:ext(e,['cad','cadence'])})).filter(p=>isFinite(p.lat)&&isFinite(p.lon));
- if(raw.length<10)throw Error('Titik GPS terlalu sedikit, atau ini bukan file GPX.');
- const hasT=raw.every(p=>isFinite(p.t)),hasE=raw.filter(p=>isFinite(p.e)).length>raw.length*.9,hasH=hasT&&raw.filter(p=>p.h>0).length>raw.length*.5,hasC=hasT&&raw.filter(p=>p.c>=0).length>raw.length*.5;
+ const raw=readPts(doc);
+ if(raw.length<10)throw Error('Titik GPS terlalu sedikit, atau format file tidak didukung (bisa: GPX, TCX, KML).');
+ const hasT=raw.every(p=>isFinite(p.t)),hasE=hasEle(raw),hasH=hasT&&raw.filter(p=>p.h>0).length>raw.length*.5,hasC=hasT&&raw.filter(p=>p.c>=0).length>raw.length*.5;
  const la=raw.reduce((a,p)=>a+p.lat,0)/raw.length,lo=raw[0].lon,kx=Math.cos(la*Math.PI/180)*111320;
  let P=[],last=null,le=raw.find(p=>isFinite(p.e));le=le?le.e:0;const f1=raw.find(p=>p.h>0),f2=raw.find(p=>p.c>=0);let lh=f1?f1.h:0,lc=f2?f2.c:0;
  for(const r of raw){
@@ -1959,7 +1976,7 @@ function load(txt){
   for(let i=0;i<P.length;i++){while(P[lo].t<P[i].t-3)lo++;if(hi<i)hi=i;while(hi<P.length-1&&P[hi+1].t<=P[i].t+3)hi++;
    const dt=P[hi].t-P[lo].t;P[i].v=dt>0?(P[hi].d-P[lo].d)/dt*3.6:0;if(dt>=3&&P[i].v>mx){mx=P[i].v;mi=i}}
   st.mt=mt;st.avg=mt>0?md/mt*3.6:0;st.max=mx;st.maxD=P[mi].d;
-  if(hasH)st.hr=P.reduce((a,p)=>a+p.h,0)/P.length;
+  if(hasH)st.hr=P.reduce((a,p)=>a+p.h,0)/P.length;else{const l=lapHR(doc);if(l>0)st.hr=l}
   const h=new Date(raw[0].t*1000).getHours();
   D_h=h;st.date=new Date(raw[0].t*1000).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
  if(hasE){let gn=0;for(let i=1;i<P.length;i++){const z=P[i].e-P[i-1].e;if(z>0)gn+=z}st.gain=gn}
@@ -2053,7 +2070,7 @@ function draw(ctx,S,t){
    F(600,22,3);ctx.fillStyle=s.dim;ctx.fillText(c[0],x,1575);
    F(s.tw,(i?54:64)+hot*14,0);ctx.fillStyle=hot>.01?s.ac:s.ink;ctx.fillText(c[1],x,1640)});
   const it=[['RATA-RATA',fk(st.avg)+' km/j'],['MAKSIMUM',fk(st.max)+' km/j']];
-  if(st.hasH)it.push(['HR RATA-RATA',Math.round(st.hr)+' bpm']);
+  if(st.hr)it.push(['HR RATA-RATA',Math.round(st.hr)+' bpm']);
   if(st.hasE)it.push(['ELEVASI','+'+Math.round(st.gain)+' m']);
   const c2=900/it.length;
   it.forEach((c,i)=>{const x=90+i*c2;ctx.globalAlpha=base*sm((t-(A-.6)-i*.3)/.5);
