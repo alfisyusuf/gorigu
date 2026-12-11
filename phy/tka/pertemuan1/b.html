@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TKA Fisika – Pengukuran & Kinematika (60 menit)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .slide { display: none; }
+  .slide.active { display: flex; }
+  .opt.correct { border-color: #16a34a; background: #f0fdf4; }
+  .opt.wrong { border-color: #dc2626; background: #fef2f2; }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+<main class="min-h-screen flex flex-col">
+  <header class="flex items-center justify-between gap-4 px-10 py-3 border-b border-slate-200 bg-white">
+    <p class="text-lg font-semibold text-slate-600">TKA Fisika · Standar Pusmendik</p>
+    <div class="flex items-center gap-3">
+      <span id="phase" class="text-lg text-slate-500"></span>
+      <button id="timer" class="px-3 py-1 rounded-lg border-2 border-slate-300 font-mono text-xl" title="Klik: mulai/jeda. Klik kanan: reset">--:--</button>
+      <p class="text-lg font-mono text-slate-500"><span id="nowNum">1</span> / <span id="totalNum"></span></p>
+    </div>
+  </header>
+
+  <div class="flex-1 relative">
+
+    <!-- 1 JUDUL -->
+    <section class="slide active min-h-[80vh] flex-col items-center justify-center text-center px-10" data-slide data-phase="Menit 0–5" data-dur="5"
+      data-note="Sambut santai (pasca ujian). Tebakan hangat: 'Mana lebih sulit, ujian kemarin atau menebak siapa yang menang balapan?' Jangan terburu-buru ke materi.">
+      <span class="inline-block mb-6 px-4 py-1 rounded-full bg-blue-100 text-blue-800 text-xl font-semibold">Kognitif Level 3 · Analisis & Evaluasi</span>
+      <h1 class="text-6xl md:text-7xl font-extrabold leading-tight max-w-5xl">TKA Fisika – Pengukuran &amp; Kinematika Level Analisis</h1>
+      <div class="mt-10 flex flex-wrap gap-4 justify-center text-2xl">
+        <span class="px-5 py-2 rounded-xl bg-white border-2 border-slate-300">📏 Angka Penting &amp; Alat Ukur</span>
+        <span class="px-5 py-2 rounded-xl bg-white border-2 border-slate-300">🚗 Grafik v–t: GLB vs GLBB</span>
+      </div>
+    </section>
+
+    <!-- 2 TUJUAN -->
+    <section class="slide min-h-[80vh] flex-col justify-center px-10 py-8" data-slide data-phase="Menit 0–5" data-dur="0"
+      data-note="Minta satu siswa membacakan tujuan. Tekankan: hari ini bukan untuk nilai, tetapi melatih cara bernalar soal TKA.">
+      <h2 class="text-5xl font-bold mb-8">🎯 Tujuan Pembelajaran</h2>
+      <div class="grid gap-6 max-w-5xl text-3xl">
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-6"><b>1.</b> Menentukan banyaknya angka penting hasil perhitungan dengan mempertimbangkan ketelitian alat ukur.</div>
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-6"><b>2.</b> Menganalisis grafik v–t GLB dan GLBB untuk menentukan posisi, jarak pisah, dan saat dua benda bertemu.</div>
+      </div>
+    </section>
+
+    <!-- 3 PEMANTIK 1 -->
+    <section class="slide min-h-[80vh] flex-col px-10 py-6" data-slide data-phase="Menit 5–12 · jawab sendiri 3', berpasangan 4'" data-dur="7"
+      data-note="Biarkan siswa menjawab dulu. Miskonsepsi umum: 'tulis saja 35,07 karena kalkulator menampilkannya'. Jangan bahas jawaban sekarang.">
+      <h2 class="text-4xl font-bold mb-2">Pemantik 1 · Angka Penting</h2>
+      <p class="text-2xl text-slate-700 mb-4">Sebuah pelat logam diukur <b>tebalnya dengan mikrometer</b> dan <b>panjangnya dengan jangka sorong</b>; lebarnya diukur dengan mistar.</p>
+      <div class="grid md:grid-cols-2 gap-6 flex-1">
+        <figure class="bg-white rounded-2xl border-2 border-slate-200 p-4 flex items-center justify-center">
+          <svg viewBox="0 0 520 320" class="w-full max-w-xl" role="img" aria-label="Pelat logam dengan ukuran">
+            <polygon points="80,200 380,200 450,140 150,140" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
+            <polygon points="80,200 380,200 380,222 80,222" fill="#94a3b8" stroke="#334155" stroke-width="3"/>
+            <polygon points="380,200 450,140 450,162 380,222" fill="#64748b" stroke="#334155" stroke-width="3"/>
+            <line x1="80" y1="250" x2="380" y2="250" stroke="#1d4ed8" stroke-width="3"/>
+            <line x1="80" y1="240" x2="80" y2="260" stroke="#1d4ed8" stroke-width="3"/>
+            <line x1="380" y1="240" x2="380" y2="260" stroke="#1d4ed8" stroke-width="3"/>
+            <text x="230" y="282" text-anchor="middle" font-size="22" font-weight="700" fill="#1d4ed8">p = 8,35 cm (jangka sorong)</text>
+            <line x1="400" y1="222" x2="470" y2="162" stroke="#b45309" stroke-width="3"/>
+            <text x="470" y="210" font-size="20" font-weight="700" fill="#b45309">ℓ = 4,2 cm</text>
+            <text x="470" y="232" font-size="16" fill="#b45309">(mistar)</text>
+            <line x1="60" y1="200" x2="60" y2="222" stroke="#15803d" stroke-width="3"/>
+            <text x="20" y="120" font-size="20" font-weight="700" fill="#15803d">t = 1,52 mm</text>
+            <text x="20" y="142" font-size="16" fill="#15803d">(mikrometer)</text>
+            <line x1="60" y1="148" x2="60" y2="196" stroke="#15803d" stroke-width="2" stroke-dasharray="4 4"/>
+          </svg>
+        </figure>
+        <div class="flex flex-col gap-4">
+          <figure class="rounded-2xl bg-white border-2 border-slate-200 p-3">
+            <img src="img/alatukur.png" alt="Jangka sorong dan mikrometer sekrup" class="w-full max-h-56 object-contain mx-auto"
+                 onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'text-lg text-red-600 p-4 border-2 border-dashed border-red-300 rounded-xl',textContent:'Gambar img/alatukur.png tidak ditemukan. Pastikan folder img berada di samping file ini.'}))">
+            <figcaption class="text-center text-lg text-slate-500 mt-2">Jangka sorong (panjang) · Mikrometer sekrup (tebal)</figcaption>
+          </figure>
+          <div class="rounded-2xl bg-white border-2 border-slate-200 p-4">
+            <p class="text-xl text-slate-500 mb-1">Layar kalkulator siswa:</p>
+            <p class="font-mono text-4xl">8,35 × 4,2 = <b>35,07</b></p>
+          </div>
+          <div class="rounded-2xl bg-amber-50 border-l-8 border-amber-500 p-4">
+            <p class="text-2xl font-bold leading-snug">❓ Mengapa luasnya tidak boleh sekadar ditulis seperti di kalkulator?</p>
+            <p class="text-xl mt-2 text-slate-700">Alat mana yang "membatasi" kepastian hasil? Berapa digit yang layak dilaporkan?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 PEMBAHASAN 1 -->
+    <section class="slide min-h-[80vh] flex-col px-10 py-6" data-slide data-phase="Menit 12–20 · pembahasan" data-dur="8"
+      data-note="Minta 2 pasangan menyebut jawabannya dulu. Tegaskan: aturan perkalian = ikuti faktor dengan angka penting paling sedikit. Tebal 1,52 mm tidak dipakai menghitung luas permukaan (bisa jadi pertanyaan pancingan untuk volume).">
+      <h2 class="text-4xl font-bold mb-6">Pembahasan Pemantik 1</h2>
+      <div class="grid md:grid-cols-3 gap-5 text-2xl">
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-5"><p class="font-bold text-blue-700 mb-2">① Hitung angka penting</p>p = 8,35 cm → <b>3 AP</b><br>ℓ = 4,2 cm → <b>2 AP</b></div>
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-5"><p class="font-bold text-blue-700 mb-2">② Aturan perkalian</p>Hasil mengikuti faktor dengan AP <b>paling sedikit</b> → hasil <b>2 AP</b>.</div>
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-5"><p class="font-bold text-blue-700 mb-2">③ Pembulatan</p>35,07 → <b class="font-mono text-4xl">35 cm²</b></div>
+      </div>
+      <div class="mt-6 rounded-2xl bg-emerald-50 border-l-8 border-emerald-600 p-5 text-2xl leading-relaxed">
+        <p><b>Mengapa?</b> Mistar hanya teliti sampai 0,1 cm, sehingga lebar 4,2 cm adalah "mata rantai terlemah". Menulis 35,07 cm² memberi kesan ketelitian palsu (0,01 cm²) yang tidak dimiliki data.</p>
+        <p class="mt-2 text-xl text-slate-700">Catatan: kalkulator tidak mengenal angka penting, dan mikrometer (tebal) tidak ikut menentukan luas.</p>
+      </div>
+    </section>
+
+    <!-- 5 PEMANTIK 2 -->
+    <section class="slide min-h-[80vh] flex-col px-10 py-6" data-slide data-phase="Menit 20–28 · tebak 2', kelompok 6'" data-dur="8"
+      data-note="Minta siswa angkat tangan: 'sudah menyusul' vs 'belum'. Catat jumlahnya di papan, bandingkan lagi setelah pembahasan. Jangan beri petunjuk dulu.">
+      <h2 class="text-4xl font-bold mb-2">Pemantik 2 · Grafik v–t Dua Kendaraan</h2>
+      <p class="text-2xl text-slate-700 mb-3">Pada t = 0, kendaraan A dan B berada di garis start yang sama. A melaju tetap (GLB), B mulai dari diam lalu dipercepat (GLBB) untuk menyusul A.</p>
+      <figure class="flex-1 bg-white rounded-2xl border-2 border-slate-200 p-4 flex items-center justify-center">
+        <svg viewBox="0 0 620 400" class="w-full max-w-4xl" role="img" aria-label="Grafik v–t kendaraan A dan B">
+          <g stroke="#e2e8f0" stroke-width="1">
+            <line x1="140" y1="40" x2="140" y2="340"/><line x1="220" y1="40" x2="220" y2="340"/><line x1="300" y1="40" x2="300" y2="340"/>
+            <line x1="380" y1="40" x2="380" y2="340"/><line x1="460" y1="40" x2="460" y2="340"/><line x1="540" y1="40" x2="540" y2="340"/>
+            <line x1="60" y1="290" x2="560" y2="290"/><line x1="60" y1="240" x2="560" y2="240"/><line x1="60" y1="190" x2="560" y2="190"/>
+            <line x1="60" y1="140" x2="560" y2="140"/><line x1="60" y1="90" x2="560" y2="90"/><line x1="60" y1="40" x2="560" y2="40"/>
+          </g>
+          <line x1="60" y1="340" x2="570" y2="340" stroke="#0f172a" stroke-width="3"/>
+          <line x1="60" y1="340" x2="60" y2="25" stroke="#0f172a" stroke-width="3"/>
+          <g font-size="16" fill="#334155" text-anchor="middle">
+            <text x="60" y="362">0</text><text x="140" y="362">2</text><text x="220" y="362">4</text><text x="300" y="362">6</text>
+            <text x="380" y="362">8</text><text x="460" y="362">10</text><text x="540" y="362">12</text>
+          </g>
+          <g font-size="16" fill="#334155" text-anchor="end">
+            <text x="52" y="295">4</text><text x="52" y="245">8</text><text x="52" y="195">12</text><text x="52" y="145">16</text><text x="52" y="95">20</text><text x="52" y="45">24</text>
+          </g>
+          <text x="590" y="345" font-size="18" font-weight="700">t (s)</text>
+          <text x="20" y="22" font-size="18" font-weight="700">v (m/s)</text>
+          <line x1="60" y1="215" x2="540" y2="215" stroke="#1d4ed8" stroke-width="5"/>
+          <text x="548" y="210" font-size="20" font-weight="800" fill="#1d4ed8">A</text>
+          <line x1="60" y1="340" x2="540" y2="40" stroke="#dc2626" stroke-width="5"/>
+          <text x="548" y="48" font-size="20" font-weight="800" fill="#dc2626">B</text>
+          <circle cx="260" cy="215" r="7" fill="#0f172a"/>
+          <line x1="260" y1="215" x2="260" y2="340" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="260" y="380" font-size="16" text-anchor="middle" font-weight="700">5</text>
+        </svg>
+      </figure>
+      <p class="text-2xl mt-3 text-center"><b>Diskusikan:</b> Apakah titik potong grafik pada t = 5 s berarti B sudah menyusul A?</p>
+    </section>
+
+    <!-- 6 PEMBAHASAN 2 -->
+    <section class="slide min-h-[80vh] flex-col px-10 py-6" data-slide data-phase="Menit 28–42 · pembahasan" data-dur="14"
+      data-note="Kunci: titik potong v–t = kecepatan sama, bukan posisi sama. Bandingkan lagi hasil tebakan awal. Tunjukkan di grafik s–t: kurva bertemu garis pada t = 10 s, bukan 5 s. Luas di bawah grafik v–t = perpindahan.">
+      <h2 class="text-4xl font-bold mb-4">Pembahasan Pemantik 2 · Posisi vs Waktu</h2>
+      <div class="grid md:grid-cols-2 gap-6 flex-1">
+        <div class="flex flex-col gap-3 text-2xl">
+          <div class="rounded-2xl bg-white border-2 border-slate-200 p-4"><b>Model gerak</b><br>a<sub>B</sub> = 20/10 = 2 m/s²<br>s<sub>A</sub> = 10t &nbsp;·&nbsp; s<sub>B</sub> = ½·2·t² = t²</div>
+          <div class="rounded-2xl bg-blue-50 border-l-8 border-blue-600 p-4"><b>t = 5 s</b> (v sama = 10 m/s)<br>s<sub>A</sub> = 50 m, s<sub>B</sub> = 25 m<br><b>Jarak pisah maksimum 25 m</b>, B belum menyusul.</div>
+          <div class="rounded-2xl bg-emerald-50 border-l-8 border-emerald-600 p-4"><b>t = 10 s</b> (10t = t²)<br>s<sub>A</sub> = s<sub>B</sub> = <b>100 m</b> → B menyusul A.<br><span class="text-xl text-slate-700">Setelah itu v<sub>B</sub> = 20 m/s, B mendahului.</span></div>
+        </div>
+        <figure class="bg-white rounded-2xl border-2 border-slate-200 p-3 flex items-center justify-center">
+          <svg viewBox="0 0 620 400" class="w-full" role="img" aria-label="Grafik posisi terhadap waktu A dan B">
+            <line x1="60" y1="340" x2="570" y2="340" stroke="#0f172a" stroke-width="3"/>
+            <line x1="60" y1="340" x2="60" y2="25" stroke="#0f172a" stroke-width="3"/>
+            <text x="590" y="345" font-size="18" font-weight="700">t (s)</text>
+            <text x="20" y="22" font-size="18" font-weight="700">s (m)</text>
+            <g font-size="16" fill="#334155" text-anchor="middle">
+              <text x="60" y="362">0</text><text x="260" y="362">5</text><text x="460" y="362">10</text><text x="540" y="362">12</text>
+            </g>
+            <line x1="60" y1="340" x2="540" y2="100" stroke="#1d4ed8" stroke-width="5"/>
+            <path d="M60 340 Q300 340 540 52" fill="none" stroke="#dc2626" stroke-width="5"/>
+            <text x="548" y="104" font-size="20" font-weight="800" fill="#1d4ed8">A</text>
+            <text x="548" y="56" font-size="20" font-weight="800" fill="#dc2626">B</text>
+            <line x1="260" y1="240" x2="260" y2="290" stroke="#0f172a" stroke-width="3"/>
+            <text x="270" y="272" font-size="18" font-weight="700">25 m</text>
+            <circle cx="460" cy="140" r="9" fill="#16a34a"/>
+            <line x1="460" y1="140" x2="460" y2="340" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5"/>
+            <line x1="60" y1="140" x2="460" y2="140" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="68" y="132" font-size="18" font-weight="700" fill="#16a34a">100 m</text>
+            <text x="400" y="125" font-size="18" font-weight="700" fill="#16a34a" text-anchor="end">menyusul</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7 PGK -->
+    <section class="slide min-h-[80vh] flex-col px-10 py-6" data-slide data-phase="Menit 42–54 · soal PGK" data-dur="12"
+      data-note="Siswa pilih dulu dengan kartu/polling (boleh >1 jawaban). Buka pembahasan satu per satu dengan tombol. Pernyataan (4) menguji pemahaman bahwa kecepatan B lebih besar saat menyusul.">
+      <div class="flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-800 font-semibold text-lg">PGK</span>
+        <h2 class="text-4xl font-bold">Soal Interaktif TKA</h2>
+      </div>
+      <p class="text-2xl text-slate-700 mb-4">Berdasarkan grafik v–t pada slide Pemantik 2, <b>pilih SETIAP pernyataan yang tepat</b> mengenai kondisi kedua kendaraan.</p>
+      <div class="grid gap-3" id="pgk">
+        <div>
+          <label class="opt flex gap-4 items-start p-4 rounded-2xl border-4 border-slate-200 bg-white cursor-pointer text-2xl" data-correct="false">
+            <input type="checkbox" class="mt-2 w-7 h-7 shrink-0"><span><b>(1)</b> Pada t = 5 s, kendaraan B tepat menyusul kendaraan A karena grafik keduanya berpotongan.</span>
+          </label>
+          <p class="ex hidden text-xl bg-red-50 border-l-8 border-red-500 rounded-xl p-3 mt-2"><b>Salah.</b> Titik potong v–t berarti <b>kecepatan sama</b>, bukan posisi sama. Pada t = 5 s: s<sub>A</sub> = 50 m, s<sub>B</sub> = 25 m.</p>
+        </div>
+        <div>
+          <label class="opt flex gap-4 items-start p-4 rounded-2xl border-4 border-slate-200 bg-white cursor-pointer text-2xl" data-correct="true">
+            <input type="checkbox" class="mt-2 w-7 h-7 shrink-0"><span><b>(2)</b> Selama B belum menyusul A, jarak pisah keduanya paling besar terjadi pada t = 5 s, yaitu 25 m.</span>
+          </label>
+          <p class="ex hidden text-xl bg-emerald-50 border-l-8 border-emerald-600 rounded-xl p-3 mt-2"><b>Benar.</b> Sebelum t = 5 s, v<sub>A</sub> &gt; v<sub>B</sub> sehingga jarak pisah bertambah; setelahnya menyusut. Selisih maksimum = 50 − 25 = <b>25 m</b>.</p>
+        </div>
+        <div>
+          <label class="opt flex gap-4 items-start p-4 rounded-2xl border-4 border-slate-200 bg-white cursor-pointer text-2xl" data-correct="true">
+            <input type="checkbox" class="mt-2 w-7 h-7 shrink-0"><span><b>(3)</b> Kendaraan B menyusul A pada t = 10 s, setelah keduanya menempuh 100 m dari garis start.</span>
+          </label>
+          <p class="ex hidden text-xl bg-emerald-50 border-l-8 border-emerald-600 rounded-xl p-3 mt-2"><b>Benar.</b> 10t = t² → t = 10 s; s = 10 × 10 = <b>100 m</b> (luas di bawah kedua grafik sama besar).</p>
+        </div>
+        <div>
+          <label class="opt flex gap-4 items-start p-4 rounded-2xl border-4 border-slate-200 bg-white cursor-pointer text-2xl" data-correct="false">
+            <input type="checkbox" class="mt-2 w-7 h-7 shrink-0"><span><b>(4)</b> Saat B menyusul A, kelajuan kedua kendaraan sama besar sehingga keduanya tetap berdampingan setelahnya.</span>
+          </label>
+          <p class="ex hidden text-xl bg-red-50 border-l-8 border-red-500 rounded-xl p-3 mt-2"><b>Salah.</b> Pada t = 10 s, v<sub>B</sub> = 20 m/s = 2 × v<sub>A</sub>, sehingga B langsung mendahului A.</p>
+        </div>
+      </div>
+      <div class="mt-4 flex gap-4">
+        <button id="btnNext" class="px-6 py-3 rounded-xl bg-slate-900 text-white text-2xl font-semibold hover:bg-slate-700">Bahas pernyataan berikutnya</button>
+        <button id="btnReset" class="px-6 py-3 rounded-xl border-2 border-slate-400 text-2xl font-semibold hover:bg-slate-100">Ulangi</button>
+      </div>
+    </section>
+
+    <!-- 8 RANGKUMAN -->
+    <section class="slide min-h-[80vh] flex-col justify-center px-10 py-8" data-slide data-phase="Menit 54–57 · rangkuman" data-dur="3"
+      data-note="Minta siswa menyebut sendiri kesimpulannya sebelum slide ini dimunculkan, lalu cocokkan.">
+      <h2 class="text-5xl font-bold mb-8">📌 Rangkuman</h2>
+      <div class="grid gap-6 max-w-5xl text-3xl">
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-6"><b>Angka penting:</b> hasil perkalian/pembagian mengikuti data dengan angka penting <b>paling sedikit</b>, yaitu alat ukur paling kurang teliti.</div>
+        <div class="rounded-2xl bg-white border-2 border-slate-200 p-6"><b>Grafik v–t:</b> titik potong = <b>kecepatan sama</b>. Bertemu = <b>luas di bawah grafik</b> (perpindahan) sama.</div>
+      </div>
+    </section>
+
+    <!-- 9 EXIT TICKET -->
+    <section class="slide min-h-[80vh] flex-col justify-center px-10 py-8" data-slide data-phase="Menit 57–60 · exit ticket" data-dur="3"
+      data-note="Siswa menjawab di kertas kecil 2 menit, lalu buka jawaban. Kumpulkan kertas untuk melihat siapa yang masih keliru.">
+      <span class="self-start mb-3 px-4 py-1 rounded-full bg-amber-100 text-amber-800 text-xl font-semibold">🎟️ Exit Ticket</span>
+      <p class="text-3xl leading-relaxed max-w-5xl">Sebuah persegi panjang berukuran panjang <b>12,5 cm</b> (jangka sorong) dan lebar <b>3,2 cm</b> (mistar). Tuliskan luasnya dengan banyak angka penting yang tepat.</p>
+      <button id="btnExit" class="self-start mt-8 px-6 py-3 rounded-xl bg-slate-900 text-white text-2xl font-semibold hover:bg-slate-700">Tampilkan jawaban</button>
+      <div id="exitAns" class="hidden mt-6 rounded-2xl bg-emerald-50 border-l-8 border-emerald-600 p-6 text-2xl leading-relaxed max-w-5xl">
+        <p class="text-3xl font-bold mb-2">✅ Luas = 40 cm²</p>
+        <p>12,5 cm → 3 AP; 3,2 cm → 2 AP. Hasil kalkulator 12,5 × 3,2 = 40,0 → dibulatkan ke <b>2 AP</b> (mengikuti 3,2 cm) = <b>40 cm²</b>.</p>
+        <p class="text-xl text-slate-700 mt-2">Kesalahan umum: menulis 40,0 cm² (3 AP) karena mengikuti hasil kalkulator.</p>
+      </div>
+    </section>
+  </div>
+
+  <aside id="note" class="hidden fixed bottom-20 left-6 right-6 z-10 rounded-xl bg-slate-900 text-white p-4 text-lg shadow-xl"></aside>
+
+  <nav class="flex items-center justify-between px-10 py-4 border-t border-slate-200 bg-white">
+    <button id="prev" class="px-6 py-3 rounded-xl border-2 border-slate-400 text-xl font-semibold hover:bg-slate-100 disabled:opacity-30">◀ Sebelumnya</button>
+    <p class="text-slate-500 text-lg hidden md:block">← → pindah slide · N catatan guru · spasi timer</p>
+    <button id="next" class="px-6 py-3 rounded-xl bg-blue-700 text-white text-xl font-semibold hover:bg-blue-800 disabled:opacity-30">Berikutnya ▶</button>
+  </nav>
+</main>
+
+<script>
+  const slides = document.querySelectorAll('[data-slide]');
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const timerEl = document.getElementById('timer'), noteEl = document.getElementById('note');
+  let i = 0, remain = 0, tick = null;
+  document.getElementById('totalNum').textContent = slides.length;
+
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  function setTimer(min) { clearInterval(tick); tick = null; remain = min * 60; timerEl.textContent = min ? fmt(remain) : '--:--'; timerEl.classList.remove('bg-red-100'); }
+  function toggleTimer() {
+    if (tick) { clearInterval(tick); tick = null; return; }
+    if (!remain) return;
+    tick = setInterval(() => {
+      remain--; timerEl.textContent = fmt(Math.max(remain, 0));
+      if (remain <= 0) { clearInterval(tick); tick = null; timerEl.classList.add('bg-red-100'); }
+    }, 1000);
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    const s = slides[i];
+    document.getElementById('nowNum').textContent = i + 1;
+    document.getElementById('phase').textContent = s.dataset.phase || '';
+    noteEl.textContent = '📝 ' + (s.dataset.note || '');
+    setTimer(+s.dataset.dur || 0);
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  }
+  prev.onclick = () => show(i - 1);
+  next.onclick = () => show(i + 1);
+  timerEl.onclick = toggleTimer;
+  timerEl.oncontextmenu = e => { e.preventDefault(); setTimer(+slides[i].dataset.dur || 0); };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key.toLowerCase() === 'n') noteEl.classList.toggle('hidden');
+    if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); toggleTimer(); }
+  });
+  show(0);
+
+  // PGK: buka pembahasan satu per satu
+  const items = [...document.querySelectorAll('#pgk > div')];
+  let shown = 0;
+  document.getElementById('btnNext').onclick = () => {
+    if (shown >= items.length) return;
+    const o = items[shown].querySelector('.opt');
+    o.classList.add(o.dataset.correct === 'true' ? 'correct' : 'wrong');
+    items[shown].querySelector('.ex').classList.remove('hidden');
+    shown++;
+  };
+  document.getElementById('btnReset').onclick = () => {
+    shown = 0;
+    items.forEach(d => {
+      const o = d.querySelector('.opt'); o.classList.remove('correct', 'wrong'); o.querySelector('input').checked = false;
+      d.querySelector('.ex').classList.add('hidden');
+    });
+  };
+  document.getElementById('btnExit').onclick = () => document.getElementById('exitAns').classList.remove('hidden');
+</script>
+</body>
+</html>
