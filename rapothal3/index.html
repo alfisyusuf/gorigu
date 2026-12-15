@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Generator Rapor Halaman 3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#eef0f2;--panel:#fff;--ink:#1d2327;--mut:#5f6b73;--line:#d5dade;--acc:#1f5f4a;--acc2:#e7f1ed}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1e20;--panel:#26292c;--ink:#e8ebed;--mut:#9aa5ac;--line:#3a3f43;--acc:#5cc2a0;--acc2:#233a32}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{display:flex;height:100vh}
+#side{width:360px;flex:none;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px}
+#stage{flex:1;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+h1{font-size:17px;margin:0 0 12px}
+h2{font-size:13px;margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line)}
+label{display:block;font-size:12px;color:var(--mut);margin:7px 0 2px}
+input[type=text],input[type=number],textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}
+textarea{height:80px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+input[type=file]{width:100%;font-size:12px}
+button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){button.p{color:#10211b}}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hint{font-size:12px;color:var(--mut);margin:4px 0}
+#list{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+#list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:5px 8px;font-size:13px}
+#list button.on{background:var(--acc2);font-weight:600}
+#msg{font-size:12px;margin-top:8px;color:var(--acc);min-height:1.4em}
+.warn{color:#b3261e}
+#wrap{transform-origin:top left}
+#printArea{display:none}
+.page{width:210mm;height:296mm;background:#fff;position:relative;overflow:hidden;color:#000;font:9pt/1.35 "DejaVu Sans",Verdana,Arial,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hd{position:absolute;left:28mm;top:32mm;width:154mm;display:flex;border-bottom:.3mm solid #444;padding-bottom:1.5mm}
+.hd table{border-collapse:collapse}
+.hd td{padding:0;vertical-align:top}
+.hd .l{width:107mm}.hd .l td:first-child{width:33mm}.hd .l td:nth-child(2){width:4mm}
+.hd .r td:first-child{width:27mm}.hd .r td:nth-child(2){width:4mm}
+.sg{position:absolute;left:28mm;top:64mm;width:160mm;display:grid;grid-template-columns:36mm 62mm 62mm}
+.sg .c{text-align:center;position:relative}
+.sg .c.a{text-align:left}
+.sg .dt{height:1.35em}
+.sg .sb{position:relative;height:17mm}
+.sg .sb img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;max-width:none;z-index:0}
+.sg .t,.sg .nm,.sg .nip{position:relative;z-index:1}
+.sg .nm{font-weight:700;text-decoration:underline;white-space:nowrap}
+.ft{position:absolute;left:28mm;top:271mm;width:158mm;border-top:.3mm solid #444;padding-top:1.8mm;display:flex;justify-content:space-between;font:italic 700 7pt "Courier New",Courier,monospace}
+@media print{
+ body{background:#fff}
+ #app{display:none!important}
+ #printArea{display:block!important}
+ .page{box-shadow:none;page-break-after:always;margin:0}
+ .page:last-child{page-break-after:auto}
+ @page{size:A4;margin:0}
+}
+@media (max-width:800px){#app{flex-direction:column;height:auto}#side{width:auto}}
+</style>
+</head>
+<body>
+<div id="app">
+ <aside id="side">
+  <h1>Rapor – Halaman 3 (A4)</h1>
+
+  <h2 style="border:0;margin-top:0;padding-top:0">Data siswa</h2>
+  <input type="file" id="file" accept=".csv,.txt,.tsv,.xlsx,.xls">
+  <label for="paste">Atau tempel dari Excel (kolom: nama, nis, nisn, kelas)</label>
+  <textarea id="paste" placeholder="nama&#9;nis&#9;nisn&#9;kelas&#10;ABDUL HANAN ALMUSYA&#9;26141003&#9;0107178238&#9;X. D"></textarea>
+  <div class="row"><button class="p" id="load">Muat data</button></div>
+  <p class="hint">Baris pertama boleh judul kolom. Kolom <b>kelas</b> opsional; jika kosong dipakai kelas bawaan di bawah. Mendukung CSV, XLSX, atau tempel langsung.</p>
+  <div id="count" class="hint"></div>
+  <div id="list"></div>
+
+  <h2>Pengaturan</h2>
+  <div id="fields"></div>
+
+  <h2>Tanda tangan</h2>
+  <label for="fKepsek">Kepala sekolah (default msmia.png)</label>
+  <input type="file" id="fKepsek" accept="image/*">
+  <div id="stKepsek" class="hint"></div>
+  <label for="fWalas">Wali kelas (default ustimam.png)</label>
+  <input type="file" id="fWalas" accept="image/*">
+  <div id="stWalas" class="hint"></div>
+
+  <h2>Cetak &amp; unduh</h2>
+  <div class="row">
+   <button class="p" id="pdfOne">Unduh PDF siswa ini</button>
+   <button class="p" id="pdfAll">Unduh semua (ZIP, 1 PDF per siswa)</button>
+  </div>
+  <div class="row">
+   <button id="prOne">Cetak siswa ini</button>
+   <button id="prAll">Cetak semua (1 file PDF)</button>
+  </div>
+  <div id="msg" role="status"></div>
+ </aside>
+ <main id="stage"><div id="holder"><div id="wrap"></div></div></main>
+</div>
+<div id="printArea"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CFG=[
+ ['sekolah','Sekolah','SMA AL-ABIDIN BILINGUAL BOARDING SCHOOL'],
+ ['alamat','Alamat','JL. TARUMANEGARA 3'],
+ ['kelas','Kelas bawaan','X. D'],
+ ['semester','Semester','1'],
+ ['tahun','Tahun ajaran','2026/2027'],
+ ['tempat','Tempat, tanggal','Surakarta, 19 Desember 2026'],
+ ['kepsek','Nama kepala sekolah','Mia Febriana, M.Pd.'],
+ ['nipKepsek','NIP kepala sekolah','-'],
+ ['walas','Nama wali kelas','Asnia Novitasari Am, S.h.i, M.E'],
+ ['nipWalas','NIP wali kelas','-'],
+ ['szKepsek','Tinggi TTD kepala sekolah (mm)','30'],
+ ['szWalas','Tinggi TTD wali kelas (mm)','22']
+];
+let cfg={},students=[{nama:'ABDUL HANAN ALMUSYA',nis:'26141003',nisn:'0107178238',kelas:''}],cur=0;
+const sig={Kepsek:{def:'msmia.png',data:null},Walas:{def:'ustimam.png',data:null}};
+try{cfg=JSON.parse(localStorage.getItem('rapor_cfg')||'{}')}catch(e){}
+
+/* ---------- form pengaturan ---------- */
+$('fields').innerHTML=CFG.map(([k,l,d])=>`<label for="c_${k}">${l}</label><input type="${k.startsWith('sz')?'number':'text'}" id="c_${k}">`).join('');
+CFG.forEach(([k,l,d])=>{
+  const el=$('c_'+k); el.value=cfg[k]??d;
+  el.addEventListener('input',()=>{cfg[k]=el.value;try{localStorage.setItem('rapor_cfg',JSON.stringify(cfg))}catch(e){}draw()});
+});
+const C=k=>$('c_'+k).value;
+
+/* ---------- halaman ---------- */
+function sigSrc(k){return sig[k].data||sig[k].def}
+function pageEl(s){
+  const kelas=s.kelas||C('kelas');
+  const nn=s.nisn?`${s.nis} / ${s.nisn}`:s.nis;
+  const d=document.createElement('div'); d.className='page';
+  d.innerHTML=`
+  <div class="hd">
+   <table class="l">
+    <tr><td>Nama Murid</td><td>:</td><td>${esc(s.nama)}</td></tr>
+    <tr><td>NIS/NISN</td><td>:</td><td>${esc(nn)}</td></tr>
+    <tr><td>Sekolah</td><td>:</td><td>${esc(C('sekolah'))}</td></tr>
+    <tr><td>Alamat</td><td>:</td><td>${esc(C('alamat'))}</td></tr>
+   </table>
+   <table class="r">
+    <tr><td>Kelas</td><td>:</td><td>${esc(kelas)}</td></tr>
+    <tr><td>Semester</td><td>:</td><td>${esc(C('semester'))}</td></tr>
+    <tr><td>Tahun Ajaran</td><td>:</td><td>${esc(C('tahun'))}</td></tr>
+   </table>
+  </div>
+  <div class="sg">
+   <div class="c a"><div class="dt">&nbsp;</div><div class="t">Orang Tua Murid</div><div class="sb"></div>
+    <div class="nm" style="font-weight:400;margin-left:-5mm;text-decoration:underline dotted">.....................................</div></div>
+   <div class="c"><div class="dt">&nbsp;</div><div class="t">Kepala Sekolah</div>
+    <div class="sb"><img src="${esc(sigSrc('Kepsek'))}" style="height:${+C('szKepsek')||30}mm" onerror="this.style.display='none'"></div>
+    <div class="nm">${esc(C('kepsek'))}</div><div class="nip">NIP &nbsp;${esc(C('nipKepsek'))}</div></div>
+   <div class="c"><div class="dt">${esc(C('tempat'))}</div><div class="t">Wali Kelas</div>
+    <div class="sb"><img src="${esc(sigSrc('Walas'))}" style="height:${+C('szWalas')||22}mm" onerror="this.style.display='none'"></div>
+    <div class="nm">${esc(C('walas'))}</div><div class="nip">NIP &nbsp;${esc(C('nipWalas'))}</div></div>
+  </div>
+  <div class="ft"><span>${esc(kelas)} &nbsp;| ${esc(s.nama)} | ${esc(s.nis)}</span><span>Halaman &nbsp; : 3</span></div>`;
+  return d;
+}
+function draw(){
+  const w=$('wrap'); w.innerHTML=''; if(!students.length)return;
+  w.appendChild(pageEl(students[cur]));
+  fit();
+}
+function fit(){
+  const pw=793.7,ph=1118.7,sc=Math.min(1,($('stage').clientWidth-32)/pw);
+  $('wrap').style.transform=`scale(${sc})`;
+  $('holder').style.width=pw*sc+'px';$('holder').style.height=ph*sc+'px';
+}
+addEventListener('resize',fit);
+
+/* ---------- daftar siswa ---------- */
+function renderList(){
+  $('count').textContent=students.length+' siswa';
+  $('list').innerHTML='';
+  students.forEach((s,i)=>{
+    const b=document.createElement('button'); b.textContent=`${i+1}. ${s.nama}`;
+    if(i===cur)b.className='on';
+    b.onclick=()=>{cur=i;renderList();draw()};
+    $('list').appendChild(b);
+  });
+}
+
+/* ---------- parsing data ---------- */
+function splitLine(l,d){
+  const o=[];let c='',q=false;
+  for(let i=0;i<l.length;i++){const ch=l[i];
+    if(ch==='"'){if(q&&l[i+1]==='"'){c+='"';i++}else q=!q}
+    else if(ch===d&&!q){o.push(c);c=''}else c+=ch}
+  o.push(c);return o.map(x=>x.trim());
+}
+function parseText(t){
+  const lines=t.split(/\r?\n/).filter(l=>l.trim()); if(!lines.length)return[];
+  const f=lines[0],d=f.includes('\t')?'\t':(f.split(';').length>f.split(',').length?';':',');
+  return fromRows(lines.map(l=>splitLine(l,d)));
+}
+function fromRows(rows){
+  rows=rows.filter(r=>r.some(c=>String(c??'').trim()!==''));
+  if(!rows.length)return[];
+  const h=rows[0].map(c=>String(c??'').toLowerCase().trim());
+  let ix={nama:0,nis:1,nisn:2,kelas:3};
+  if(h.some(c=>c.includes('nama'))){
+    const f=re=>h.findIndex(c=>re.test(c));
+    ix={nama:f(/nama/),nis:f(/^nis$|induk/),nisn:f(/^nisn$/),kelas:f(/kelas/)};
+    rows=rows.slice(1);
+  }
+  const g=(r,i)=>i>=0&&r[i]!=null?String(r[i]).trim():'';
+  return rows.map(r=>({nama:g(r,ix.nama),nis:g(r,ix.nis),nisn:g(r,ix.nisn),kelas:g(r,ix.kelas)})).filter(s=>s.nama);
+}
+function setStudents(a){
+  if(!a.length){msg('Tidak ada data siswa yang terbaca. Pastikan ada kolom nama.',1);return}
+  students=a;cur=0;renderList();draw();msg(a.length+' siswa dimuat.');
+}
+$('load').onclick=()=>setStudents(parseText($('paste').value));
+$('file').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  if(/\.xlsx?$/i.test(f.name)){
+    if(typeof XLSX==='undefined'){msg('Library XLSX tidak termuat (butuh internet). Simpan sebagai CSV.',1);return}
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});
+    setStudents(fromRows(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:false,defval:''})));
+  }else setStudents(parseText(await f.text()));
+};
+
+/* ---------- tanda tangan ---------- */
+function status(k,t,bad){const e=$('st'+k);e.textContent=t;e.className='hint'+(bad?' warn':'')}
+function probe(k,src,fromUser){
+  const im=new Image();
+  im.onload=()=>{
+    try{
+      const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;
+      c.getContext('2d').drawImage(im,0,0);sig[k].data=c.toDataURL('image/png');
+      status(k,fromUser?'Memakai file yang dipilih.':'Terbaca otomatis dari '+sig[k].def+'.');
+    }catch(e){
+      sig[k].data=null;
+      status(k,'Tampil di pratinjau, tapi browser memblokirnya untuk PDF. Pilih file TTD di atas (atau jalankan lewat server lokal).',1);
+    }
+    draw();
+  };
+  im.onerror=()=>status(k,'File '+sig[k].def+' tidak ditemukan di folder yang sama. Pilih file TTD di atas.',1);
+  im.src=src;
+}
+['Kepsek','Walas'].forEach(k=>{
+  let saved=null;try{saved=localStorage.getItem('rapor_sig'+k)}catch(e){}
+  if(saved)probe(k,saved,true);else probe(k,sig[k].def,false);
+  $('f'+k).onchange=e=>{
+    const f=e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{try{localStorage.setItem('rapor_sig'+k,r.result)}catch(x){}probe(k,r.result,true)};
+    r.readAsDataURL(f);
+  };
+});
+
+/* ---------- cetak & PDF ---------- */
+function msg(t,bad){const m=$('msg');m.textContent=t;m.className=bad?'warn':''}
+function fname(s){return('Rapor_Hal3_'+(s.kelas||C('kelas'))+'_'+s.nis+'_'+s.nama).replace(/[^\w\-]+/g,'_').replace(/_+/g,'_')+'.pdf'}
+const opt=n=>({margin:0,filename:n,image:{type:'jpeg',quality:.96},html2canvas:{scale:2,useCORS:true,backgroundColor:'#fff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}});
+function printPages(list){
+  const p=$('printArea');p.innerHTML='';list.forEach(s=>p.appendChild(pageEl(s)));
+  setTimeout(()=>window.print(),250);
+}
+$('prOne').onclick=()=>students.length&&printPages([students[cur]]);
+$('prAll').onclick=()=>students.length&&printPages(students);
+function sigWarn(){
+  return(!sig.Kepsek.data||!sig.Walas.data)?' (TTD mungkin tidak ikut karena belum dipilih manual)':'';
+}
+$('pdfOne').onclick=async()=>{
+  const s=students[cur];if(!s)return;
+  msg('Membuat PDF…'+sigWarn());
+  await html2pdf().set(opt(fname(s))).from(pageEl(s)).save();
+  msg('PDF diunduh.'+sigWarn(),!!sigWarn());
+};
+$('pdfAll').onclick=async()=>{
+  if(!students.length)return;
+  if(typeof JSZip==='undefined'||typeof html2pdf==='undefined'){msg('Library PDF/ZIP tidak termuat (butuh internet).',1);return}
+  const b=$('pdfAll');b.disabled=true;
+  const zip=new JSZip(),used={};
+  try{
+    for(let i=0;i<students.length;i++){
+      msg(`Membuat PDF ${i+1}/${students.length}…`);
+      let n=fname(students[i]);if(used[n]){n=n.replace('.pdf','_'+(i+1)+'.pdf')}used[n]=1;
+      zip.file(n,await html2pdf().set(opt(n)).from(pageEl(students[i])).outputPdf('blob'));
+    }
+    const blob=await zip.generateAsync({type:'blob'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='Rapor_Hal3_'+C('kelas').replace(/[^\w\-]+/g,'_')+'.zip';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    msg('Selesai: '+students.length+' PDF dalam satu ZIP.'+sigWarn(),!!sigWarn());
+  }catch(e){msg('Gagal: '+e.message,1)}
+  b.disabled=false;
+};
+
+renderList();draw();
+</script>
+</body>
+</html>
