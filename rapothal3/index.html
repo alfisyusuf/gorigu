@@ -5,6 +5,8 @@
 <title>Generator Rapor Halaman 3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -300,16 +302,31 @@ $('pdfOne').onclick=async()=>{
   await html2pdf().set(opt(fname(s))).from(pageEl(s)).save();
   msg('PDF diunduh.'+sigWarn(),!!sigWarn());
 };
+async function pageToPdfBlob(s){
+  const host=document.createElement('div');
+  host.style.cssText='position:fixed;left:-10000px;top:0;width:210mm;height:296mm;background:#fff;pointer-events:none';
+  const el=pageEl(s);el.style.boxShadow='none';
+  host.appendChild(el);document.body.appendChild(host);
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
+    const cv=await html2canvas(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false,scrollX:0,scrollY:0});
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    pdf.addImage(cv.toDataURL('image/jpeg',.96),'JPEG',0,0,210,296);
+    return pdf.output('blob');
+  }finally{host.remove()}
+}
 $('pdfAll').onclick=async()=>{
   if(!students.length)return;
-  if(typeof JSZip==='undefined'||typeof html2pdf==='undefined'){msg('Library PDF/ZIP tidak termuat (butuh internet).',1);return}
+  if(typeof JSZip==='undefined'||typeof html2canvas==='undefined'||!window.jspdf){msg('Library PDF/ZIP tidak termuat (butuh internet).',1);return}
   const b=$('pdfAll');b.disabled=true;
   const zip=new JSZip(),used={};
   try{
     for(let i=0;i<students.length;i++){
       msg(`Membuat PDF ${i+1}/${students.length}…`);
       let n=fname(students[i]);if(used[n]){n=n.replace('.pdf','_'+(i+1)+'.pdf')}used[n]=1;
-      zip.file(n,await html2pdf().set(opt(n)).from(pageEl(students[i])).outputPdf('blob'));
+      zip.file(n,await pageToPdfBlob(students[i]));
+      await new Promise(r=>setTimeout(r,30));
     }
     const blob=await zip.generateAsync({type:'blob'});
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);
