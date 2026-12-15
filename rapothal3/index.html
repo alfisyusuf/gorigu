@@ -7,6 +7,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -39,7 +40,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 #wrap{transform-origin:top left}
 #printArea{display:none}
 .page{width:210mm;height:296mm;background:#fff;position:relative;overflow:hidden;color:#000;font:9pt/1.35 "DejaVu Sans",Verdana,Arial,sans-serif;box-shadow:0 2px 14px rgba(0,0,0,.25)}
-.hd{position:absolute;left:28mm;top:32mm;width:154mm;display:flex;border-bottom:.3mm solid #444;padding-bottom:1.5mm}
+.hd{position:absolute;left:28mm;top:32mm;width:154mm;display:flex;align-items:flex-start;border-bottom:.3mm solid #444;padding-bottom:1.5mm}
 .hd table{border-collapse:collapse}
 .hd td{padding:0;vertical-align:top}
 .hd .l{width:107mm}.hd .l td:first-child{width:33mm}.hd .l td:nth-child(2){width:4mm}
@@ -106,6 +107,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
    <button id="prOne">Cetak siswa ini</button>
    <button id="prAll">Cetak semua (1 file PDF)</button>
   </div>
+  <h2>Ganti halaman di PDF rapor</h2>
+  <label for="pdfIn">PDF rapor lengkap (boleh pilih banyak file)</label>
+  <input type="file" id="pdfIn" accept="application/pdf,.pdf" multiple>
+  <label for="pgNo">Nomor halaman yang diganti</label>
+  <input type="number" id="pgNo" min="1" value="3">
+  <p class="hint">Banyak file: tiap file dicocokkan ke siswa lewat NIS/NISN atau nama di nama file. Satu file gabungan: halaman dibagi rata sesuai urutan daftar siswa.</p>
+  <div class="row"><button class="p" id="swap">Ganti halaman &amp; unduh</button></div>
   <div id="msg" role="status"></div>
  </aside>
  <main id="stage"><div id="holder"><div id="wrap"></div></div></main>
@@ -303,6 +311,12 @@ $('pdfOne').onclick=async()=>{
   msg('PDF diunduh.'+sigWarn(),!!sigWarn());
 };
 async function pageToPdfBlob(s){
+  const cv=await pageToCanvas(s);
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  pdf.addImage(cv.toDataURL('image/jpeg',.96),'JPEG',0,0,210,296);
+  return pdf.output('blob');
+}
+async function pageToCanvas(s){
   const host=document.createElement('div');
   host.style.cssText='position:fixed;left:-10000px;top:0;width:210mm;height:296mm;background:#fff;pointer-events:none';
   const el=pageEl(s);el.style.boxShadow='none';
@@ -311,9 +325,7 @@ async function pageToPdfBlob(s){
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     await Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})));
     const cv=await html2canvas(el,{scale:2,backgroundColor:'#fff',useCORS:true,logging:false,scrollX:0,scrollY:0});
-    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
-    pdf.addImage(cv.toDataURL('image/jpeg',.96),'JPEG',0,0,210,296);
-    return pdf.output('blob');
+    return cv;
   }finally{host.remove()}
 }
 $('pdfAll').onclick=async()=>{
@@ -335,6 +347,71 @@ $('pdfAll').onclick=async()=>{
     msg('Selesai: '+students.length+' PDF dalam satu ZIP.'+sigWarn(),!!sigWarn());
   }catch(e){msg('Gagal: '+e.message,1)}
   b.disabled=false;
+};
+
+/* ---------- ganti halaman di PDF rapor ---------- */
+const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
+function findStudent(fn){
+  const base=fn.replace(/\.pdf$/i,'');
+  return students.find(s=>s.nis&&base.includes(s.nis))||students.find(s=>s.nisn&&base.includes(s.nisn))||
+    students.find(s=>norm(s.nama)&&norm(base).includes(norm(s.nama)));
+}
+async function cardBytes(s){
+  const cv=await pageToCanvas(s);
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.95));
+  return new Uint8Array(await b.arrayBuffer());
+}
+async function swapPage(doc,idx,s){
+  const img=await doc.embedJpg(await cardBytes(s));
+  let w=595.28,h=841.89;
+  if(idx<doc.getPageCount()){const z=doc.getPage(idx).getSize();w=z.width;h=z.height;doc.removePage(idx)}
+  const pg=idx<=doc.getPageCount()?doc.insertPage(idx,[w,h]):doc.addPage([w,h]);
+  pg.drawImage(img,{x:0,y:0,width:w,height:h});
+}
+function dl(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+$('swap').onclick=async()=>{
+  const files=[...$('pdfIn').files];
+  if(!files.length){msg('Pilih file PDF rapor dulu.',1);return}
+  if(!students.length){msg('Muat data siswa dulu.',1);return}
+  if(!window.PDFLib||typeof html2canvas==='undefined'){msg('Library PDF tidak termuat (butuh internet).',1);return}
+  const N=Math.max(1,+$('pgNo').value||3),b=$('swap'),out=[],skip=[];
+  b.disabled=true;
+  try{
+    if(files.length===1&&students.length>1){
+      const doc=await PDFLib.PDFDocument.load(await files[0].arrayBuffer());
+      const total=doc.getPageCount(),per=total/students.length;
+      if(!Number.isInteger(per)){msg(`PDF gabungan ${total} halaman tidak bisa dibagi rata ke ${students.length} siswa.`,1);return}
+      if(N>per){msg(`Tiap rapor hanya ${per} halaman, tidak ada halaman ${N}.`,1);return}
+      for(let i=0;i<students.length;i++){
+        msg(`Mengganti ${i+1}/${students.length}…`);
+        await swapPage(doc,i*per+N-1,students[i]);
+        await new Promise(r=>setTimeout(r,20));
+      }
+      out.push({name:files[0].name.replace(/\.pdf$/i,'')+'_hal'+N+'_baru.pdf',bytes:await doc.save()});
+    }else{
+      for(let i=0;i<files.length;i++){
+        const f=files[i],s=findStudent(f.name);
+        if(!s){skip.push(f.name);continue}
+        msg(`Mengganti ${i+1}/${files.length}: ${s.nama}…`);
+        const doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+        await swapPage(doc,Math.min(N-1,doc.getPageCount()),s);
+        out.push({name:f.name,bytes:await doc.save()});
+        await new Promise(r=>setTimeout(r,20));
+      }
+    }
+    if(!out.length){msg('Tidak ada file yang cocok dengan data siswa. Pastikan nama file memuat NIS atau nama.',1);return}
+    if(out.length===1)dl(new Blob([out[0].bytes],{type:'application/pdf'}),out[0].name);
+    else{
+      const zip=new JSZip();out.forEach(o=>zip.file(o.name,o.bytes));
+      dl(await zip.generateAsync({type:'blob'}),'Rapor_halaman_'+N+'_diganti.zip');
+    }
+    const w=sigWarn();
+    msg(`Selesai: ${out.length} file.`+(skip.length?` Dilewati (tidak cocok): ${skip.join(', ')}.`:'')+w,!!(skip.length||w));
+  }catch(e){msg('Gagal: '+e.message,1)}
+  finally{b.disabled=false}
 };
 
 /* ---------- seret TTD di pratinjau & reset ---------- */
