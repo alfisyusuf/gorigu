@@ -262,7 +262,7 @@ async function gen(test){
       }
       if(!out.getPageCount())throw new Error('tidak ada halaman');
       let nm=$('#pat').value.replace(/\{NISN\}/gi,s.nisn).replace(/\{NIS\}/gi,s.nis).replace(/\{Nama\}/gi,s.nama).replace(/[\\/:*?"<>|]/g,'').trim()||('siswa-'+(i+1));
-      let u=nm,n=2;while(names.has(u.toLowerCase()))u=nm+' ('+n++')';names.add(u.toLowerCase());
+      let u=nm,n=2;while(names.has(u.toLowerCase()))u=nm+' ('+(n++)+')';names.add(u.toLowerCase());
       const bytes=await out.save();
       if(test){dl(new Blob([bytes],{type:'application/pdf'}),u+'.pdf');log('Contoh dibuat: '+u+'.pdf ('+out.getPageCount()+' halaman)')}
       else zip.file(u+'.pdf',bytes);
