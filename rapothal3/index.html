@@ -48,7 +48,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .sg .dt{height:1.35em}
 .sg .sb{position:relative;height:17mm}
 .sg .sb img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;max-width:none;z-index:0}
-.sg .t,.sg .nm,.sg .nip{position:relative;z-index:1}
+.sg .t,.sg .nm,.sg .nip{position:relative;z-index:1;pointer-events:none}
+.sg .sb img{pointer-events:auto;cursor:move;touch-action:none;-webkit-user-drag:none;user-select:none}
+.rg{display:flex;gap:8px;align-items:center}
+.rg input[type=range]{flex:1;min-width:0}
+.rg input[type=number]{width:74px}
 .sg .nm{font-weight:700;text-decoration:underline;white-space:nowrap}
 .ft{position:absolute;left:28mm;top:271mm;width:158mm;border-top:.3mm solid #444;padding-top:1.8mm;display:flex;justify-content:space-between;font:italic 700 7pt "Courier New",Courier,monospace}
 @media print{
@@ -83,9 +87,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   <label for="fKepsek">Kepala sekolah (default msmia.png)</label>
   <input type="file" id="fKepsek" accept="image/*">
   <div id="stKepsek" class="hint"></div>
+  <div id="ctlKepsek"></div>
   <label for="fWalas">Wali kelas (default ustimam.png)</label>
   <input type="file" id="fWalas" accept="image/*">
   <div id="stWalas" class="hint"></div>
+  <div id="ctlWalas"></div>
+  <div class="row"><button id="resetSig">Reset ukuran &amp; posisi TTD</button></div>
+  <p class="hint">Tips: tanda tangan di pratinjau bisa diseret langsung dengan mouse.</p>
 
   <h2>Cetak &amp; unduh</h2>
   <div class="row">
@@ -116,23 +124,38 @@ const CFG=[
  ['nipKepsek','NIP kepala sekolah','-'],
  ['walas','Nama wali kelas','Asnia Novitasari Am, S.h.i, M.E'],
  ['nipWalas','NIP wali kelas','-'],
- ['szKepsek','Tinggi TTD kepala sekolah (mm)','30'],
- ['szWalas','Tinggi TTD wali kelas (mm)','22']
+ ['sKepsek','Ukuran (mm)','30'],['xKepsek','Geser kanan/kiri (mm)','-5'],['yKepsek','Geser bawah/atas (mm)','-1'],
+ ['sWalas','Ukuran (mm)','34'],['xWalas','Geser kanan/kiri (mm)','0'],['yWalas','Geser bawah/atas (mm)','0']
 ];
 let cfg={},students=[{nama:'ABDUL HANAN ALMUSYA',nis:'26141003',nisn:'0107178238',kelas:''}],cur=0;
 const sig={Kepsek:{def:'msmia.png',data:null},Walas:{def:'ustimam.png',data:null}};
 try{cfg=JSON.parse(localStorage.getItem('rapor_cfg')||'{}')}catch(e){}
 
 /* ---------- form pengaturan ---------- */
-$('fields').innerHTML=CFG.map(([k,l,d])=>`<label for="c_${k}">${l}</label><input type="${k.startsWith('sz')?'number':'text'}" id="c_${k}">`).join('');
+const SIGK=/^[sxy](Kepsek|Walas)$/,RNG={s:[10,80,1],x:[-40,40,.5],y:[-30,30,.5]};
+$('fields').innerHTML=CFG.filter(c=>!SIGK.test(c[0])).map(([k,l])=>`<label for="c_${k}">${l}</label><input type="text" id="c_${k}">`).join('');
+['Kepsek','Walas'].forEach(n=>{
+  $('ctl'+n).innerHTML=['s','x','y'].map(t=>{
+    const k=t+n,c=CFG.find(c=>c[0]===k),r=RNG[t];
+    return `<label for="c_${k}">${c[1]}</label><div class="rg"><input type="range" id="r_${k}" min="${r[0]}" max="${r[1]}" step="${r[2]}"><input type="number" id="c_${k}" step="${r[2]}"></div>`;
+  }).join('');
+});
+function setCfg(k,v,redraw){
+  $('c_'+k).value=v;const r=$('r_'+k);if(r)r.value=v;
+  cfg[k]=String(v);try{localStorage.setItem('rapor_cfg',JSON.stringify(cfg))}catch(e){}
+  if(redraw)draw();
+}
 CFG.forEach(([k,l,d])=>{
-  const el=$('c_'+k); el.value=cfg[k]??d;
-  el.addEventListener('input',()=>{cfg[k]=el.value;try{localStorage.setItem('rapor_cfg',JSON.stringify(cfg))}catch(e){}draw()});
+  const el=$('c_'+k),r=$('r_'+k);
+  el.value=cfg[k]??d;if(r)r.value=el.value;
+  el.addEventListener('input',()=>setCfg(k,el.value,true));
+  if(r)r.addEventListener('input',()=>setCfg(k,r.value,true));
 });
 const C=k=>$('c_'+k).value;
 
 /* ---------- halaman ---------- */
 function sigSrc(k){return sig[k].data||sig[k].def}
+const imgStyle=n=>`height:${+C('s'+n)||30}mm;margin-left:${+C('x'+n)||0}mm;margin-top:${+C('y'+n)||0}mm`;
 function pageEl(s){
   const kelas=s.kelas||C('kelas');
   const nn=s.nisn?`${s.nis} / ${s.nisn}`:s.nis;
@@ -155,10 +178,10 @@ function pageEl(s){
    <div class="c a"><div class="dt">&nbsp;</div><div class="t">Orang Tua Murid</div><div class="sb"></div>
     <div class="nm" style="font-weight:400;margin-left:-5mm;text-decoration:underline dotted">.....................................</div></div>
    <div class="c"><div class="dt">&nbsp;</div><div class="t">Kepala Sekolah</div>
-    <div class="sb"><img src="${esc(sigSrc('Kepsek'))}" style="height:${+C('szKepsek')||30}mm" onerror="this.style.display='none'"></div>
+    <div class="sb"><img data-k="Kepsek" src="${esc(sigSrc('Kepsek'))}" style="${imgStyle('Kepsek')}" onerror="this.style.display='none'"></div>
     <div class="nm">${esc(C('kepsek'))}</div><div class="nip">NIP &nbsp;${esc(C('nipKepsek'))}</div></div>
    <div class="c"><div class="dt">${esc(C('tempat'))}</div><div class="t">Wali Kelas</div>
-    <div class="sb"><img src="${esc(sigSrc('Walas'))}" style="height:${+C('szWalas')||22}mm" onerror="this.style.display='none'"></div>
+    <div class="sb"><img data-k="Walas" src="${esc(sigSrc('Walas'))}" style="${imgStyle('Walas')}" onerror="this.style.display='none'"></div>
     <div class="nm">${esc(C('walas'))}</div><div class="nip">NIP &nbsp;${esc(C('nipWalas'))}</div></div>
   </div>
   <div class="ft"><span>${esc(kelas)} &nbsp;| ${esc(s.nama)} | ${esc(s.nis)}</span><span>Halaman &nbsp; : 3</span></div>`;
@@ -169,8 +192,9 @@ function draw(){
   w.appendChild(pageEl(students[cur]));
   fit();
 }
+let SC=1;
 function fit(){
-  const pw=793.7,ph=1118.7,sc=Math.min(1,($('stage').clientWidth-32)/pw);
+  const pw=793.7,ph=1118.7,sc=Math.min(1,($('stage').clientWidth-32)/pw);SC=sc;
   $('wrap').style.transform=`scale(${sc})`;
   $('holder').style.width=pw*sc+'px';$('holder').style.height=ph*sc+'px';
 }
@@ -294,6 +318,25 @@ $('pdfAll').onclick=async()=>{
     msg('Selesai: '+students.length+' PDF dalam satu ZIP.'+sigWarn(),!!sigWarn());
   }catch(e){msg('Gagal: '+e.message,1)}
   b.disabled=false;
+};
+
+/* ---------- seret TTD di pratinjau & reset ---------- */
+$('wrap').addEventListener('pointerdown',e=>{
+  const im=e.target.closest('img[data-k]');if(!im)return;
+  e.preventDefault();
+  const n=im.dataset.k,sx=e.clientX,sy=e.clientY,x0=+C('x'+n)||0,y0=+C('y'+n)||0,k=3.7795*SC;
+  im.setPointerCapture(e.pointerId);
+  const mv=ev=>{
+    const x=Math.round((x0+(ev.clientX-sx)/k)*2)/2,y=Math.round((y0+(ev.clientY-sy)/k)*2)/2;
+    setCfg('x'+n,x);setCfg('y'+n,y);
+    im.style.marginLeft=x+'mm';im.style.marginTop=y+'mm';
+  };
+  const up=()=>{im.removeEventListener('pointermove',mv);im.removeEventListener('pointerup',up)};
+  im.addEventListener('pointermove',mv);im.addEventListener('pointerup',up);
+});
+$('resetSig').onclick=()=>{
+  CFG.filter(c=>SIGK.test(c[0])).forEach(([k,l,d])=>setCfg(k,d,false));
+  draw();
 };
 
 renderList();draw();
