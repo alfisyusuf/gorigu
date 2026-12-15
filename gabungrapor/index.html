@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabung Rapor PDF</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#f1f4f6;--card:#fff;--ink:#1c2630;--mut:#66727e;--line:#d6dde3;--acc:#1b5e7b;--accT:#fff;--ok:#1d7a4b;--okb:#e1f3e9;--wr:#8f5b00;--wrb:#fff0d2;--er:#b3261e;--erb:#fde5e3}
+@media(prefers-color-scheme:dark){:root{--bg:#12171c;--card:#1a2129;--ink:#e6ebef;--mut:#93a0ab;--line:#2d3842;--acc:#6bbbdc;--accT:#0a1a22;--ok:#5ccf93;--okb:#16301f;--wr:#f0b550;--wrb:#382c12;--er:#ff8a80;--erb:#3a1917}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:1100px;margin:0 auto;padding:0 16px}
+header{padding-top:28px;padding-bottom:4px}
+h1{font-size:1.7rem;margin:0 0 2px;letter-spacing:-.01em}
+h2{font-size:1.1rem;margin:0 0 6px}
+p{margin:0 0 10px}.hint,small{color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:14px 0}
+textarea,input[type=text],.lbl,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 12px}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:var(--accT);border-color:var(--acc);font-weight:600}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.blk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--line)}
+.blk:first-child{border-top:0}
+.ord{width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--accT);display:grid;place-items:center;font-size:13px;font-weight:600}
+.lbl{width:180px}.sp{flex:1}.cnt{color:var(--mut);min-width:90px}
+.tw{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{position:sticky;top:0;background:var(--card);z-index:1}
+td select{width:100%;max-width:260px;font-size:13px;padding:3px 4px}
+td.ok{background:var(--okb)}td.warn{background:var(--wrb)}td.err{background:var(--erb)}td.skip select{color:var(--mut)}
+td.ok select{color:var(--ok)}td.warn select{color:var(--wr)}td.err select{color:var(--er)}
+.sum{font-weight:600;margin-bottom:4px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+#log{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:8px;max-height:200px;overflow:auto}
+details{margin-top:8px;font-size:14px}
+@media(max-width:640px){.lbl{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>Gabung Rapor</h1>
+<p class="hint">Semua proses berjalan di browser ini. File PDF tidak diunggah ke mana pun.</p>
+</header>
+<main>
+
+<section>
+<h2>1. Data siswa</h2>
+<p class="hint">Tempel dari Excel: nama, NIS, NISN. Urutan kolom bebas dan baris judul boleh ikut. NIS/NISN dikenali dari jumlah digitnya (NISN 10 digit).</p>
+<textarea id="data" rows="5" placeholder="Nama&#9;NIS&#9;NISN"></textarea>
+<div id="stu"></div>
+</section>
+
+<section>
+<h2>2. Urutan halaman</h2>
+<p class="hint">Bagian bertipe <b>File</b> disisipkan sama untuk semua siswa. Bagian bertipe <b>Folder per siswa</b> dicocokkan dengan nama, NIS, atau NISN pada nama file. Awalan atau akhiran kode di nama file tidak masalah.</p>
+<div id="blocks"></div>
+<div class="row">
+<button id="add">+ Tambah bagian</button>
+<button id="save">Simpan susunan</button>
+<label class="btn">Muat susunan<input type="file" id="load" accept=".json" hidden></label>
+</div>
+</section>
+
+<section>
+<h2>3. Cek pencocokan</h2>
+<div id="sum" class="sum"></div>
+<div id="tbl"></div>
+<div id="unused"></div>
+</section>
+
+<section>
+<h2>4. Buat PDF per siswa</h2>
+<div class="row" style="margin-top:0">
+<label>Nama file hasil <input type="text" id="pat" value="{NIS}_{Nama}" size="26"></label>
+<small>Pakai {NIS}, {NISN}, {Nama}</small>
+</div>
+<div class="row"><label><input type="checkbox" id="force"> Tetap buat siswa yang masih ada bagian kosong atau belum jelas</label></div>
+<div class="row">
+<button id="test">Coba 1 siswa</button>
+<button id="go" class="pri">Buat semua (ZIP)</button>
+</div>
+<div class="bar"><i id="pb"></i></div>
+<div id="log" aria-live="polite"></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const toks=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean);
+let students=[],blocks=[],uid=0;
+const B=id=>blocks.find(b=>b.id==id);
+
+function addBlock(label,mode,opt){blocks.push({id:++uid,label,mode,opt:!!opt,files:[],m:[],sel:[]})}
+[['Cover depan','file'],['Sambutan','file'],['Rapor Kurnas','folder'],['English Score','folder'],['Boarding','folder',1],['Cover belakang','file']].forEach(p=>addBlock(...p));
+
+/* ---------- data siswa ---------- */
+function parse(){
+  students=[];
+  $('#data').value.split(/\r?\n/).forEach(l=>{
+    if(!l.trim())return;
+    let c=l.split('\t');if(c.length<2)c=l.split(/[;,]|\s{2,}/);
+    c=c.map(x=>x.trim().replace(/^"|"$/g,'')).filter(Boolean);
+    let nis='',nisn='',nm='';
+    c.forEach(x=>{const d=x.replace(/[\s.]/g,'');
+      if(/^\d+$/.test(d)){if(d.length===10&&!nisn)nisn=d;else if(d.length>=5&&d.length<=9&&!nis)nis=d}
+      else if(x.length>nm.length)nm=x});
+    if(!nm)return;
+    if(!nis&&!nisn&&c.some(x=>/\b(nama|nis|nisn)\b/i.test(x)))return;
+    students.push({nama:nm,nis,nisn,nk:toks(nm).join(''),nt:toks(nm)});
+  });
+  blocks.forEach(b=>b.mode==='folder'&&rematch(b));
+  renderStudents();renderMatch();
+}
+function renderStudents(){
+  const n=students.length,noid=students.filter(s=>!s.nis&&!s.nisn).length;
+  $('#stu').innerHTML=n?`<p class="sum" style="margin-top:8px">${n} siswa terbaca${noid?` <small>(${noid} tanpa NIS/NISN, dicocokkan lewat nama saja)</small>`:''}</p>
+  <div class="tw" style="max-height:200px"><table><tr><th>Nama</th><th>NIS</th><th>NISN</th></tr>${students.map(s=>`<tr><td>${esc(s.nama)}</td><td>${esc(s.nis)}</td><td>${esc(s.nisn)}</td></tr>`).join('')}</table></div>`:'';
+}
+
+/* ---------- pencocokan ---------- */
+function level(s,f){
+  if(s.nisn&&new RegExp('(?<!\\d)'+s.nisn+'(?!\\d)').test(f.nn))return 3;
+  if(s.nis&&new RegExp('(?<!\\d)'+s.nis+'(?!\\d)').test(f.nn))return 2;
+  if(s.nk)for(let i=0;i<f.tk.length;i++){let a='';for(let j=i;j<f.tk.length&&a.length<s.nk.length;j++){a+=f.tk[j];if(a===s.nk)return 1}}
+  return 0;
+}
+function sim(s,f){const a=new Set(s.nt),b=new Set(f.tk);let c=0;a.forEach(x=>{if(b.has(x))c++});return c>=2&&c/a.size>=.6}
+function rematch(b){
+  b.m=students.map(s=>{
+    let best=0,c=[];
+    b.files.forEach((f,i)=>{const l=level(s,f);if(l>best){best=l;c=[i]}else if(l&&l===best)c.push(i)});
+    if(best)return{st:c.length>1?'dup':'ok',c};
+    c=[];b.files.forEach((f,i)=>{if(sim(s,f))c.push(i)});
+    return{st:c.length?'maybe':'none',c};
+  });
+  b.sel=b.m.map(m=>m.st==='ok'?m.c[0]:-1);
+}
+/* sel: >=0 file terpilih, -1 belum diputuskan, -2 sengaja dikosongkan */
+function cellState(b,i){
+  const ch=b.sel[i];if(ch>=0)return'ok';if(ch===-2)return'skip';
+  const st=b.m[i].st;if(st==='none')return b.opt?'skip':'err';return'warn';
+}
+function cellLabel(b,i){
+  const ch=b.sel[i];if(ch>=0)return b.files[ch].name;if(ch===-2)return'—';
+  const st=b.m[i].st;return st==='none'?(b.opt?'—':'tidak ditemukan'):st==='dup'?'ganda, pilih salah satu':'mirip, pilih jika benar';
+}
+const folderBlocks=()=>blocks.filter(b=>b.mode==='folder');
+const bad=i=>folderBlocks().some(b=>{const s=cellState(b,i);return s==='err'||s==='warn'});
+
+function renderMatch(){
+  const fb=folderBlocks();
+  if(!students.length||!fb.length){$('#sum').textContent=students.length?'Belum ada bagian bertipe folder.':'Isi data siswa dulu.';$('#tbl').innerHTML='';$('#unused').innerHTML='';return}
+  if(fb.every(b=>!b.files.length)){$('#sum').textContent='Pilih folder pada bagian di langkah 2.';$('#tbl').innerHTML='';$('#unused').innerHTML='';return}
+  $('#tbl').innerHTML=`<div class="tw"><table><tr><th>Siswa</th>${fb.map(b=>`<th>${esc(b.label)}</th>`).join('')}</tr>${
+    students.map((s,i)=>`<tr><td>${esc(s.nama)}<br><small>${esc(s.nis||s.nisn||'')}</small></td>${fb.map(b=>`<td class="${cellState(b,i)}"><select data-b="${b.id}" data-i="${i}"><option value="${b.sel[i]}">${esc(cellLabel(b,i))}</option></select></td>`).join('')}</tr>`).join('')}</table></div>`;
+  summary();
+}
+function summary(){
+  const fb=folderBlocks(),n=students.length;let ok=0;
+  for(let i=0;i<n;i++)if(!bad(i))ok++;
+  $('#sum').textContent=`${ok} dari ${n} siswa lengkap, ${n-ok} perlu dicek`;
+  $('#unused').innerHTML=fb.map(b=>{
+    const used=new Set(b.sel),un=b.files.filter((f,k)=>!used.has(k));
+    return un.length?`<details><summary>${esc(b.label)}: ${un.length} file tidak dipakai siapa pun</summary>${un.map(f=>esc(f.name)).join('<br>')}</details>`:'';
+  }).join('');
+}
+function fillSel(e){
+  const t=e.target;if(t.tagName!=='SELECT'||t.dataset.f)return;
+  const b=B(t.dataset.b),ch=b.sel[+t.dataset.i];
+  t.innerHTML=(ch===-1?'<option value="-1" selected>(belum dipilih)</option>':'')+`<option value="-2"${ch===-2?' selected':''}>— kosongkan —</option>`+
+    b.files.map((f,k)=>`<option value="${k}"${k===ch?' selected':''}>${esc(f.name)}</option>`).join('');
+  t.dataset.f=1;
+}
+$('#tbl').addEventListener('mousedown',fillSel,true);
+$('#tbl').addEventListener('focusin',fillSel);
+$('#tbl').addEventListener('change',e=>{
+  const t=e.target,b=B(t.dataset.b),i=+t.dataset.i;b.sel[i]=+t.value;
+  t.parentNode.className=cellState(b,i);summary();
+});
+
+/* ---------- blok urutan ---------- */
+function renderBlocks(){
+  $('#blocks').innerHTML=blocks.map((b,k)=>`<div class="blk" data-id="${b.id}"><span class="ord">${k+1}</span>
+  <input class="lbl" value="${esc(b.label)}" aria-label="Nama bagian">
+  <select class="mode" aria-label="Tipe"><option value="file"${b.mode==='file'?' selected':''}>File</option><option value="folder"${b.mode==='folder'?' selected':''}>Folder per siswa</option></select>
+  ${b.mode==='folder'?`<label><input type="checkbox" class="opt"${b.opt?' checked':''}> boleh kosong</label>`:''}
+  <button data-a="pick">${b.mode==='folder'?'Pilih folder':'Pilih file'}</button>
+  <span class="cnt">${b.files.length?b.files.length+' file':'belum dipilih'}</span><span class="sp"></span>
+  <button data-a="up" title="Naik" aria-label="Naik">↑</button><button data-a="dn" title="Turun" aria-label="Turun">↓</button><button data-a="del" title="Hapus" aria-label="Hapus">✕</button></div>`).join('');
+}
+function setFiles(b,list){
+  b.files=list.filter(f=>/\.pdf$/i.test(f.name)&&!f.name.startsWith('.'))
+    .sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}))
+    .map(f=>{const nm=f.name.replace(/\.pdf$/i,'');return{file:f,name:f.name,nn:norm(nm),tk:toks(nm)}});
+  if(b.mode==='folder')rematch(b);
+  renderBlocks();renderMatch();
+}
+function pick(b){
+  const i=document.createElement('input');i.type='file';
+  if(b.mode==='folder')i.webkitdirectory=true;else{i.multiple=true;i.accept='.pdf,application/pdf'}
+  i.onchange=()=>setFiles(b,[...i.files]);i.click();
+}
+$('#blocks').addEventListener('click',e=>{
+  const a=e.target.dataset.a;if(!a)return;
+  const id=e.target.closest('.blk').dataset.id,k=blocks.findIndex(b=>b.id==id),b=blocks[k];
+  if(a==='pick')return pick(b);
+  if(a==='del')blocks.splice(k,1);
+  if(a==='up'&&k>0)[blocks[k-1],blocks[k]]=[blocks[k],blocks[k-1]];
+  if(a==='dn'&&k<blocks.length-1)[blocks[k+1],blocks[k]]=[blocks[k],blocks[k+1]];
+  renderBlocks();renderMatch();
+});
+$('#blocks').addEventListener('input',e=>{if(e.target.classList.contains('lbl'))B(e.target.closest('.blk').dataset.id).label=e.target.value});
+$('#blocks').addEventListener('change',e=>{
+  const t=e.target,b=B(t.closest('.blk').dataset.id);
+  if(t.classList.contains('mode')){b.mode=t.value;b.files=[];b.m=[];b.sel=[];renderBlocks();renderMatch()}
+  if(t.classList.contains('opt')){b.opt=t.checked;renderMatch()}
+});
+$('#add').onclick=()=>{addBlock('Bagian baru','file');renderBlocks()};
+$('#data').addEventListener('input',parse);
+
+/* ---------- simpan / muat susunan ---------- */
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#save').onclick=()=>dl(new Blob([JSON.stringify({pat:$('#pat').value,blocks:blocks.map(b=>({label:b.label,mode:b.mode,opt:b.opt}))},null,1)],{type:'application/json'}),'susunan-rapor.json');
+$('#load').onchange=async e=>{
+  try{const j=JSON.parse(await e.target.files[0].text());blocks=[];j.blocks.forEach(b=>addBlock(b.label,b.mode,b.opt));if(j.pat)$('#pat').value=j.pat;renderBlocks();renderMatch()}
+  catch(x){alert('File susunan tidak valid.')}
+  e.target.value='';
+};
+
+/* ---------- generate ---------- */
+const log=t=>{const l=$('#log');l.textContent+=t+'\n';l.scrollTop=l.scrollHeight};
+async function gen(test){
+  if(!window.PDFLib||!window.JSZip)return alert('Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+  if(!students.length)return alert('Isi data siswa dulu.');
+  const {PDFDocument}=PDFLib,force=$('#force').checked,cache=new Map(),names=new Set();
+  $('#log').textContent='';$('#pb').style.width='0';
+  let idx=students.map((s,i)=>i).filter(i=>force||!bad(i));
+  students.forEach((s,i)=>{if(!idx.includes(i))log('Dilewati (belum lengkap): '+s.nama)});
+  if(test)idx=idx.slice(0,1);
+  if(!idx.length)return log('Tidak ada siswa yang bisa dibuat. Periksa langkah 3.');
+  const zip=new JSZip();let done=0,fail=0;
+  for(const i of idx){
+    const s=students[i];
+    try{
+      const out=await PDFDocument.create();
+      for(const b of blocks){
+        const items=b.mode==='file'?b.files:(b.sel[i]>=0?[b.files[b.sel[i]]]:[]);
+        for(const it of items){
+          let d=cache.get(it);
+          if(!d){d=await PDFDocument.load(await it.file.arrayBuffer(),{ignoreEncryption:true});if(b.mode==='file')cache.set(it,d)}
+          (await out.copyPages(d,d.getPageIndices())).forEach(p=>out.addPage(p));
+        }
+      }
+      if(!out.getPageCount())throw new Error('tidak ada halaman');
+      let nm=$('#pat').value.replace(/\{NISN\}/gi,s.nisn).replace(/\{NIS\}/gi,s.nis).replace(/\{Nama\}/gi,s.nama).replace(/[\\/:*?"<>|]/g,'').trim()||('siswa-'+(i+1));
+      let u=nm,n=2;while(names.has(u.toLowerCase()))u=nm+' ('+n++')';names.add(u.toLowerCase());
+      const bytes=await out.save();
+      if(test){dl(new Blob([bytes],{type:'application/pdf'}),u+'.pdf');log('Contoh dibuat: '+u+'.pdf ('+out.getPageCount()+' halaman)')}
+      else zip.file(u+'.pdf',bytes);
+      done++;
+    }catch(err){fail++;log('Gagal: '+s.nama+' ('+err.message+')')}
+    $('#pb').style.width=Math.round((idx.indexOf(i)+1)/idx.length*100)+'%';
+    await new Promise(r=>setTimeout(r));
+  }
+  if(!test&&done){log('Menyusun ZIP...');dl(await zip.generateAsync({type:'blob',compression:'STORE'}),'rapor-gabungan.zip')}
+  log(`Selesai: ${done} berhasil, ${fail} gagal.`);
+}
+$('#test').onclick=()=>gen(true);
+$('#go').onclick=()=>gen(false);
+
+renderBlocks();renderStudents();renderMatch();
+</script>
+</body>
+</html>
