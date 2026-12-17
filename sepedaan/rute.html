@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rute Reel</title>
+<meta name="claude:search" content="Alat web untuk mengubah rekaman gowes atau lari (GPX, TCX, KML) menjadi video animasi vertikal untuk Story Instagram dan WhatsApp. Rute diwarnai menurut kecepatan, kamera mengikuti pesepeda, ada penanda kilometer dan profil elevasi. Mirip Strava Year in Sport atau Relive.">
+<style>
+:root{--bg:#0d0b14;--pn:#17141f;--ink:#f3f1fa;--dim:#8f8aa6;--ac:#ff5a36;--bd:#2b2637;color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f6f3ee;--pn:#fff;--ink:#1c1824;--dim:#6b6579;--ac:#e0401c;--bd:#ddd6ca}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+h1{font:800 clamp(34px,7vw,58px)/.95 "Avenir Next Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-1px;margin:0 0 8px}
+h1 i{font-style:normal;color:var(--ac)}
+.lead{color:var(--dim);max-width:46ch;margin:0 0 22px}
+.grid{display:grid;gap:22px}
+@media(min-width:820px){.grid{grid-template-columns:340px 1fr;align-items:start}.sticky{position:sticky;top:16px}}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.drop{display:block;border:2px dashed var(--bd);border-radius:14px;padding:22px 14px;text-align:center;cursor:pointer;color:var(--dim)}
+.drop:hover,.drop.on{border-color:var(--ac);color:var(--ink)}
+.drop b{display:block;color:var(--ink);font-size:17px}
+h2{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--dim);margin:18px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1;min-width:70px;padding:9px 6px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.seg button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}
+button:focus-visible,input:focus-visible,label:focus-within{outline:2px solid var(--ac);outline-offset:2px}
+input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:transparent;color:var(--ink);font:inherit}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:0;background:var(--ac);color:#fff;font:700 16px inherit;font-family:inherit;cursor:pointer;margin-top:10px}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--bd);font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.stage{display:flex;flex-direction:column;align-items:center}
+canvas{width:100%;max-width:380px;border-radius:18px;background:#000;display:block;box-shadow:0 20px 60px #0008}
+.empty{color:var(--dim);text-align:center;padding:60px 20px;border:1px dashed var(--bd);border-radius:18px;width:100%;max-width:380px}
+.hide{display:none!important}
+progress{width:100%;accent-color:var(--ac);margin-top:8px}
+video{width:100%;max-width:380px;border-radius:14px;margin-top:14px}
+.note{color:var(--dim);font-size:13px;margin-top:8px}
+.warn{color:#e69a1f}
+</style><script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script></head><body><main>
+<h1>Rute<i>Reel</i></h1>
+<p class="lead">Ubah rekaman gowes jadi video rute yang hidup: warna menurut kecepatan, kamera yang ikut meluncur. Semua diproses di perangkatmu, file tidak diunggah.</p>
+<div class="grid">
+<div class="pn">
+ <label class="drop" id="dz" for="file"><b>Pilih file rute</b>GPX, TCX, atau KML. Bisa juga diseret ke sini.</label>
+ <input id="file" type="file" class="hide" accept=".gpx,.tcx,.kml,.xml">
+ <button class="btn g" id="demo">Coba dengan rute contoh</button>
+ <div id="app" class="hide">
+  <h2>Judul</h2><input type="text" id="title" maxlength="40">
+  <h2>Format</h2><div class="seg" id="sf"><button data-v="story" class="on">Story 9:16</button><button data-v="post">Post 4:5</button><button data-v="sq">Square</button></div>
+  <h2>Tema</h2><div class="seg" id="st"><button data-v="neon" class="on">Neon</button><button data-v="sunset">Senja</button><button data-v="blue">Cetak biru</button><button data-v="paper">Kertas</button></div>
+  <h2>Durasi animasi: <b id="dv">20</b> detik</h2><input type="range" id="dur" min="8" max="45" value="20">
+  <label class="chk"><input type="checkbox" id="priv" checked> Sembunyikan 300 m awal dan akhir</label>
+  <button class="btn" id="go">Buat video MP4</button>
+  <button class="btn g" id="png">Simpan gambar akhir (PNG)</button>
+  <div id="pw" class="hide"><progress id="pr" value="0" max="1"></progress><p class="note warn">Video dirender frame demi frame, jadi hasilnya tetap mulus di HP lambat; prosesnya saja yang lebih lama. Biarkan tab tetap terbuka.</p><button class="btn g" id="cx">Batal</button></div>
+ </div>
+</div>
+<div class="stage sticky">
+ <div class="empty" id="em">Pratinjau muncul di sini setelah kamu memilih rute.</div>
+ <canvas id="cv" class="hide"></canvas>
+ <div id="out" style="width:100%;max-width:380px"></div>
+</div>
+</div></main>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),ease=x=>x*.6+sm(x)*.4,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const FM={story:[1080,1920],post:[1080,1350],sq:[1080,1080]};
+const TH={
+ neon:{bg:'#07060f',ink:'#f4f3ff',dim:'#8a86a8',ac:'#00f0ff',grid:'rgba(255,255,255,.07)',heat:1,glow:1,f:'"Avenir Next","Segoe UI",system-ui,sans-serif'},
+ sunset:{bg:'#1d0838',bg2:'#8a2250',ink:'#fff3e6',dim:'#e9b7b0',ac:'#ffd166',grid:'rgba(255,255,255,.07)',heat:1,glow:1,f:'"Avenir Next","Segoe UI",system-ui,sans-serif'},
+ blue:{bg:'#0b3a8c',ink:'#fff',dim:'#a9c6ff',ac:'#fff',grid:'rgba(255,255,255,.14)',lines:1,f:'ui-monospace,Menlo,Consolas,monospace'},
+ paper:{bg:'#ece6d6',ink:'#1f1c16',dim:'rgba(31,28,22,.55)',ac:'#c4401b',grid:'rgba(31,28,22,.07)',lines:1,f:'Georgia,"Noto Serif",serif'}
+};
+let D=null,fmt='story',sty='neon',dur=20,priv=true,busy=false,cancel=false,hh=-1;
+const cv=$('cv'),cx=cv.getContext('2d');
+function size(full){const [w,h]=FM[fmt],s=full?1:.5;cv.width=w*s;cv.height=h*s;cv.style.aspectRatio=w+'/'+h}
+
+/* ---------- parsing ---------- */
+function parse(txt){
+ const d=new DOMParser().parseFromString(txt,'text/xml'),g=(n,r=d)=>[...r.getElementsByTagNameNS('*',n)],
+ tx=(e,n)=>{const x=g(n,e)[0];return x?x.textContent.trim():''},r=[];
+ g('trkpt').concat(g('rtept')).forEach(e=>r.push({a:+e.getAttribute('lat'),o:+e.getAttribute('lon'),e:parseFloat(tx(e,'ele')),t:Date.parse(tx(e,'time'))/1e3}));
+ if(!r.length)g('Trackpoint').forEach(e=>r.push({a:parseFloat(tx(e,'LatitudeDegrees')),o:parseFloat(tx(e,'LongitudeDegrees')),e:parseFloat(tx(e,'AltitudeMeters')),t:Date.parse(tx(e,'Time'))/1e3}));
+ if(!r.length){const c=g('coordinates')[0];if(c)c.textContent.trim().split(/\s+/).forEach(s=>{const q=s.split(',');r.push({a:+q[1],o:+q[0],e:q.length>2?+q[2]:NaN,t:NaN})})}
+ return r.filter(p=>isFinite(p.a)&&isFinite(p.o));
+}
+function at(P,d){let lo=0,hi=P.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(P[m].d<=d)lo=m;else hi=m}
+ const a=P[lo],b=P[hi],k=b.d>a.d?Math.min(1,Math.max(0,(d-a.d)/(b.d-a.d))):0,L=(p,q)=>p+(q-p)*k;
+ return{x:L(a.x,b.x),y:L(a.y,b.y),e:L(a.e,b.e),t:L(a.t,b.t),d}}
+function build(r,date){
+ if(r.length<10)throw Error('Titik GPS terlalu sedikit atau format tidak didukung. Pakai GPX, TCX, atau KML.');
+ const la=r.reduce((s,p)=>s+p.a,0)/r.length,kx=Math.cos(la*Math.PI/180)*111320,hasT=r.every(p=>isFinite(p.t));
+ let le=r.find(p=>isFinite(p.e));le=le?le.e:0;const P=[];
+ for(const q of r){if(isFinite(q.e))le=q.e;const p={x:(q.o-r[0].o)*kx,y:-(q.a-la)*110540,e:le,t:q.t},l=P[P.length-1];
+  if(l){const dd=Math.hypot(p.x-l.x,p.y-l.y);if(hasT){const dt=p.t-l.t;if(dt<=0||dd/dt>50)continue}else if(dd>1000)continue}P.push(p)}
+ if(P.length<10)throw Error('Data GPS tidak terbaca dengan benar.');
+ P[0].d=0;for(let i=1;i<P.length;i++)P[i].d=P[i-1].d+Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y);
+ const tot=P[P.length-1].d;if(tot<200)throw Error('Rute terlalu pendek (di bawah 200 m).');
+ if(!hasT)P.forEach(p=>p.t=p.d/6);
+ const E=P.map((p,i)=>{let s=0,n=0;for(let j=Math.max(0,i-3);j<=Math.min(P.length-1,i+3);j++){s+=P[j].e;n++}return s/n});
+ let gain=0,mt=0,md=0,mx=0;
+ for(let i=1;i<P.length;i++){const z=E[i]-E[i-1];if(z>0)gain+=z;const dt=P[i].t-P[i-1].t,dd=P[i].d-P[i-1].d;if(dt>0&&dd/dt>=.8){mt+=dt;md+=dd}}
+ for(let i=0;i<P.length;i++){let a=i,b=i;while(a>0&&P[i].t-P[a].t<4)a--;while(b<P.length-1&&P[b].t-P[i].t<4)b++;
+  const dt=P[b].t-P[a].t;if(dt>=3)mx=Math.max(mx,Math.min(80,(P[b].d-P[a].d)/dt*3.6))}
+ const emax=Math.max(...E),emin=Math.min(...E);
+ D={P,hasT,hasE:emax-emin>1,st:{tot,gain,mt:mt||tot/6,avg:mt?md/mt*3.6:21.6,max:mx,date:date||''}};route();
+}
+function route(){
+ const {P,st,hasT}=D,tr=priv&&st.tot>2000?300:0,N=500,R={x:[],y:[],e:[],t:[],d:[],v:[],c:[]};
+ for(let k=0;k<N;k++){const q=at(P,tr+(st.tot-2*tr)*k/(N-1));R.x.push(q.x);R.y.push(q.y);R.e.push(q.e);R.t.push(q.t);R.d.push(q.d)}
+ for(let i=0;i<N;i++){const a=Math.max(0,i-4),b=Math.min(N-1,i+4),dt=R.t[b]-R.t[a];R.v.push(dt>0?Math.min(80,(R.d[b]-R.d[a])/dt*3.6):0)}
+ const s=[...R.v].sort((a,b)=>a-b),v0=s[Math.floor(N*.05)],v1=s[Math.floor(N*.95)];
+ R.hot=i=>Math.min(1,Math.max(0,(R.v[i]-v0)/Math.max(v1-v0,1)));
+ let g=0;R.g=[0];for(let i=1;i<N;i++){g+=Math.max(0,R.e[i]-R.e[i-1]);R.g.push(g)}
+ const x0=Math.min(...R.x),x1=Math.max(...R.x),y0=Math.min(...R.y),y1=Math.max(...R.y);
+ R.cx=(x0+x1)/2;R.cy=(y0+y1)/2;R.bw=Math.max(x1-x0,1);R.bh=Math.max(y1-y0,1);
+ R.emin=Math.min(...R.e);R.emax=Math.max(...R.e);R.mi=R.v.indexOf(Math.max(...R.v));R.d0=tr;D.R=R;
+}
+
+/* ---------- gambar ---------- */
+function draw(c,S,t){
+ const th=TH[sty],[W,H]=FM[fmt],R=D.R,st=D.st,N=R.x.length,hasT=D.hasT;
+ c.setTransform(S,0,0,S,0,0);c.globalAlpha=1;c.letterSpacing='0px';c.lineJoin=c.lineCap='round';
+ if(th.bg2){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,th.bg);g.addColorStop(1,th.bg2);c.fillStyle=g}else c.fillStyle=th.bg;
+ c.fillRect(0,0,W,H);
+ const rw=Math.min(1,t/dur),u=ease(rw),fi=u*(N-1),i0=Math.floor(fi),i1=Math.min(N-1,i0+1),k=fi-i0,
+  hx=R.x[i0]+(R.x[i1]-R.x[i0])*k,hy=R.y[i0]+(R.y[i1]-R.y[i0])*k,
+  top=H*.17,bot=H-500,mh=bot-top,my=(top+bot)/2,z=sm((rw-.86)/.14),
+  fit=Math.min(880/R.bw,mh*.9/R.bh),sc=fit*(2.4-1.4*z),cx0=hx+(R.cx-hx)*z,cy0=hy+(R.cy-hy)*z,
+  X=x=>W/2+(x-cx0)*sc,Y=y=>my+(y-cy0)*sc;
+ const col=i=>th.heat?'hsl('+Math.round(215-215*R.hot(i))+',95%,'+(sy=='sunset'?62:58)+'%)':th.ac;
+ var sy=sty;
+ // grid
+ const step=90,ox=((W/2-cx0*sc)%step+step)%step,oy=((my-cy0*sc)%step+step)%step;
+ c.strokeStyle=c.fillStyle=th.grid;c.lineWidth=2;
+ if(th.lines){c.beginPath();for(let x=ox;x<W;x+=step){c.moveTo(x,0);c.lineTo(x,H)}for(let y=oy;y<H;y+=step){c.moveTo(0,y);c.lineTo(W,y)}c.stroke()}
+ else for(let x=ox;x<W;x+=step)for(let y=oy;y<H;y+=step)c.fillRect(x-2,y-2,4,4);
+ c.save();c.beginPath();c.rect(0,top-40,W,mh+80);c.clip();
+ const lw=Math.max(7,11*Math.min(1.4,sc/fit/1.6));
+ // jalur hantu
+ c.beginPath();for(let i=0;i<N;i++)i?c.lineTo(X(R.x[i]),Y(R.y[i])):c.moveTo(X(R.x[i]),Y(R.y[i]));
+ c.strokeStyle=th.grid.replace(/[\d.]+\)$/,'.35)');c.lineWidth=lw*.7;c.stroke();
+ // jalur berwarna
+ const seg=(a,b)=>{c.beginPath();c.moveTo(X(R.x[a]),Y(R.y[a]));c.lineTo(X(R.x[b]),Y(R.y[b]));c.stroke()};
+ if(th.glow){c.globalAlpha=.16;c.lineWidth=lw*3.2;for(let i=1;i<=i0;i++){c.strokeStyle=col(i);seg(i-1,i)}c.globalAlpha=1}
+ c.lineWidth=lw;for(let i=1;i<=i0;i++){c.strokeStyle=col(i);seg(i-1,i)}
+ c.strokeStyle=col(i0);c.beginPath();c.moveTo(X(R.x[i0]),Y(R.y[i0]));c.lineTo(X(hx),Y(hy));c.stroke();
+ // penanda km
+ const kmN=Math.floor(st.tot/1000);c.textAlign='center';
+ for(let m=1;m<=kmN;m++){const idx=R.d.findIndex(d=>d>=m*1000);if(idx<1||idx>i0)continue;
+  const age=Math.min(1,(fi-idx)/(N*.02)),pop=1+.6*Math.max(0,1-age*4)*(1-age),r=lw*1.5*pop;
+  c.fillStyle=th.bg;c.strokeStyle=th.ink;c.lineWidth=3;c.beginPath();c.arc(X(R.x[idx]),Y(R.y[idx]),r,0,7);c.fill();c.stroke();
+  c.fillStyle=th.ink;c.font='700 '+Math.round(r*1.15)+'px '+th.f;c.textBaseline='middle';c.fillText(m,X(R.x[idx]),Y(R.y[idx])+1)}
+ c.textBaseline='alphabetic';
+ // start
+ c.fillStyle=th.ink;c.beginPath();c.arc(X(R.x[0]),Y(R.y[0]),lw*.9,0,7);c.fill();
+ // kepala
+ const ph=(t*1.1)%1;c.strokeStyle=col(i0);c.globalAlpha=1-ph;c.lineWidth=4;c.beginPath();c.arc(X(hx),Y(hy),lw*2+ph*lw*4,0,7);c.stroke();c.globalAlpha=1;
+ c.fillStyle='#fff';c.strokeStyle=col(i0);c.lineWidth=lw*.7;c.beginPath();c.arc(X(hx),Y(hy),lw*1.5,0,7);c.fill();c.stroke();
+ // lencana kecepatan maks
+ const dm=Math.abs(fi-R.mi);if(hasT&&dm<N*.03&&rw<.9){const a=1-dm/(N*.03),tx='MAKS '+fk(st.max)+' KM/J';
+  c.font='800 38px '+th.f;const w=c.measureText(tx).width+60,lx=Math.min(W-w/2-30,Math.max(w/2+30,X(R.x[R.mi]))),ly=Y(R.y[R.mi])-90;
+  c.globalAlpha=a;c.fillStyle=th.bg;c.strokeStyle=th.ac;c.lineWidth=4;c.beginPath();c.roundRect(lx-w/2,ly-42,w,68,34);c.fill();c.stroke();
+  c.fillStyle=th.ac;c.fillText(tx,lx,ly+4);c.globalAlpha=1}
+ c.restore();
+ // judul
+ c.textAlign='left';c.globalAlpha=Math.min(1,t/.8);
+ let ttl=$('title').value.trim()||'Gowes',px=84;c.font='800 '+px+'px '+th.f;c.letterSpacing='-2px';
+ while(c.measureText(ttl).width>900&&px>38){px-=4;c.font='800 '+px+'px '+th.f}
+ c.fillStyle=th.ink;c.fillText(ttl,90,130);c.letterSpacing='0px';
+ if(st.date){c.font='500 30px '+th.f;c.fillStyle=th.dim;c.fillText(st.date,90,178)}
+ // profil elevasi
+ const py0=bot+50,ph0=80;
+ if(D.hasE){const ey=e=>py0+ph0-ph0*(e-R.emin)/Math.max(R.emax-R.emin,1),ex=i=>90+900*i/(N-1);
+  c.beginPath();for(let i=0;i<N;i++)i?c.lineTo(ex(i),ey(R.e[i])):c.moveTo(ex(i),ey(R.e[i]));
+  c.strokeStyle=th.dim;c.globalAlpha=.5;c.lineWidth=3;c.stroke();c.globalAlpha=1;
+  c.beginPath();c.moveTo(90,py0+ph0);for(let i=0;i<=i0;i++)c.lineTo(ex(i),ey(R.e[i]));c.lineTo(ex(fi),py0+ph0);c.closePath();
+  c.globalAlpha=.3;c.fillStyle=th.heat?col(i0):th.ac;c.fill();c.globalAlpha=1}
+ // angka besar
+ const lv=R.v[i0],lg=R.g[N-1]?st.gain*R.g[i0]/R.g[N-1]:0,km=st.tot/1000*u;
+ const big=fk(km);c.font='800 180px '+th.f;c.letterSpacing='-6px';c.fillStyle=th.ink;c.fillText(big,86,H-250);
+ const bw=c.measureText(big).width;c.letterSpacing='0px';c.font='600 52px '+th.f;c.fillStyle=th.dim;c.fillText('km',96+bw,H-250);
+ if(hasT){c.textAlign='right';c.font='500 26px '+th.f;c.fillText('waktu',990,H-340);c.font='800 60px '+th.f;c.fillStyle=th.ink;c.fillText(fT(st.mt*u),990,H-262);c.textAlign='left'}
+ const ef=sm((t-dur*.9)/(dur*.08)+0),live=[[hasT?'kecepatan':'elevasi',hasT?fk(lv)+' km/j':Math.round(R.e[i0])+' m'],['tanjakan','+'+Math.round(lg)+' m'],[hasT?'elevasi':'jarak',hasT?Math.round(R.e[i0])+' m':fk(km)+' km']],
+  fin=[[hasT?'rata-rata':'jarak',hasT?fk(st.avg)+' km/j':fk(st.tot/1000)+' km'],[hasT?'maksimum':'elevasi maks',hasT?fk(st.max)+' km/j':Math.round(R.emax)+' m'],['tanjakan','+'+Math.round(st.gain)+' m']];
+ [[live,1-ef],[fin,ef]].forEach(([row,a])=>{if(a<.01)return;c.globalAlpha=a*Math.min(1,t/.8);row.forEach((q,i)=>{const x=90+i*300;
+  c.font='500 26px '+th.f;c.fillStyle=th.dim;c.fillText(q[0],x,H-168);c.font='800 52px '+th.f;c.fillStyle=th.ink;c.fillText(q[1],x,H-106)})});
+ c.globalAlpha=1;
+}
+function fk(n){return n.toFixed(1).replace('.',',')}
+function fT(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60,p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(c):m+':'+p(c)}
+
+/* ---------- UI ---------- */
+function loop(now){if(D&&!busy){const T=dur+2.5,t=(now/1000)%(T+.8);draw(cx,.5,Math.min(t,T))}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function ready(){size(false);$('app').classList.remove('hide');cv.classList.remove('hide');$('em').classList.add('hide');$('out').innerHTML=''}
+function openTxt(txt){try{const r=parse(txt),h=hh;build(r,r.length&&isFinite(r[0].t)?new Date(r[0].t*1000).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'');
+ const hr=isFinite(r[0].t)?new Date(r[0].t*1000).getHours():-1;
+ $('title').value=hr<0?'Gowes':hr<10?'Gowes Pagi':hr<15?'Gowes Siang':hr<18?'Gowes Sore':'Gowes Malam';ready()}catch(e){alert(e.message||'File tidak bisa dibaca.')}}
+$('file').onchange=async e=>{const f=e.target.files[0];if(f)openTxt(await f.text())};
+const dz=$('dz');dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');
+dz.ondrop=async e=>{e.preventDefault();dz.classList.remove('on');const f=e.dataTransfer.files[0];if(f)openTxt(await f.text())};
+$('demo').onclick=()=>{const r=[];let t=1.7e9;
+ for(let i=0;i<700;i++){const a=i/700*6.2832,rr=1+.28*Math.sin(3*a)+.12*Math.cos(5*a+1),sp=Math.max(2.5,6.5+3.5*Math.sin(a*2)+2.5*Math.sin(a*7));
+  t+=20/sp;r.push({a:-7.57+rr*.02*Math.sin(a),o:110.82+rr*.02*Math.cos(a),e:120+40*Math.sin(a*2)+25*Math.sin(a*5),t})}
+ build(r,'Contoh rute');$('title').value='Gowes Sore';ready()};
+const seg=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;fn(b.dataset.v);[...$(id).children].forEach(x=>x.classList.toggle('on',x===b))};
+seg('sf',v=>{fmt=v;size(false)});seg('st',v=>sty=v);
+$('dur').oninput=e=>{dur=+e.target.value;$('dv').textContent=dur};
+$('priv').onchange=e=>{priv=e.target.checked;if(D)route()};
+$('cx').onclick=()=>cancel=true;
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+$('png').onclick=()=>{const [w,h]=FM[fmt],c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),1,dur+2.5);c.toBlob(b=>dl(b,'rute-reel.png'),'image/png')};
+
+$('go').onclick=async()=>{
+ if(!window.VideoEncoder||!window.Mp4Muxer)return _old();
+ const [w0,h0]=FM[fmt];let cfg=null;
+ for(const s of [1,.667,.5]){const w=Math.round(w0*s/2)*2,h=Math.round(h0*s/2)*2;
+  for(const codec of ['avc1.640033','avc1.640028','avc1.4d0028']){const c={codec,width:w,height:h,bitrate:Math.round(w*h*4),framerate:30};
+   const r=await VideoEncoder.isConfigSupported(c).catch(()=>({}));if(r.supported){cfg=c;break}}
+  if(cfg)break}
+ if(!cfg)return _old();
+ busy=true;cancel=false;$('go').classList.add('hide');$('pw').classList.remove('hide');$('out').innerHTML='';
+ let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+ let enc=null;
+ try{
+  const W=cfg.width,H=cfg.height,c2=document.createElement('canvas');c2.width=W;c2.height=H;const ctx=c2.getContext('2d');
+  const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:'avc',width:W,height:H},fastStart:'in-memory'});
+  let err=null;enc=new VideoEncoder({output:(ch,m)=>mux.addVideoChunk(ch,m),error:e=>err=e});enc.configure(cfg);
+  const n=Math.round((dur+2.5)*30);
+  for(let i=0;i<n;i++){
+   if(cancel||err)break;
+   draw(ctx,W/w0,i/30);
+   const f=new VideoFrame(c2,{timestamp:Math.round(i*1e6/30),duration:Math.round(1e6/30)});
+   enc.encode(f,{keyFrame:i%30===0});f.close();
+   while(enc.encodeQueueSize>6)await sleep(4);
+   if(i%4===0){$('pr').value=i/n;await sleep(0)}}
+  if(err)throw err;
+  if(cancel){enc.close();return}
+  await enc.flush();mux.finalize();
+  const blob=new Blob([mux.target.buffer],{type:'video/mp4'}),file=new File([blob],'rute-reel.mp4',{type:'video/mp4'}),url=URL.createObjectURL(blob),o=$('out');
+  o.innerHTML='<video controls playsinline loop src="'+url+'"></video>';
+  const d=document.createElement('button');d.className='btn';d.textContent='Simpan video (MP4)';d.onclick=()=>dl(blob,file.name);o.appendChild(d);
+  if(navigator.canShare&&navigator.canShare({files:[file]})){const s=document.createElement('button');s.className='btn g';s.textContent='Bagikan ke IG atau WA';s.onclick=()=>navigator.share({files:[file]}).catch(()=>{});o.appendChild(s)}
+ }catch(e){alert('Gagal membuat video: '+(e.message||e));try{enc&&enc.state!=='closed'&&enc.close()}catch(_){}}
+ finally{busy=false;$('pw').classList.add('hide');$('go').classList.remove('hide');try{wl&&wl.release()}catch(e){}}
+};
+const _old=async()=>{
+ if(!window.MediaRecorder||!cv.captureStream){alert('Browser ini belum bisa merekam video. Pakai Chrome atau Safari terbaru.');return}
+ const mt=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+ if(!mt){alert('Tidak ada format video yang didukung browser ini.');return}
+ busy=true;cancel=false;$('go').classList.add('hide');$('pw').classList.remove('hide');$('out').innerHTML='';
+ let wl=null;try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+ try{
+  size(true);const T=dur+2.5,ch=[],mr=new MediaRecorder(cv.captureStream(30),{mimeType:mt,videoBitsPerSecond:9e6});
+  mr.ondataavailable=e=>e.data.size&&ch.push(e.data);const done=new Promise(r=>mr.onstop=r);
+  draw(cx,1,0);mr.start();const t0=performance.now();
+  await new Promise(res=>{const f=()=>{const t=(performance.now()-t0)/1000;if(t>=T||cancel){res();return}draw(cx,1,t);$('pr').value=t/T;requestAnimationFrame(f)};f()});
+  draw(cx,1,T);await sleep(250);mr.stop();await done;
+  if(cancel)return;
+  const ext=mt.includes('mp4')?'mp4':'webm',blob=new Blob(ch,{type:mt.split(';')[0]}),file=new File([blob],'rute-reel.'+ext,{type:blob.type}),url=URL.createObjectURL(blob),o=$('out');
+  o.innerHTML='<video controls playsinline loop src="'+url+'"></video>';
+  const d=document.createElement('button');d.className='btn';d.textContent='Simpan video ('+ext.toUpperCase()+')';d.onclick=()=>dl(blob,file.name);o.appendChild(d);
+  if(navigator.canShare&&navigator.canShare({files:[file]})){const s=document.createElement('button');s.className='btn g';s.textContent='Bagikan ke IG atau WA';s.onclick=()=>navigator.share({files:[file]}).catch(()=>{});o.appendChild(s)}
+  if(ext==='webm'){const n=document.createElement('p');n.className='note';n.textContent='Browser ini menghasilkan WEBM. Instagram lebih cocok dengan MP4, jadi coba rekam di Chrome Android atau Safari.';o.appendChild(n)}
+ }catch(e){alert('Gagal merekam: '+(e.message||e))}
+ finally{busy=false;size(false);$('pw').classList.add('hide');$('go').classList.remove('hide');try{wl&&wl.release()}catch(e){}}
+};
+</script></body></html>
