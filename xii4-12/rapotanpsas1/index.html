@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Pesan WA - Rapot Semester Ganjil 2026/2027</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            wa: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar yang rapi */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Ikon Pesan / WA -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+            Generator Pesan WA - Rapot Semester Ganjil 2026/2027
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Paste data langsung dari Excel untuk membuat & menyalin pesan akun orang tua siswa dengan cepat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ringkasan Status Singkat di Header -->
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <div class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">
+          Total: <span id="stat-total" class="font-bold text-slate-900">0</span>
+        </div>
+        <div class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">
+          Terkirim: <span id="stat-sent" class="font-bold text-emerald-800">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 flex-1">
+
+    <!-- Panel Input Data & Template -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- 1. Area Paste Data Excel -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">1</span>
+              Paste Data dari Excel (TSV)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Urutan kolom: NIS, Nama, Kelas, Telepon, BRIVA, Tagihan, eMail, PIN (header opsional).
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-load-sample"
+            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Muat Contoh Data
+          </button>
+        </div>
+
+        <textarea
+          id="excel-input"
+          rows="9"
+          placeholder="Paste baris data langsung dari Microsoft Excel di sini..."
+          class="w-full flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 p-3 text-xs font-mono text-slate-800 transition outline-none resize-y"
+        ></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4">
+          <p id="parse-info" class="text-xs text-slate-500">Siap memproses data.</p>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="btn-clear"
+              class="px-4 py-2 rounded-xl text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+            >
+              Bersihkan
+            </button>
+            <button
+              type="button"
+              id="btn-process"
+              class="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer flex items-center gap-1.5"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Proses Data
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Editor Template Pesan WA -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold flex items-center justify-center">2</span>
+              Editor Template Pesan WA
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Klik variabel di bawah untuk menyisipkan ke dalam template.
+            </p>
+          </div>
+          <button
+            type="button"
+            id="btn-reset-template"
+            class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            Reset Template
+          </button>
+        </div>
+
+        <!-- Panel Variabel yang Bisa Diklik -->
+        <div class="flex flex-wrap gap-1.5 mb-2.5" id="variable-chips">
+          <!-- Di-render lewat JS -->
+        </div>
+
+        <textarea
+          id="template-input"
+          rows="9"
+          class="w-full flex-1 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 p-3 text-sm text-slate-800 leading-relaxed transition outline-none resize-y"
+        ></textarea>
+
+        <div class="mt-3 flex items-center justify-between text-xs text-slate-500">
+          <span>Gunakan <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700">*teks*</code> untuk huruf tebal di WhatsApp.</span>
+          <span class="text-emerald-600 font-medium">Auto-update aktif</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 3. Filter, Pencarian & Daftar Kartu Pesan -->
+    <section class="space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Kotak Pencarian -->
+        <div class="relative flex-1 max-w-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari Nama, NIS, atau Kelas..."
+            class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"
+          />
+        </div>
+
+        <!-- Filter & Aksi Cepat -->
+        <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+          <select
+            id="status-filter"
+            class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 focus:border-emerald-500 outline-none cursor-pointer"
+          >
+            <option value="all">Semua Status</option>
+            <option value="unsent">Belum Dikirim</option>
+            <option value="sent">Sudah Dikirim</option>
+          </select>
+
+          <button
+            type="button"
+            id="btn-reset-sent"
+            class="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+            title="Reset semua centang status sudah dikirim"
+          >
+            Reset Status Kirim
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu Siswa -->
+      <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Kartu siswa akan dirender di sini -->
+      </div>
+
+      <!-- Tampilan Kosong -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h3 class="text-sm font-semibold text-slate-800">Tidak ada data siswa yang ditampilkan</h3>
+        <p class="text-xs text-slate-500 mt-1">Paste data dari Excel di atas lalu klik "Proses Data", atau ubah kata kunci pencarian.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div id="toast-inner" class="bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Pesan berhasil disalin!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-xs text-slate-500">
+      Semua data diproses secara lokal di browser Anda (tidak dikirim ke server manapun).
+    </div>
+  </footer>
+
+  <script>
+    // Data contoh sesuai struktur Excel pengguna
+    const SAMPLE_TSV = `NIS\tNama\tKelas\tTelepon\tBRIVA\tTagihan\teMail\tPIN
+24121004\tAbimanyu Fadhil Rachman\tXII-D (ICT 4)\t6285894443891\t717846624121004\t0\tST14.24121004@alabidin.id\t979174
+24121041\tDarwinda Kertayuga\tXII-D (ICT 4)\t628122988750\t717846624121041\t0\tST14.24121041@alabidin.id\t702379
+24121043\tDeco Wibowo\tXII-D (ICT 4)\t6281226108214\t717846624121043\t11.712.800\tST14.24121043@alabidin.id\t385477
+24121045\tDevara Ardhana Pradita\tXII-D (ICT 4)\t6281398794267\t717846624121045\t840.000\tST14.24121045@alabidin.id\t745954`;
+
+    // Template pesan WhatsApp default
+    const DEFAULT_TEMPLATE = `Assalamu'alaikum Wr. Wb.
+
+Yth. Bapak/Ibu Orang Tua/Wali dari:
+*Nama:* {nama}
+*Kelas:* {kelas}
+
+Berikut kami sampaikan informasi akun untuk mengakses *Rapot Semester Ganjil 2026/2027*:
+
+*Username (No. HP):* {telepon}
+*PIN:* {pin}
+
+Mohon simpan informasi ini dengan baik. Apabila terdapat kendala saat login, silakan hubungi wali kelas.
+
+Terima kasih atas perhatian dan kerja samanya.
+Wassalamu'alaikum Wr. Wb.`;
+
+    // Daftar variabel yang tersedia
+    const VARIABLES = [
+      { key: '{nama}', label: 'Nama' },
+      { key: '{nis}', label: 'NIS' },
+      { key: '{kelas}', label: 'Kelas' },
+      { key: '{telepon}', label: 'Telepon' },
+      { key: '{pin}', label: 'PIN' },
+      { key: '{briva}', label: 'BRIVA' },
+      { key: '{tagihan}', label: 'Tagihan' },
+      { key: '{email}', label: 'eMail' },
+    ];
+
+    // State aplikasi
+    let students = [];
+    let sentMap = new Map(); // Key: nis/index unik -> boolean
+
+    // Elemen DOM
+    const excelInput = document.getElementById('excel-input');
+    const templateInput = document.getElementById('template-input');
+    const variableChips = document.getElementById('variable-chips');
+    const btnLoadSample = document.getElementById('btn-load-sample');
+    const btnProcess = document.getElementById('btn-process');
+    const btnClear = document.getElementById('btn-clear');
+    const btnResetTemplate = document.getElementById('btn-reset-template');
+    const btnResetSent = document.getElementById('btn-reset-sent');
+    const searchInput = document.getElementById('search-input');
+    const statusFilter = document.getElementById('status-filter');
+    const cardsContainer = document.getElementById('cards-container');
+    const emptyState = document.getElementById('empty-state');
+    const statTotal = document.getElementById('stat-total');
+    const statSent = document.getElementById('stat-sent');
+    const parseInfo = document.getElementById('parse-info');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+
+    let toastTimer = null;
+
+    // Menampilkan notifikasi toast (pengganti alert)
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2200);
+    }
+
+    // Escape HTML untuk mencegah XSS saat merender teks
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text == null ? '' : String(text);
+      return div.innerHTML;
+    }
+
+    // Membersihkan nomor telepon untuk link wa.me
+    function cleanPhoneForWA(phone) {
+      let cleaned = String(phone || '').replace(/\D/g, '');
+      if (cleaned.startsWith('0')) {
+        cleaned = '62' + cleaned.slice(1);
+      } else if (cleaned.startsWith('8')) {
+        cleaned = '62' + cleaned;
+      }
+      return cleaned;
+    }
+
+    // Menyalin teks ke clipboard dengan fallback execCommand
+    function copyToClipboard(text) {
+      return new Promise((resolve, reject) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(resolve).catch(() => {
+            fallbackCopy(text) ? resolve() : reject();
+          });
+        } else {
+          fallbackCopy(text) ? resolve() : reject();
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        document.body.removeChild(ta);
+        return false;
+      }
+    }
+
+    // Merender tombol variabel pada editor template
+    function renderVariableChips() {
+      variableChips.innerHTML = VARIABLES.map(v => `
+        <button
+          type="button"
+          data-var="${v.key}"
+          class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium transition cursor-pointer"
+          title="Sisipkan ${v.label}"
+        >
+          ${v.key}
+        </button>
+      `).join('');
+
+      variableChips.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const token = btn.getAttribute('data-var');
+          const start = templateInput.selectionStart;
+          const end = templateInput.selectionEnd;
+          const val = templateInput.value;
+          templateInput.value = val.slice(0, start) + token + val.slice(end);
+          templateInput.focus();
+          templateInput.selectionStart = templateInput.selectionEnd = start + token.length;
+          renderCards();
+        });
+      });
+    }
+
+    // Deteksi apakah baris pertama merupakan header
+    function isHeaderRow(cols) {
+      const joined = cols.join(' ').toLowerCase();
+      return (
+        (joined.includes('nis') && joined.includes('nama')) ||
+        (joined.includes('telepon') && joined.includes('pin'))
+      );
+    }
+
+    // Memetakan indeks kolom dari header jika ada
+    function mapHeaderIndices(headerCols) {
+      const lower = headerCols.map(h => h.trim().toLowerCase());
+      const findIdx = (keywords, fallback) => {
+        const idx = lower.findIndex(h => keywords.some(k => h.includes(k)));
+        return idx >= 0 ? idx : fallback;
+      };
+      return {
+        nis: findIdx(['nis'], 0),
+        nama: findIdx(['nama'], 1),
+        kelas: findIdx(['kelas'], 2),
+        telepon: findIdx(['telepon', 'telp', 'hp', 'wa', 'phone'], 3),
+        briva: findIdx(['briva'], 4),
+        tagihan: findIdx(['tagihan'], 5),
+        email: findIdx(['email', 'mail'], 6),
+        pin: findIdx(['pin'], 7),
+      };
+    }
+
+    // Parsing data TSV dari Excel
+    function parseExcelData(rawText) {
+      const lines = rawText
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+
+      if (lines.length === 0) {
+        students = [];
+        parseInfo.textContent = 'Tidak ada data untuk diproses.';
+        updateStats();
+        renderCards();
+        return;
+      }
+
+      // Gunakan tab sebagai pemisah utama (TSV dari Excel)
+      const splitLine = (line) => line.split('\t').map(c => c.trim());
+
+      let startIdx = 0;
+      let colMap = {
+        nis: 0,
+        nama: 1,
+        kelas: 2,
+        telepon: 3,
+        briva: 4,
+        tagihan: 5,
+        email: 6,
+        pin: 7,
+      };
+
+      const firstCols = splitLine(lines[0]);
+      if (isHeaderRow(firstCols)) {
+        colMap = mapHeaderIndices(firstCols);
+        startIdx = 1;
+      }
+
+      const parsed = [];
+      for (let i = startIdx; i < lines.length; i++) {
+        const cols = splitLine(lines[i]);
+        // Abaikan baris yang terlalu kosong
+        if (cols.length < 2 && !cols[0]) continue;
+
+        const nis = cols[colMap.nis] || '';
+        const nama = cols[colMap.nama] || '';
+        const kelas = cols[colMap.kelas] || '';
+        const telepon = cols[colMap.telepon] || '';
+        const briva = cols[colMap.briva] || '';
+        const tagihan = cols[colMap.tagihan] || '0';
+        const email = cols[colMap.email] || '';
+        const pin = cols[colMap.pin] || '';
+
+        const uid = nis || `row-${i}`;
+        parsed.push({
+          uid,
+          nis,
+          nama,
+          kelas,
+          telepon,
+          briva,
+          tagihan,
+          email,
+          pin,
+        });
+      }
+
+      students = parsed;
+      parseInfo.textContent = `Berhasil memuat ${students.length} data siswa.`;
+      updateStats();
+      renderCards();
+    }
+
+    // Menghasilkan teks pesan WA untuk satu siswa
+    function generateMessage(student) {
+      const template = templateInput.value;
+      return template
+        .replace(/\{nama\}/gi, student.nama)
+        .replace(/\{nis\}/gi, student.nis)
+        .replace(/\{kelas\}/gi, student.kelas)
+        .replace(/\{telepon\}/gi, student.telepon)
+        .replace(/\{pin\}/gi, student.pin)
+        .replace(/\{briva\}/gi, student.briva)
+        .replace(/\{tagihan\}/gi, student.tagihan)
+        .replace(/\{email\}/gi, student.email);
+    }
+
+    // Memperbarui statistik total & terkirim
+    function updateStats() {
+      const total = students.length;
+      let sent = 0;
+      students.forEach(s => {
+        if (sentMap.get(s.uid)) sent++;
+      });
+      statTotal.textContent = total;
+      statSent.textContent = sent;
+    }
+
+    // Merender daftar kartu siswa
+    function renderCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filter = statusFilter.value;
+
+      const filtered = students.filter(s => {
+        const isSent = !!sentMap.get(s.uid);
+        if (filter === 'sent' && !isSent) return false;
+        if (filter === 'unsent' && isSent) return false;
+
+        if (!query) return true;
+        return (
+          s.nama.toLowerCase().includes(query) ||
+          s.nis.toLowerCase().includes(query) ||
+          s.kelas.toLowerCase().includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      cardsContainer.innerHTML = filtered.map(s => {
+        const isSent = !!sentMap.get(s.uid);
+        const message = generateMessage(s);
+        const waPhone = cleanPhoneForWA(s.telepon);
+        const waUrl = `https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`;
+
+        const cardClasses = isSent
+          ? 'bg-emerald-50/70 border-emerald-300'
+          : 'bg-white border-slate-200 hover:border-slate-300';
+
+        return `
+          <article
+            data-uid="${escapeHtml(s.uid)}"
+            class="rounded-2xl border shadow-sm transition-all duration-200 flex flex-col overflow-hidden ${cardClasses}"
+          >
+            <!-- Header Kartu -->
+            <div class="p-4 border-b border-slate-200/70 flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base truncate" title="${escapeHtml(s.nama)}">
+                  ${escapeHtml(s.nama || '(Tanpa Nama)')}
+                </h3>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-slate-600">
+                  <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-slate-700">NIS: ${escapeHtml(s.nis || '-')}</span>
+                  <span>${escapeHtml(s.kelas || '-')}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-slate-500">
+                  <span>HP: <strong class="text-slate-700">${escapeHtml(s.telepon || '-')}</strong></span>
+                  <span>PIN: <strong class="text-emerald-700 font-mono">${escapeHtml(s.pin || '-')}</strong></span>
+                </div>
+              </div>
+
+              <!-- Checkbox Status Dikirim -->
+              <label class="flex items-center gap-1.5 text-xs font-medium cursor-pointer shrink-0 select-none px-2.5 py-1.5 rounded-lg border ${
+                isSent
+                  ? 'bg-emerald-100 border-emerald-300 text-emerald-800'
+                  : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+              }">
+                <input
+                  type="checkbox"
+                  class="chk-sent w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+                  data-uid="${escapeHtml(s.uid)}"
+                  ${isSent ? 'checked' : ''}
+                />
+                <span>${isSent ? 'Terkirim' : 'Sudah Dikirim'}</span>
+              </label>
+            </div>
+
+            <!-- Pratinjau Pesan WA -->
+            <div class="p-4 flex-1">
+              <div class="rounded-xl bg-slate-50/90 border border-slate-200/80 p-3 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap leading-relaxed font-sans max-h-56 overflow-y-auto">${escapeHtml(message)}</div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="px-4 pb-4 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                class="btn-copy flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition cursor-pointer flex items-center justify-center gap-2 shadow-sm ${
+                  isSent
+                    ? 'bg-emerald-700 hover:bg-emerald-800 text-white'
+                    : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                }"
+                data-uid="${escapeHtml(s.uid)}"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Pesan</span>
+              </button>
+
+              <a
+                href="${waUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-wa py-2.5 px-4 rounded-xl text-sm font-semibold border border-emerald-600 text-emerald-700 bg-white hover:bg-emerald-50 transition flex items-center justify-center gap-1.5"
+                data-uid="${escapeHtml(s.uid)}"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+                <span>Buka di WA</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      bindCardEvents();
+    }
+
+    // Event listener untuk setiap kartu
+    function bindCardEvents() {
+      // Tombol Copy Pesan
+      cardsContainer.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const uid = btn.getAttribute('data-uid');
+          const student = students.find(s => s.uid === uid);
+          if (!student) return;
+
+          const message = generateMessage(student);
+          copyToClipboard(message)
+            .then(() => {
+              // Tandai otomatis sebagai sudah dikirim/disalin
+              sentMap.set(uid, true);
+              updateStats();
+              showToast(`Pesan untuk ${student.nama} tersalin!`);
+
+              // Ubah teks tombol sesaat
+              const span = btn.querySelector('span');
+              if (span) span.textContent = 'Tersalin!';
+              setTimeout(() => {
+                renderCards();
+              }, 600);
+            })
+            .catch(() => {
+              showToast('Gagal menyalin pesan, silakan salin manual.');
+            });
+        });
+      });
+
+      // Checkbox manual sudah dikirim
+      cardsContainer.querySelectorAll('.chk-sent').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const uid = chk.getAttribute('data-uid');
+          sentMap.set(uid, chk.checked);
+          updateStats();
+          renderCards();
+        });
+      });
+
+      // Klik Buka di WA juga otomatis menandai terkirim
+      cardsContainer.querySelectorAll('.btn-wa').forEach(link => {
+        link.addEventListener('click', () => {
+          const uid = link.getAttribute('data-uid');
+          sentMap.set(uid, true);
+          updateStats();
+          setTimeout(() => renderCards(), 150);
+        });
+      });
+    }
+
+    // Event Listener Global
+    btnLoadSample.addEventListener('click', () => {
+      excelInput.value = SAMPLE_TSV;
+      parseExcelData(SAMPLE_TSV);
+      showToast('Contoh data berhasil dimuat.');
+    });
+
+    btnProcess.addEventListener('click', () => {
+      parseExcelData(excelInput.value);
+      if (students.length > 0) {
+        showToast(`${students.length} data siswa berhasil diproses!`);
+      }
+    });
+
+    btnClear.addEventListener('click', () => {
+      excelInput.value = '';
+      students = [];
+      sentMap.clear();
+      parseInfo.textContent = 'Data telah dibersihkan.';
+      updateStats();
+      renderCards();
+    });
+
+    btnResetTemplate.addEventListener('click', () => {
+      templateInput.value = DEFAULT_TEMPLATE;
+      renderCards();
+      showToast('Template dikembalikan ke default.');
+    });
+
+    btnResetSent.addEventListener('click', () => {
+      sentMap.clear();
+      updateStats();
+      renderCards();
+      showToast('Status pengiriman telah direset.');
+    });
+
+    templateInput.addEventListener('input', () => {
+      renderCards();
+    });
+
+    searchInput.addEventListener('input', () => {
+      renderCards();
+    });
+
+    statusFilter.addEventListener('change', () => {
+      renderCards();
+    });
+
+    // Inisialisasi awal saat halaman dimuat
+    function init() {
+      renderVariableChips();
+      templateInput.value = DEFAULT_TEMPLATE;
+      excelInput.value = SAMPLE_TSV;
+      parseExcelData(SAMPLE_TSV);
+    }
+
+    init();
+  </script>
+</body>
+</html>
