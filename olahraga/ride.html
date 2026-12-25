@@ -39,23 +39,45 @@ const atTime=t=>{const V=R.V;let l=0,h=V.length-1;while(l<h){const c=(l+h)>>1;V[
 const atDist=m=>R.V.find(p=>p.m>=m)||R.V.at(-1);
 const heading=m=>{const a=atDist(m-120),b=atDist(m+180);return Math.atan2((b[0]-a[0])*Math.cos(a[1]*R2),b[1]-a[1])/R2};
 
+
 // ---------- pesepeda three.js ----------
 const gl=new THREE.WebGLRenderer({alpha:true,antialias:true});gl.setSize(600,600,false);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50),bike=new THREE.Group();scene.add(bike);
-const mat=c=>new THREE.MeshBasicMaterial({color:c}),cyan=mat('#35f0ff'),org=mat('#ff5a36'),white=mat('#ffffff');
-const V3=(x,y,z=0)=>new THREE.Vector3(x,y,z),cyl=new THREE.CylinderGeometry(1,1,1,10),up=V3(0,1);
-const bar=(m,r)=>{const s=new THREE.Mesh(cyl,m);bike.add(s);s.set=(a,b)=>{const d=b.clone().sub(a),n=d.length();s.scale.set(r,n,r);s.position.copy(a).addScaledVector(d,.5);s.quaternion.setFromUnitVectors(up,d.divideScalar(n));return s};return s};
-const wheels=[-.75,.75].map(px=>{const g=new THREE.Group();g.position.set(px,.5,0);g.add(new THREE.Mesh(new THREE.TorusGeometry(.48,.05,8,36),cyan));for(let i=0;i<3;i++){const s=new THREE.Mesh(cyl,white);s.scale.set(.012,.92,.012);s.rotation.z=i*Math.PI/3;g.add(s)}bike.add(g);return g});
-const hip=V3(-.28,1.25),sh=V3(.3,1.72),crank=V3(-.05,.5);
-[[V3(-.75,.5),crank],[crank,V3(.48,1.05)],[V3(-.75,.5),V3(-.3,1.12)],[crank,V3(-.3,1.12)],[V3(-.3,1.12),V3(.48,1.05)],[V3(.75,.5),V3(.45,1.2)]].forEach(([a,b])=>bar(white,.035).set(a,b));
-bar(org,.14).set(hip,sh);bar(org,.05).set(sh,V3(.48,1.2,.18));bar(org,.05).set(sh,V3(.48,1.2,-.18));
-const head=new THREE.Mesh(new THREE.SphereGeometry(.17,20,14),white);head.position.set(.46,1.95,0);bike.add(head);
-const legs=[1,-1].map(s=>({s,a:bar(org,.085),b:bar(org,.06)}));
+scene.add(new THREE.HemisphereLight('#ffffff','#584a80',2.4));
+const sun=new THREE.DirectionalLight('#ffe0c0',1.8);sun.position.set(-3,5,4);scene.add(sun);
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+const jersey=mat('#ff5a36'),shorts=mat('#34407a'),skin=mat('#e0a377'),frm=mat('#35f0ff'),tire=mat('#252836'),white=mat('#f4f4fa');
+const V3=(x,y,z=0)=>new THREE.Vector3(x,y,z),up=V3(0,1);
+const add=(geo,m,p,parent=bike)=>{const o=new THREE.Mesh(geo,m);if(p)o.position.copy(p);parent.add(o);return o};
+const ball=(m,r,p)=>add(new THREE.SphereGeometry(r,16,12),m,p);
+const limb=(m,r1,r2)=>{const o=add(new THREE.CylinderGeometry(r2,r1,1,14),m),j=ball(m,r1),k=ball(m,r2);
+  o.set=(a,b)=>{const d=b.clone().sub(a),n=d.length();o.scale.y=n;o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(up,d.divideScalar(n));j.position.copy(a);k.position.copy(b)};return o};
+const wheels=[-.75,.75].map(px=>{const g=new THREE.Group();g.position.set(px,.5,0);bike.add(g);
+  add(new THREE.TorusGeometry(.47,.04,10,48),tire,null,g);add(new THREE.TorusGeometry(.425,.016,8,48),white,null,g);
+  for(let i=0;i<3;i++)add(new THREE.CylinderGeometry(.007,.007,.85,6),white,null,g).rotation.z=i*Math.PI/3;return g});
+const rear=V3(-.75,.5),front=V3(.75,.5),bb=V3(-.05,.5),seat=V3(-.24,1.2),ht=V3(.46,1.27),hb=V3(.52,1.07);
+[[rear,bb],[rear,seat],[bb,seat],[seat,ht],[bb,hb],[hb,ht],[hb,front],[seat,V3(-.3,1.36)],[ht,V3(.6,1.36)]].forEach(([a,b])=>limb(frm,.028,.028).set(a,b));
+ball(tire,.08,V3(-.31,1.38)).scale.set(2,.5,1);
+limb(tire,.025,.025).set(V3(.6,1.36,-.2),V3(.6,1.36,.2));
+const hip=V3(-.27,1.47),sh=V3(.27,1.95);
+const torso=new THREE.Group();bike.add(torso);
+const body=limb(jersey,.13,.17);body.set(hip,sh);body.scale.z=1.25;
+ball(shorts,.15,hip);
+limb(skin,.055,.05).set(sh,V3(.39,2.08));
+ball(skin,.135,V3(.43,2.17));
+add(new THREE.SphereGeometry(.16,20,10,0,Math.PI*2,0,Math.PI/2),white,V3(.42,2.21)).rotation.z=-.2;
+// sendi dua ruas (IK): lutut ke depan, siku ke bawah
+const joint=(a,c,l1,l2,s)=>{const d=c.clone().sub(a),n=Math.min(d.length(),l1+l2-.001),u=d.normalize(),k=(l1*l1-l2*l2+n*n)/(2*n),h=Math.sqrt(Math.max(0,l1*l1-k*k))*s;return a.clone().addScaledVector(u,k).add(V3(-u.y*h,u.x*h))};
+[1,-1].forEach(s=>{const a=V3(.27,1.92,s*.2),c=V3(.6,1.39,s*.19),e=joint(a,c,.36,.34,-1);e.z=s*.22;
+  limb(jersey,.072,.052).set(a,e);limb(skin,.05,.036).set(e,c);ball(tire,.052,c)});
+const legs=[1,-1].map(s=>({s,a:limb(shorts,.105,.07),b:limb(skin,.068,.042),shoe:ball(white,.07),crank:limb(white,.022,.022)}));
 function rider(ph,rel,pitch){
-  wheels.forEach(w=>w.rotation.z=-ph*2);
-  legs.forEach(({s,a,b},i)=>{const q=ph+i*Math.PI,foot=V3(crank.x+Math.cos(-q)*.22,crank.y+Math.sin(-q)*.22,s*.14),h=V3(hip.x,hip.y,s*.12),d=foot.clone().sub(h),n=Math.min(d.length(),1.09),knee=h.clone().addScaledVector(d,.5);const o=Math.sqrt(Math.max(0,.55*.55-n*n/4)),u=d.normalize();knee.x+=-u.y*o;knee.y+=u.x*o;a.set(h,knee);b.set(knee,foot)});
-  bike.rotation.y=(90-rel)*R2;
-  cam.position.set(0,.9+6*Math.cos(pitch*R2),6*Math.sin(pitch*R2));cam.lookAt(0,.9,0);gl.render(scene,cam);
+  wheels.forEach(w=>w.rotation.z=-ph*1.5);
+  legs.forEach(({s,a,b,shoe,crank},i)=>{const q=-(ph+i*Math.PI),pedal=V3(bb.x+Math.cos(q)*.22,bb.y+Math.sin(q)*.22,s*.15),
+    ankle=pedal.clone().add(V3(-.07,.11)),h=V3(hip.x,hip.y,s*.11),knee=joint(h,ankle,.62,.62,1);knee.z=s*.13;
+    a.set(h,knee);b.set(knee,ankle);shoe.position.copy(pedal).add(V3(0,.05));shoe.scale.set(1.8,.8,1);crank.set(V3(bb.x,bb.y,s*.08),pedal)});
+  bike.rotation.y=(42-(rel-20)*.5)*R2; // tampak serong agar kayuhan terlihat
+  cam.position.set(0,1.15+6*Math.cos(pitch*R2),6*Math.sin(pitch*R2));cam.lookAt(0,1.15,0);gl.render(scene,cam);
 }
 
 // ---------- peta ----------
@@ -165,4 +187,4 @@ map.once('load',()=>{
   $('msg').textContent='Peta siap.';t0=performance.now();
   (function loop(now){if(!busy)frame(Math.floor(Math.max(0,(now||t0)-t0)/1000*FPS)%N);requestAnimationFrame(loop)})();
 });
-</script>
+</script></html>
