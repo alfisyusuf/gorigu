@@ -1,0 +1,166 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Runner</title>
+<style>
+@import url(https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,900&display=swap);
+body{margin:0;background:#07051a;color:#eef;font:16px system-ui;display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:16px}
+canvas{height:88vh;max-width:100%;aspect-ratio:9/16;object-fit:contain;border-radius:12px}
+aside{max-width:320px;display:flex;flex-direction:column;gap:12px}
+input,button,a{font:inherit;padding:10px;border-radius:8px;border:1px solid #557;background:#15123a;color:#eef}
+button{background:#ff2d95;border:0;font-weight:700;cursor:pointer}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<aside>
+<label>File aktivitas (FIT, TCX, GPX, KML)<br><input id="file" type="file" accept=".fit,.tcx,.gpx,.kml"></label>
+<label>Judul<br><input id="title" value="Lunch Run"></label>
+<label>Jarak km (isi jika tidak ada di file)<br><input id="km" type="number" step="0.01"></label>
+<label>Durasi menit (isi jika tidak ada di file)<br><input id="min" type="number" step="0.1"></label>
+<button id="exp">Export video 15 detik</button><div id="msg" role="status"></div>
+</aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const $=id=>document.getElementById(id),W=1080,H=1920,FPS=30,N=450;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rnd=n=>{const s=Math.sin(n*91.7)*43758.5;return s-Math.floor(s)};
+const zone=h=>h<110?'#22e6ff':h<125?'#4dff9a':h<135?'#ffb020':'#ff2d95';
+let A={"start":1798085051000,"dur":1853.0,"dist":3516.0,"cal":254,"avg":116,"max":148,"hr":[0,0,0,0,0,85,84,84,85,86,85,86,86,87,86,86,87,88,87,88,89,90,93,93,92,92,92,92,91,92,92,93,92,93,94,95,95,95,94,94,94,93,92,91,90,91,96,99,102,101,100,99,98,97,96,95,94,93,94,94,93,94,94,95,96,96,96,96,97,96,96,95,95,94,94,93,94,94,94,95,95,95,94,94,94,95,94,93,93,94,94,94,94,94,95,95,95,94,94,94,93,93,93,92,91,91,92,91,91,91,91,90,91,92,93,94,94,93,93,93,94,94,94,94,94,94,94,95,96,95,96,96,95,95,95,95,94,94,93,93,93,93,92,92,92,92,91,91,90,90,89,89,88,88,88,89,90,90,91,91,91,90,90,90,90,90,91,92,92,91,91,92,93,93,92,92,91,91,92,93,92,93,94,94,94,95,96,97,98,99,100,99,100,101,102,103,104,105,106,107,108,108,110,110,109,110,111,112,111,111,110,111,111,110,110,111,112,113,114,113,114,116,117,117,117,119,120,121,121,120,121,121,122,121,122,123,124,125,126,126,125,125,124,124,123,123,122,123,124,124,124,125,125,126,125,125,124,123,122,121,120,119,119,120,120,120,119,119,118,118,117,117,118,119,119,118,117,117,116,115,114,113,112,113,114,113,114,115,115,114,114,113,113,114,115,114,114,115,115,114,114,113,113,112,112,111,112,112,112,111,112,112,111,111,110,111,112,112,113,114,113,113,112,113,113,112,112,111,112,112,111,111,112,111,111,110,110,111,110,111,111,111,112,111,111,110,110,109,108,108,108,110,110,112,112,111,111,110,110,109,108,107,107,106,106,105,105,104,103,102,101,102,102,101,102,103,104,104,106,108,109,109,110,111,110,111,110,109,108,107,106,105,104,103,102,103,104,104,105,106,107,108,109,110,109,110,111,112,112,113,114,115,116,117,117,116,117,117,118,117,117,118,119,120,121,120,121,121,120,120,119,119,120,119,119,118,118,117,116,116,116,115,115,114,114,113,112,112,111,111,111,110,110,109,108,109,110,110,109,110,110,110,110,110,111,111,110,110,109,109,109,109,109,109,109,109,109,109,110,110,110,110,109,109,109,109,108,108,108,108,107,107,106,106,105,105,104,104,103,103,103,103,102,102,101,101,100,100,100,100,99,99,98,98,98,97,97,97,97,96,96,95,95,95,96,95,95,95,94,94,93,93,92,92,93,94,95,94,95,95,94,94,94,93,93,93,94,93,93,94,93,94,94,95,95,94,95,96,96,97,98,99,99,99,98,98,98,97,97,96,96,96,97,97,97,96,97,98,98,97,97,96,96,96,97,96,96,95,95,94,95,96,97,97,98,97,97,98,97,98,98,97,97,97,97,97,98,99,99,98,99,99,99,99,98,98,98,97,98,99,99,98,99,99,100,100,100,99,99,98,98,98,98,98,98,97,97,96,96,96,96,96,96,97,98,97,97,96,96,97,98,99,100,101,102,102,102,102,103,102,101,101,101,100,99,98,98,98,98,98,97,99,101,103,103,104,105,104,103,103,102,102,101,101,100,100,99,99,98,98,98,98,97,98,99,99,99,98,98,97,97,97,98,99,100,100,100,101,101,100,100,100,99,98,97,96,96,95,95,96,97,96,97,98,99,100,101,102,103,104,105,108,109,107,107,109,109,108,109,110,109,108,109,110,110,111,110,111,112,113,114,115,116,116,117,118,119,120,121,122,123,122,123,124,124,124,123,123,122,122,122,123,124,125,125,124,124,125,126,126,127,126,126,127,126,126,127,126,127,128,129,130,130,130,130,131,132,132,131,132,133,133,132,132,131,131,130,130,129,129,128,128,127,127,128,128,128,129,130,129,129,128,127,128,128,128,127,129,129,130,131,130,131,131,131,130,131,131,130,130,129,129,130,129,129,128,128,129,128,129,129,130,131,133,134,135,135,136,137,136,136,135,133,131,133,133,133,134,137,140,143,144,144,145,146,145,145,146,147,147,147,148,148,148,148,148,148,147,147,147,146,146,146,146,146,145,146,146,146,145,145,145,144,144,145,145,145,144,144,143,143,142,142,141,141,140,140,139,138,137,136,135,134,133,132,130,129,128,127,126,125,124,125,125,125,125,127,126,125,125,125,124,124,124,124,123,124,123,123,125,127,127,128,129,130,129,128,128,128,127,126,125,124,124,124,123,122,121,121,122,121,120,121,122,123,123,123,122,123,124,124,124,123,123,124,125,126,125,124,123,124,125,124,123,122,121,120,120,120,121,121,122,122,123,124,124,125,125,124,125,124,123,122,123,123,122,123,124,125,124,123,122,121,121,120,119,118,117,116,115,115,114,113,112,111,112,111,112,111,110,111,112,111,110,109,110,109,110,110,111,112,112,113,115,117,119,120,121,122,123,123,124,124,123,125,126,126,127,128,127,127,126,127,128,129,129,130,129,129,128,129,129,128,128,128,129,128,128,127,127,126,127,128,128,128,127,127,126,126,125,125,124,124,124,125,124,125,125,126,125,125,124,125,126,127,128,129,130,130,131,130,130,131,130,130,129,130,131,132,132,131,132,133,133,132,132,133,132,133,133,133,133,133,134,135,134,135,135,134,134,133,134,134,133,133,132,132,131,131,130,130,129,129,130,129,129,128,128,127,127,127,126,126,127,127,127,128,129,128,128,129,128,129,129,128,127,126,125,124,125,124,125,124,125,126,126,125,125,124,125,125,124,125,126,126,126,125,124,123,122,121,121,120,119,117,116,116,115,115,114,114,115,114,115,115,117,118,119,120,121,121,123,122,123,123,124,123,123,122,123,123,122,122,121,122,123,123,122,122,121,121,120,121,121,120,120,119,118,119,118,117,117,117,117,117,117,117,117,116,117,118,119,119,120,121,120,121,121,122,123,124,125,124,125,125,125,126,125,125,125,124,125,125,124,124,123,123,124,123,123,122,123,123,122,122,121,121,120,121,122,123,124,124,123,122,121,122,123,122,121,120,121,120,119,118,117,118,118,119,118,117,117,118,117,116,115,114,115,114,113,114,115,116,117,118,119,120,121,122,122,121,121,122,123,123,124,123,124,124,125,124,124,123,123,122,123,123,122,123,123,124,125,126,125,126,126,125,125,126,125,126,127,127,128,127,127,126,126,125,125,124,124,125,124,125,126,126,127,128,129,130,129,128,128,128,129,128,128,127,127,126,126,125,125,124,123,122,122,123,122,122,122,122,122,123,124,123,125,127,127,129,132,134,134,136,136,136,136,137,136,136,137,137,137,139,137,139,137,137,137,136,136,136,134,134,134,134,134,133,133,133,132,131,132,133,132,131,131,130,129,128,129,128,129,130,131,130,129,130,129,128,127,127,128,129,128,128,127,127,128,128,127,127,126,126,124,124,124,124,124,124,124,124,125,125,125,126,126,127,126,125,124,123,122,121,120,119,120,121,120,119,120,119,118,117,118,118,117,117,118,119,118,118,119,118,117,117,116,115,116,116,115,117,118,119,119,119,120,119,120,120,121,120,120,121,121,120,121,122,122,123,122,122,123,124,123,123,123,124,123,123,124,125,126,127,128,127,128,127,126,125,124,123,122,121,120,121,122,123,122,123,124,125,124,123,122,123,124,125,125,125,125,125,125,125,124,124,123,122,121,122,123,122,121,122,121,120,119,118,119,119,118,119,120,119,120,119,118,118,117,116,115,116,116,115,116,117,118,117,116,115,114,113,114,115,116,115,116,116,115,115,117,118,120,120,119,119,118,119,119,118,118,118,118,117,117,119,118,117,116,115,117,117,117,118,117,118,120,120,119,118,120,120,119,120,119,118,118,118,118,117,117,118,119,120,121,120,120,121,120,119,120,121,120,121,122,123,122,123,125,125,124,125,124,125,124,123,123,125,124,123,124,123,124,123,122,121,122,123,124,123,124,124,123,124,123,122,121,122,123,124,123,124,126,129,130,129,128,128,128,130,130,131,131,131,132,133,133,133,134,133,135,135,136,136,136,136,136,135,136,137,136,136,136,136,134,134,134,133,131,131,130,131,130,129,128,128,127,127,127,127,127,128,128,128,130,130,131,131,133,133,132,131,130,131,130,131,131,130,130,130,129,128,127,127,126,126,125,125,125,125,125,124,125,125,126,126,126,127,126,125,124,123,123,122,123,122,121,120,121,121,122,123,122,122,122,122,121,121,121,121,120,119]};
+
+// ---------- 3D ----------
+const gl=new THREE.WebGLRenderer({antialias:true});gl.setSize(W,H,false);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#07051a');scene.fog=new THREE.Fog('#07051a',9,30);
+const cam=new THREE.PerspectiveCamera(48,W/H,.1,80);
+const comp=new EffectComposer(gl);comp.setPixelRatio(1);comp.setSize(W,H);
+comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.9,.5,.15));comp.addPass(new OutputPass());
+const grid=new THREE.GridHelper(80,80,0x7a3cff,0x3b1f8f);scene.add(grid);
+const mat=new THREE.MeshBasicMaterial({color:'#22e6ff'});
+const ghostMats=[.22,.11,.05].map(o=>new THREE.MeshBasicMaterial({color:'#22e6ff',transparent:true,opacity:o,depthWrite:false}));
+const limb=(p,len,r,m)=>{const g=new THREE.Group(),s=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,4,10),m);s.position.y=-len/2;g.add(s);p.add(g);return g};
+function runner(m){
+  const root=new THREE.Group(),body=new THREE.Group();root.add(body);
+  const torso=limb(body,.62,.15,m);torso.position.set(.14,1.82,0);torso.rotation.z=-.2;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,20,16),m);head.position.set(.24,2.1,0);body.add(head);
+  const legs=[1,-1].map(s=>{const hip=limb(body,.55,.095,m);hip.position.set(0,1.14,s*.14);const knee=limb(hip,.53,.07,m);knee.position.y=-.55;return{hip,knee}});
+  const arms=[1,-1].map(s=>{const sh=limb(body,.38,.06,m);sh.position.set(.12,1.76,s*.27);const el=limb(sh,.34,.05,m);el.position.y=-.38;return{sh,el}});
+  scene.add(root);
+  return{root,pose(ph){
+    body.position.y=Math.abs(Math.sin(ph))*.1;
+    legs.forEach((l,i)=>{const a=ph+i*Math.PI;l.hip.rotation.z=Math.sin(a)*.8+.12;l.knee.rotation.z=-(.25+1.35*Math.max(0,Math.cos(a)))});
+    arms.forEach((r,i)=>{const a=ph+i*Math.PI;r.sh.rotation.z=-Math.sin(a)*.8;r.el.rotation.z=1.5});
+  }};
+}
+const me=runner(mat),ghosts=ghostMats.map(runner);
+const pts=(n,size)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const p=new THREE.Points(g,new THREE.PointsMaterial({size,color:'#fff'}));p.frustumCulled=false;scene.add(p);return p};
+const sparks=pts(60,.06),burst=pts(300,.09),stars=pts(250,.05);
+const streaks=Array.from({length:40},()=>{const s=new THREE.Mesh(new THREE.BoxGeometry(1.4,.012,.012),mat);scene.add(s);return s});
+const set=(p,i,x,y,z)=>p.geometry.attributes.position.setXYZ(i,x,y,z);
+
+// ---------- HUD ----------
+const out=$('c'),x=out.getContext('2d');
+const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function text(s,px,py,size,color='#fff',al='center',w=900){x.font=`italic ${w} ${size}px "Barlow Condensed",sans-serif`;x.textAlign=al;x.fillStyle=color;x.shadowColor=color;x.shadowBlur=18;x.fillText(s,px,py,980);x.shadowBlur=0}
+function chart(y,h,upto,col){const d=A.hr.filter(v=>v);if(d.length<2)return;const lo=Math.min(...d)-5,hi=Math.max(...d)+5,n=Math.max(2,Math.floor(d.length*upto));
+  x.beginPath();for(let i=0;i<n;i+=3)x.lineTo(80+920*i/d.length,y+h-h*(d[i]-lo)/(hi-lo));x.strokeStyle=col;x.lineWidth=7;x.shadowColor=col;x.shadowBlur=20;x.stroke();x.shadowBlur=0}
+const hrAt=p=>{if(!A.hr.length)return 0;let i=Math.floor(p*(A.hr.length-1));while(i<A.hr.length-1&&!A.hr[i])i++;return A.hr[i]||0};
+const stats=()=>[A.dist&&['Jarak',(A.dist/1000).toFixed(2)+' km'],A.dur&&['Durasi',clock(A.dur)],A.dist&&A.dur&&['Pace rata-rata',clock(A.dur/(A.dist/1000))+' /km'],A.cal&&['Kalori',A.cal+' kkal'],A.avg&&['Detak rata-rata',A.avg+' bpm'],A.max&&['Detak puncak',A.max+' bpm']].filter(Boolean);
+
+function frame(f){
+  const t=f/FPS,p=cl((t-2)/9),peak=t>=11&&t<12,end=t>=12;
+  const hr=peak?A.max:hrAt(p),col=hr?zone(hr):'#22e6ff';
+  const anim=t<11?t:11+(t-11)*.3; // slow motion di puncak
+  const ph=anim*Math.PI*2*1.35,speed=anim*5;
+  mat.color.set(col);ghostMats.forEach(m=>m.color.set(col));
+  me.pose(ph);ghosts.forEach((g,i)=>{g.pose(ph-(i+1)*.35);g.root.position.x=-(i+1)*.28});
+  grid.position.x=-(speed%1);
+  streaks.forEach((s,i)=>s.position.set(8-((speed*(1.5+rnd(i))+rnd(i+1)*16)%16),.2+rnd(i+2)*4,-1-rnd(i+3)*5));
+  for(let i=0;i<60;i++){const a=(ph/Math.PI+i/60*.8)%1;set(sparks,i,-a*(.5+rnd(i)*1.5),a*(1-a)*rnd(i+5)*1.6,(rnd(i+9)-.5)*a*1.5)}
+  const b=t-11;for(let i=0;i<300;i++){const u=rnd(i)*6.28,v=rnd(i+7)*2-1,r=(b>0&&!end)?b*(2+rnd(i+3)*4):-99,q=Math.sqrt(1-v*v);set(burst,i,r*q*Math.cos(u),1.3+r*v,r*q*Math.sin(u))}
+  for(let i=0;i<250;i++)set(stars,i,(rnd(i)-.5)*40,rnd(i+1)*16,-8-rnd(i+2)*14);
+  [sparks,burst,stars].forEach(o=>o.geometry.attributes.position.needsUpdate=true);
+  const orbit=peak?Math.sin(b*Math.PI/2)*5.2:end?5.2:0,ang=.55+Math.sin(t*.5)*.25+orbit,d=peak?5:6.4;
+  cam.position.set(Math.sin(ang)*d,1.9,Math.cos(ang)*d);cam.lookAt(0,1.25,0);
+  comp.render();x.drawImage(gl.domElement,0,0);
+
+  const beat=hr?Math.pow(Math.max(0,Math.sin(t*hr/60*Math.PI*2)),6):0;
+  const v=x.createRadialGradient(W/2,H/2,500,W/2,H/2,1150);v.addColorStop(0,'transparent');v.addColorStop(1,col);
+  x.globalAlpha=.12+.3*beat;x.fillStyle=v;x.fillRect(0,0,W,H);x.globalAlpha=1;
+
+  const title=$('title').value;
+  if(t<2){const j=t<.7?(rnd(f)-.5)*40:0;
+    text(title,W/2+j,520,170,'#ff2d95');text(title,W/2-j,526,170,'#22e6ff');text(title,W/2,523,170);
+    if(A.start)text(new Date(A.start).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),W/2,620,56);
+    if(t>.5)text(String(3-Math.floor((t-.5)*2)),W/2,1560,320*(1.3-((t-.5)*2%1)*.3),col);
+  }else if(!end){
+    text(title,W/2,270,64);
+    if(A.dist){text((A.dist*p/1000).toFixed(2),W/2,500,250);text('kilometer',W/2,570,50,col)}
+    if(A.dur){text(clock(A.dur*p),80,1500,100,'#fff','left');text('waktu',80,1550,40,col,'left')}
+    if(hr){text(String(hr),1000,1500,100+beat*14,col,'right');text('bpm',1000,1550,40,col,'right');chart(1580,130,p,col)}
+    if(A.dist&&A.dur)text('Pace rata-rata '+clock(A.dur/(A.dist/1000))+' /km',W/2,1780,48);
+    const km=Math.floor(A.dist*p/1000),since=km?(p-km*1000/A.dist)*9:9;
+    if(since<1&&!peak){x.globalAlpha=1-since;text(km+' KM!',W/2,800,180+since*80,col);x.globalAlpha=1}
+    if(peak&&A.max)text(`Puncak ${A.max} bpm`,W/2,800,130,'#ff2d95');
+    if(t<2.3||Math.abs(t-11)<.12){x.globalAlpha=.5;x.fillStyle='#fff';x.fillRect(0,0,W,H);x.globalAlpha=1}
+  }else{
+    const k=cl((t-12)*2.5);x.fillStyle=`rgba(7,5,26,${.78*k})`;x.fillRect(0,0,W,H);x.globalAlpha=k;
+    text('Selesai!',W/2,330,180,'#ff2d95');text(title,W/2,420,60);
+    stats().forEach(([l,val],i)=>{const y=580+i*135+(1-k)*60;text(l,100,y,52,'#22e6ff','left',600);text(val,980,y,90,'#fff','right')});
+    chart(1440,250,cl((t-12.3)/1.5),'#ff2d95');if(A.hr.length)text('grafik detak jantung',W/2,1750,40,'#22e6ff');x.globalAlpha=1;
+  }
+}
+
+// ---------- parser ----------
+async function parse(file){
+  const ext=file.name.split('.').pop().toLowerCase(),a={start:null,dur:0,dist:0,cal:0,avg:0,max:0,hr:[]};let s=[];
+  if(ext==='fit'){
+    const {Decoder,Stream}=await import('https://cdn.jsdelivr.net/npm/@garmin/fitsdk@21.223.0/+esm');
+    const {messages:m}=new Decoder(Stream.fromArrayBuffer(await file.arrayBuffer())).read(),se=m.sessionMesgs?.[0]||{};
+    s=(m.recordMesgs||[]).map(r=>({t:+new Date(r.timestamp),hr:r.heartRate,d:r.distance}));
+    Object.assign(a,{dur:se.totalTimerTime||0,dist:se.totalDistance||0,cal:se.totalCalories||0,avg:se.avgHeartRate||0,max:se.maxHeartRate||0});
+  }else{
+    const doc=new DOMParser().parseFromString(await file.text(),'text/xml');
+    const all=(e,n)=>[...e.getElementsByTagNameNS('*',n)],one=(e,n)=>all(e,n)[0]?.textContent.trim();
+    let prev,path=0;const step=(la,lo)=>{if(prev){const r=Math.PI/180,h=Math.sin((la-prev[0])*r/2)**2+Math.cos(la*r)*Math.cos(prev[0]*r)*Math.sin((lo-prev[1])*r/2)**2;path+=12742000*Math.asin(Math.sqrt(h))}prev=[la,lo]};
+    if(ext==='tcx'){
+      s=all(doc,'Trackpoint').map(e=>({t:Date.parse(one(e,'Time')),hr:+(all(e,'HeartRateBpm')[0]?.textContent.trim()||0),d:+one(e,'DistanceMeters')||0}));
+      for(const l of all(doc,'Lap')){const g=n=>+([...l.children].find(c=>c.localName===n)?.textContent||0);a.dur+=g('TotalTimeSeconds');a.dist+=g('DistanceMeters');a.cal+=g('Calories')}
+    }else if(ext==='gpx'){
+      s=all(doc,'trkpt').map(e=>{const la=+e.getAttribute('lat'),lo=+e.getAttribute('lon');if(la||lo)step(la,lo);return{t:Date.parse(one(e,'time')),hr:+one(e,'hr')||0}});
+    }else{
+      const co=all(doc,'coord').map(e=>e.textContent.trim().split(/\s+/));
+      (co.length?co:all(doc,'coordinates').flatMap(e=>e.textContent.trim().split(/\s+/).map(c=>c.split(',')))).forEach(c=>step(+c[1],+c[0]));
+      s=all(doc,'when').map(e=>({t:Date.parse(e.textContent),hr:0}));
+    }
+    a.dist=a.dist||Math.max(0,...s.map(r=>r.d||0))||path;
+  }
+  s=s.filter(r=>r.t).sort((p,q)=>p.t-q.t);
+  if(s.length){a.start=s[0].t;a.dur=a.dur||(s.at(-1).t-s[0].t)/1000}
+  // satu nilai per detik
+  if(s.some(r=>r.hr)){let j=0;for(let t=s[0].t;t<=s.at(-1).t;t+=1000){while(j<s.length-1&&s[j+1].t<=t)j++;a.hr.push(s[j].hr||0)}}
+  const h=a.hr.filter(v=>v);if(h.length){a.avg=a.avg||Math.round(h.reduce((p,q)=>p+q)/h.length);a.max=a.max||Math.max(...h)}
+  return a;
+}
+let base={...A},busy=false,t0=performance.now();
+const manual=()=>{A={...base,dist:$('km').value*1000||base.dist,dur:$('min').value*60||base.dur}};
+$('km').oninput=$('min').oninput=manual;
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{base=await parse(f);$('title').value=f.name.replace(/\.\w+$/,'').replace(/_/g,' ');$('km').value=$('min').value='';manual();t0=performance.now();$('msg').textContent='File terbaca.'+(base.dist?'':' Jarak tidak ada, isi manual.')}catch(err){$('msg').textContent='File gagal dibaca: '+err.message}};
+
+$('exp').onclick=async()=>{
+  busy=true;$('exp').disabled=true;
+  try{
+    const M=await import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.6/+esm');
+    let codec='avc',fmt=new M.Mp4OutputFormat(),ext='mp4';
+    if(!await M.canEncodeVideo('avc',{width:W,height:H})){codec='vp9';fmt=new M.WebMOutputFormat();ext='webm'}
+    const o=new M.Output({format:fmt,target:new M.BufferTarget()}),src=new M.CanvasSource(out,{codec,bitrate:8e6});
+    o.addVideoTrack(src,{frameRate:FPS});await o.start();
+    for(let f=0;f<N;f++){frame(f);await src.add(f/FPS,1/FPS);if(f%15===0){$('msg').textContent=`Merender ${Math.round(f/N*100)}%`;await new Promise(r=>setTimeout(r))}}
+    await o.finalize();
+    const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([o.target.buffer],{type:'video/'+ext}));l.download='neon-run.'+ext;l.textContent='Simpan video';
+    $('msg').replaceChildren(l);l.click();
+  }catch(err){$('msg').textContent='Export gagal: '+err.message+'. Coba Chrome terbaru.'}
+  busy=false;$('exp').disabled=false;
+};
+await document.fonts.load('italic 900 100px "Barlow Condensed"').catch(()=>{});
+(function loop(now){if(!busy)frame(Math.floor(((now||t0)-t0)/1000*FPS+N)%N);requestAnimationFrame(loop)})();
+</script>
