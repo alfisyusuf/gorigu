@@ -1,0 +1,171 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ride Replay</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;800&display=swap">
+<style>
+:root{--ink:#101114;--paper:#fff;--red:#e8301c;--yel:#ffe14a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.5 Archivo,system-ui,sans-serif}
+header{border-bottom:10px solid var(--ink);padding:12px 4vw 0;display:flex;justify-content:space-between;align-items:end}
+h1{font:400 clamp(56px,11vw,150px)/1.05 Anton,Impact,sans-serif;margin:0;color:var(--red)}
+header p{max-width:260px;margin:0 0 16px}
+main{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:5vw;padding:28px 4vw;max-width:1200px;margin:auto}
+h2{font:400 34px/1.1 Anton,Impact,sans-serif;margin:0 0 8px;border-top:3px solid var(--ink);padding-top:12px}
+section{margin-bottom:24px}
+#drop{display:block;border:2px dashed var(--ink);padding:22px;cursor:pointer}#drop.on{background:var(--yel)}
+input[type=text]{width:100%;font:800 20px Archivo,sans-serif;border:0;border-bottom:3px solid var(--ink);padding:6px 0}
+button,.btn{font:800 17px Archivo,sans-serif;background:var(--ink);color:#fff;border:0;padding:13px 20px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 8px 8px 0}
+#exp{background:var(--red);width:100%}button:disabled{opacity:.4}
+:focus-visible{outline:4px solid #1733c9;outline-offset:2px}
+progress{width:100%;accent-color:var(--red)}
+figure{margin:0;justify-self:center;width:min(100%,46vh)}
+#c{width:100%;aspect-ratio:9/16;display:block;background:#ddd;box-shadow:14px 14px 0 var(--yel)}
+.bar{display:flex;gap:10px;margin-top:20px}.bar input{flex:1;accent-color:var(--red)}
+#map{position:fixed;left:-2000px;top:0;width:540px;height:960px}
+@media(max-width:760px){main{grid-template-columns:1fr}figure{order:-1;width:min(100%,40vh)}header p{display:none}}
+</style></head><body>
+<header><h1>Ride Replay</h1><p>Ubah catatan GPX jadi story 30 detik bergaya majalah.</p></header>
+<main><div>
+<section><h2>Rute Anda</h2><label id="drop" for="file">Seret file GPX ke sini atau pilih file. Saat ini memakai rute rekaan.</label><input id="file" type="file" accept=".gpx"></section>
+<section><h2>Judul sampul</h2><input id="title" type="text" value="Gowes Sore" maxlength="40" aria-label="Judul">
+<p><label><input id="priv" type="checkbox" checked> Sembunyikan 300 m awal dan akhir</label></p></section>
+<button id="exp" disabled>Buat video</button><button id="stop" hidden>Batalkan</button><progress id="bar" max="900" value="0" hidden></progress><div id="msg" role="status">Memuat peta…</div>
+</div><figure><canvas id="c" width="1080" height="1920" aria-label="Preview story"></canvas><div class="bar"><button id="play">Jeda</button><input id="seek" type="range" min="0" max="899" value="0" aria-label="Posisi video"></div></figure></main>
+<div id="map"></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+const $=id=>document.getElementById(id),FPS=30,N=900,R2=Math.PI/180,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k,ease=k=>k*k*(3-2*k);
+const dist=(a,b)=>12742000*Math.asin(Math.sqrt(Math.sin((b[1]-a[1])*R2/2)**2+Math.cos(a[1]*R2)*Math.cos(b[1]*R2)*Math.sin((b[0]-a[0])*R2/2)**2));
+// rute rekaan: [lon,lat,detik,bpm]
+function demo(){const P=[];for(let i=0;i<=600;i++){const a=i/600*Math.PI*1.85,r=1+.22*Math.sin(3*a);P.push([110.37+.012*r*Math.cos(a),-7.79+.009*r*Math.sin(a),i*3+12*Math.sin(i/25),Math.round(125+22*Math.sin(i/60))])}return P}
+let D={start:Date.UTC(2026,0,10,9),pts:demo()},R;
+function prepare(data){
+  const P=data.pts.map(p=>p.slice(0,4));let m=0;P.forEach((p,i)=>{if(i)m+=dist(P[i-1],p);p.m=m});
+  P.forEach((p,i)=>{const a=P[Math.max(0,i-6)],b=P[Math.min(P.length-1,i+6)];p.v=(b.m-a.m)/Math.max(1,b[2]-a[2])*3.6});
+  const V=$('priv').checked?P.filter(p=>p.m>300&&p.m<m-300):P;
+  if(V.length<10)return false;
+  const hr=P.map(p=>p[3]).filter(Boolean);
+  R={V,total:m,dur:P.at(-1)[2],top:V.reduce((a,p)=>p.v>a.v?p:a),avg:Math.round(hr.reduce((a,b)=>a+b,0)/(hr.length||1)),max:hr.reduce((a,b)=>Math.max(a,b),0)};
+  return true;
+}
+function atM(m){const V=R.V;let l=0,h=V.length-1;while(l<h){const c=(l+h)>>1;V[c].m<m?l=c+1:h=c}const b=V[l],a=V[Math.max(0,l-1)],f=cl((m-a.m)/(b.m-a.m||1));return{pos:[mix(a[0],b[0],f),mix(a[1],b[1],f)],m,v:mix(a.v,b.v,f),hr:b[3],t:mix(a[2],b[2],f)}}
+const bearing=m=>{const a=atM(m-150).pos,b=atM(m+250).pos;return Math.atan2((b[0]-a[0])*Math.cos(a[1]*R2),b[1]-a[1])/R2};
+// pesepeda 3D
+const gl=new THREE.WebGLRenderer({alpha:true,antialias:true});gl.setSize(920,920,false);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50),bike=new THREE.Group();scene.add(bike,new THREE.HemisphereLight('#fff','#667',2.6));
+const V3=(a,b,c=0)=>new THREE.Vector3(a,b,c),mat=c=>new THREE.MeshLambertMaterial({color:c}),red=mat('#e8301c'),ink=mat('#101114'),skin=mat('#d99a70'),yel=mat('#ffe14a');
+const add=(g,m,p)=>{const o=new THREE.Mesh(g,m);if(p)o.position.copy(p);bike.add(o);return o};
+const rod=(m,r)=>{const o=add(new THREE.CylinderGeometry(r,r,1,10),m);o.set=(a,b)=>{const d=b.clone().sub(a),n=d.length();o.scale.y=n;o.position.copy(a).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(V3(0,1),d.divideScalar(n))};return o};
+const wheels=[-.75,.75].map(px=>{const w=add(new THREE.TorusGeometry(.47,.05,10,40),ink,V3(px,.5));for(let i=0;i<2;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.9,6),ink);s.rotation.z=i*Math.PI/2;w.add(s)}return w});
+const rear=V3(-.75,.5),front=V3(.75,.5),bb=V3(-.05,.5),seat=V3(-.24,1.2),head=V3(.5,1.2),hip=V3(-.27,1.45),sh=V3(.27,1.92);
+[[rear,bb],[rear,seat],[bb,seat],[seat,head],[bb,head],[head,front],[head,V3(.6,1.37)]].forEach(([a,b])=>rod(yel,.035).set(a,b));
+rod(red,.16).set(hip,sh);add(new THREE.SphereGeometry(.15,16,12),skin,V3(.42,2.13));add(new THREE.SphereGeometry(.17,16,8,0,Math.PI*2,0,Math.PI/2),red,V3(.41,2.17));
+[1,-1].forEach(s=>rod(skin,.055).set(V3(.27,1.9,s*.19),V3(.6,1.38,s*.19)));
+const legs=[1,-1].map(s=>({s,a:rod(ink,.085),b:rod(skin,.055)}));
+function rider(ph,rel,pitch){
+  wheels.forEach(w=>w.rotation.z=-ph*.7);
+  legs.forEach(({s,a,b},i)=>{const q=-(ph+i*Math.PI),p=V3(bb.x+Math.cos(q)*.22,bb.y+Math.sin(q)*.22,s*.15),h=V3(hip.x,hip.y,s*.11),d=p.clone().sub(h),n=Math.min(d.length(),1.23),u=d.normalize(),k=Math.sqrt(Math.max(0,.3844-n*n/4)),knee=h.clone().addScaledVector(u,n/2).add(V3(-u.y*k,u.x*k));a.set(h,knee);b.set(knee,p)});
+  bike.rotation.y=(90-rel)*R2;cam.position.set(0,1.15+6*Math.cos(pitch*R2),6*Math.sin(pitch*R2));cam.lookAt(0,1.15,0);gl.render(scene,cam);
+}
+
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:D.pts[0].slice(0,2),zoom:14,maxPitch:70,pixelRatio:2,interactive:false,attributionControl:false,fadeDuration:0,canvasContextAttributes:{preserveDrawingBuffer:true}});
+const out=$('c'),x=out.getContext('2d');
+const num=(n,d=1)=>n.toFixed(d).replace('.',','),clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const box=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+function text(s,px,py,size,c='#101114',al='left',f='Anton'){x.font=`${f==='Anton'?400:800} ${size}px ${f},sans-serif`;x.textAlign=al;x.fillStyle=c;x.fillText(s,px,py,1080-128)}
+const pr=p=>{const q=map.project([p[0],p[1]]);return[q.x*2,q.y*2]};
+function line(end){
+  const V=R.V;x.lineCap=x.lineJoin='round';
+  for(const [w,c] of [[24,'#fff'],[12,null]])for(let i=1;i<V.length&&V[i].m<=end;i++){
+    x.lineWidth=w;x.strokeStyle=c||(V[i].v>R.top.v*.85?'#e8301c':'#101114');x.beginPath();x.moveTo(...pr(V[i-1]));x.lineTo(...pr(V[i]));x.stroke()}
+}
+function view(t){
+  const V=R.V,a=V[0].m,b=V.at(-1).m,s=atM(mix(a,b,ease(cl((t-3)/19))));
+  const bounds=new maplibregl.LngLatBounds();V.forEach(p=>bounds.extend([p[0],p[1]]));
+  const o=map.cameraForBounds(bounds,{padding:{top:230,bottom:330,left:45,right:45}}),oc=maplibregl.LngLat.convert(o.center);
+  const all={center:[oc.lng,oc.lat],zoom:o.zoom,pitch:0,bearing:0};
+  const near=(p,m,z)=>({center:p,zoom:z,pitch:55,bearing:bearing(m)-25});
+  const blend=(f,g,k)=>({center:[mix(f.center[0],g.center[0],k),mix(f.center[1],g.center[1],k)],zoom:mix(f.zoom,g.zoom,k),pitch:mix(f.pitch,g.pitch,k),bearing:f.bearing+((g.bearing-f.bearing)%360+540)%360*k-180*k});
+  let c=near(s.pos,s.m,15.4);
+  if(t<5)c=blend(all,c,ease(cl((t-2.5)/2.5)));
+  const top=near([R.top[0],R.top[1]],R.top.m,16);
+  if(t>=22)c=blend(c,top,ease(cl(t-22)));
+  if(t>=25)c=blend(top,all,ease(cl((t-25)/1.5)));
+  return{s,c};
+}
+function draw(t,{s,c}){
+  x.drawImage(map.getCanvas(),0,0,1080,1920);
+  const title=$('title').value;
+  line(t<3?mix(R.V[0].m,R.V.at(-1).m,cl(t/2.5)):t<22?s.m:Infinity);
+  if(t>=3&&t<22){const[px,py]=pr(s.pos);rider(s.m/3,bearing(s.m)-c.bearing,c.pitch);const f=new THREE.Vector3().project(cam);x.drawImage(gl.domElement,px-(f.x+1)*230,py-(1-f.y)*230,460,460)}
+  if(t<3){
+    box('#e8301c',0,0,1080,520);text('Ride Replay',64,300,190,'#fff');text(new Date(D.start).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),64,420,48,'#fff','left','Archivo');
+    box('#fff',0,1240,1080,400);text(title,64,1380,120);text(num(R.total/1000,2)+' km',64,1590,200,'#e8301c');
+  }else if(t<22){
+    box('#101114',48,230,600,250);text(num(s.m/1000,2),76,440,200,'#fff');text('km',620,295,44,'#ffe14a','right');
+    box('#fff',48,1390,984,240);
+    [['km/jam',Math.round(s.v)],['waktu',clock(s.t)],['bpm',s.hr||'–']].forEach(([l,v],i)=>{const a=88+i*330;text(String(v),a,1530,130);text(l,a,1595,36,'#e8301c','left','Archivo')});
+    box('#ddd',48,1630,984,18);box('#e8301c',48,1630,984*s.m/R.V.at(-1).m,18);
+    const km=Math.floor(s.m/1000);if(km&&s.m%1000<130){box('#ffe14a',700,520,332,130);text('KM '+km,866,625,100,'#101114','center')}
+  }else if(t<25){
+    box('#e8301c',0,1220,1080,430);text('Paling kencang',64,1340,80,'#fff');text(num(R.top.v)+' km/jam',64,1580,200,'#fff');
+  }else{
+    x.globalAlpha=cl(t-25.5);box('#fff',0,0,1080,400);text(title,64,300,130);box('#e8301c',64,335,240,16);
+    box('#101114',0,1250,1080,460);
+    [['Jarak',num(R.total/1000,2)+' km'],['Waktu',clock(R.dur)],['Rata-rata',num(R.total/R.dur*3.6)+' km/jam'],R.max?['Detak rata-rata / maks',R.avg+' / '+R.max]:['Tercepat',num(R.top.v)+' km/jam']].forEach(([l,v],i)=>{const a=64+(i%2)*500,y=1330+Math.floor(i/2)*190;text(l,a,y,36,'#ffe14a','left','Archivo');text(v,a,y+100,86,'#fff')});
+    x.globalAlpha=1;
+  }
+  text('OpenFreeMap © OpenMapTiles · Data © OpenStreetMap',540,1895,24,'#444','center','Archivo');
+}
+async function frame(f,wait){
+  const t=f/FPS,v=view(t);map.jumpTo(v.c);map.redraw();
+  if(wait&&!map.areTilesLoaded()){await new Promise(r=>{const done=()=>{clearTimeout(id);map.off('idle',done);r()},id=setTimeout(done,4000);map.on('idle',done)});map.redraw()}
+  draw(t,v);
+}
+let ready=false,busy=false,stop=false,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,pos=playing?0:870,last=0;
+const label=()=>$('play').textContent=playing?'Jeda':'Putar';label();
+$('play').onclick=()=>{playing=!playing;label()};
+$('seek').oninput=e=>{pos=+e.target.value;playing=false;label()};
+$('priv').onchange=e=>{if(!prepare(D)){e.target.checked=false;prepare(D);$('msg').textContent='Rute terlalu pendek untuk disembunyikan ujungnya.'}};
+async function load(f){
+  if(!f||busy)return;
+  const doc=new DOMParser().parseFromString(await f.text(),'text/xml'),tag=(n,k)=>n.getElementsByTagNameNS('*',k)[0]?.textContent;
+  const raw=[...doc.getElementsByTagNameNS('*','trkpt')].map(n=>[+n.getAttribute('lon'),+n.getAttribute('lat'),Date.parse(tag(n,'time')),+tag(n,'hr')||0]).filter(p=>p[2]);
+  if(raw.length<10){$('msg').textContent='File ini tidak punya titik rute dengan waktu. Pilih GPX lain.';return}
+  const start=raw[0][2],next={start,pts:raw.map(p=>[p[0],p[1],(p[2]-start)/1000,p[3]])};
+  if(!prepare(next)){$('msg').textContent='Rute terlalu pendek. Matikan opsi sembunyikan, lalu unggah lagi.';return}
+  D=next;pos=0;$('drop').textContent=f.name;$('msg').textContent='GPX terbaca.';
+}
+$('file').onchange=e=>load(e.target.files[0]);
+const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');load(e.dataTransfer.files[0])};
+const lock=v=>{busy=v;['exp','file','priv','title','play','seek'].forEach(i=>$(i).disabled=v);$('stop').hidden=$('bar').hidden=!v};
+$('stop').onclick=()=>stop=true;
+$('exp').onclick=async()=>{
+  lock(true);stop=false;$('msg').textContent='Membuat video…';
+  try{
+    const M=await import('https://cdn.jsdelivr.net/npm/mediabunny@1.66.6/+esm');
+    const mp4=await M.canEncodeVideo('avc',{width:1080,height:1920}),ext=mp4?'mp4':'webm';
+    const o=new M.Output({format:mp4?new M.Mp4OutputFormat():new M.WebMOutputFormat(),target:new M.BufferTarget()}),src=new M.CanvasSource(out,{codec:mp4?'avc':'vp9',bitrate:6e6});
+    o.addVideoTrack(src,{frameRate:FPS});await o.start();
+    for(let f=0;f<N&&!stop;f++){await frame(f,true);await src.add(f/FPS,1/FPS);$('bar').value=f+1;if(f%10===0)await new Promise(r=>setTimeout(r))}
+    if(stop){await o.cancel();$('msg').textContent='Dibatalkan.'}else{
+      await o.finalize();
+      const file=new File([o.target.buffer],'ride-replay.'+ext,{type:'video/'+ext}),a=document.createElement('a');
+      a.href=URL.createObjectURL(file);a.download=file.name;a.textContent='Unduh video';a.className='btn';
+      const items=[a];
+      if(navigator.canShare?.({files:[file]})){const b=document.createElement('button');b.textContent='Bagikan';b.onclick=()=>navigator.share({files:[file]}).catch(()=>{});items.unshift(b)}
+      $('msg').replaceChildren(...items);
+    }
+  }catch(e){$('msg').textContent='Video gagal dibuat: '+e.message}
+  lock(false);
+};
+prepare(D);
+map.once('load',async()=>{
+  await document.fonts.load('400 100px Anton').catch(()=>{});await document.fonts.load('800 40px Archivo').catch(()=>{});
+  ready=true;$('exp').disabled=false;$('msg').textContent='Peta siap.';
+  requestAnimationFrame(function loop(now){
+    if(!busy&&ready){if(playing)pos=(pos+Math.min(100,now-(last||now))*FPS/1000)%N;frame(Math.floor(pos));$('seek').value=Math.floor(pos)}
+    last=now;requestAnimationFrame(loop)});
+});
+</script></body></html>
