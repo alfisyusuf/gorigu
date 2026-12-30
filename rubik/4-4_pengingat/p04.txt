@@ -1,0 +1,585 @@
+0"></polygon>
+          <polygon id="CENTERS-l7-o0" style="fill: #ffffff;" transform="translate(480, 240) scale(1, -1) translate(-480, -240) " points="480 160 640 320 320 320"></polygon>
+          <polygon id="C4RNER-l5-o0" style="fill: #ffffff;" points="320 160 480 320 160 320"></polygon>
+      </g>
+    </g>
+</svg>
+`,Gx=`<?xml version="1.0" encoding="UTF-8"?>
+<svg width="2368px" height="1216px" viewBox="0 0 2368 1216" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>fto</title>
+    <g id="fto" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linejoin="round">
+        <g id="BL" transform="translate(2040.000000, 608.000000) scale(-1, -1) rotate(90.000000) translate(-2040.000000, -608.000000) translate(1560.000000, 368.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l4-o3" style="fill: #ff8000;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l9-o0" style="fill: #ff8000;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l16-o0" style="fill: #ff8000;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l3-o0" style="fill: #ff8000;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l3-o2" style="fill: #ff8000;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l19-o0" style="fill: #ff8000;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l7-o0" style="fill: #ff8000;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l3-o0" style="fill: #ff8000;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l0-o1" style="fill: #ff8000;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="D" transform="translate(1280.000000, 648.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l4-o0" style="fill: #f4f400;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l3-o1" style="fill: #f4f400;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l8-o0" style="fill: #f4f400;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l5-o1" style="fill: #f4f400;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l0-o0" style="fill: #f4f400;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l17-o0" style="fill: #f4f400;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l1-o1" style="fill: #f4f400;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l6-o0" style="fill: #f4f400;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l2-o0" style="fill: #f4f400;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="BR" transform="translate(1480.000000, 608.000000) scale(1, -1) rotate(90.000000) translate(-1480.000000, -608.000000) translate(1000.000000, 368.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l4-o1" style="fill: #aaaaaa;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l2-o0" style="fill: #aaaaaa;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l15-o0" style="fill: #aaaaaa;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l5-o0" style="fill: #aaaaaa;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l5-o2" style="fill: #aaaaaa;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l2-o0" style="fill: #aaaaaa;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l4-o0" style="fill: #aaaaaa;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l4-o0" style="fill: #aaaaaa;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l2-o3" style="fill: #aaaaaa;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="B" transform="translate(1760.000000, 328.000000) scale(1, -1) translate(-1760.000000, -328.000000) translate(1280.000000, 88.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l4-o2" style="fill: #2266ff;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l9-o1" style="fill: #2266ff;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l13-o0" style="fill: #2266ff;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l2-o1" style="fill: #2266ff;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l3-o3" style="fill: #2266ff;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l12-o0" style="fill: #2266ff;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l8-o1" style="fill: #2266ff;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l10-o0" style="fill: #2266ff;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l5-o1" style="fill: #2266ff;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="R" transform="translate(888.000000, 608.000000) scale(-1, -1) rotate(90.000000) translate(-888.000000, -608.000000) translate(408.000000, 368.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l1-o1" style="fill: red;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l6-o1" style="fill: red;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l7-o0" style="fill: red;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l0-o1" style="fill: red;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l5-o3" style="fill: red;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l5-o0" style="fill: red;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l4-o1" style="fill: red;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l11-o0" style="fill: red;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l2-o2" style="fill: red;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="F" transform="translate(128.000000, 648.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l1-o2" style="fill: #44ee00;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l0-o0" style="fill: #44ee00;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l0-o0" style="fill: #44ee00;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l10-o0" style="fill: #44ee00;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l2-o1" style="fill: #44ee00;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l1-o0" style="fill: #44ee00;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l1-o0" style="fill: #44ee00;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l14-o0" style="fill: #44ee00;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l0-o3" style="fill: #44ee00;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="L" transform="translate(328.000000, 608.000000) scale(1, -1) rotate(90.000000) translate(-328.000000, -608.000000) translate(-152.000000, 368.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l1-o3" style="fill: #8800dd;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l11-o1" style="fill: #8800dd;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l21-o0" style="fill: #8800dd;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l10-o1" style="fill: #8800dd;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l3-o1" style="fill: #8800dd;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l18-o0" style="fill: #8800dd;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l7-o1" style="fill: #8800dd;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l9-o0" style="fill: #8800dd;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l0-o2" style="fill: #8800dd;" points="160 320 320 480 0 480"></polygon>
+        </g>
+        <g id="U" transform="translate(608.000000, 328.000000) scale(1, -1) translate(-608.000000, -328.000000) translate(128.000000, 88.000000)" stroke="#000000" stroke-width="12">
+            <polygon id="C4RNER-l1-o0" style="fill: #ffffff;" points="480 0 640 160 320 160"></polygon>
+            <polygon id="EDGES-l6-o0" style="fill: #ffffff;" points="640 160 800 320 480 320"></polygon>
+            <polygon id="CENTERS-l20-o0" style="fill: #ffffff;" transform="translate(480.000000, 240.000000) scale(1, -1) translate(-480.000000, -240.000000) " points="480 160 640 320 320 320"></polygon>
+            <polygon id="EDGES-l11-o0" style="fill: #ffffff;" points="320 160 480 320 160 320"></polygon>
+            <polygon id="C4RNER-l5-o0" style="fill: #ffffff;" points="800 320 960 480 640 480"></polygon>
+            <polygon id="CENTERS-l23-o0" style="fill: #ffffff;" transform="translate(640.000000, 400.000000) scale(1, -1) translate(-640.000000, -400.000000) " points="640 320 800 480 480 480"></polygon>
+            <polygon id="EDGES-l8-o0" style="fill: #ffffff;" points="480 320 640 480 320 480"></polygon>
+            <polygon id="CENTERS-l22-o0" style="fill: #ffffff;" transform="translate(320.000000, 400.000000) scale(1, -1) translate(-320.000000, -400.000000) " points="320 320 480 480 160 480"></polygon>
+            <polygon id="C4RNER-l3-o0" style="fill: #ffffff;" points="160 320 320 480 0 480"></polygon>
+        </g>
+    </g>
+</svg>
+`,Vx=`<svg id="svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 500">
+<style type="text/css"><![CDATA[.sticker { stroke: #000000; stroke-width: 1px; }]]></style>
+<g><title>U</title>
+<polygon id="CORNERS-l7-o0" class="sticker" style="fill: #ffffff" points="247.941 89.861 283.500 115.696 269.918 157.499 212.382 138.805"/>
+<polygon id="CORNERS-l1-o0" class="sticker" style="fill: #ffffff" points="154.845 157.499 141.263 115.696 176.822 89.861 212.382 138.805"/>
+<polygon id="CORNERS-l6-o0" class="sticker" style="fill: #ffffff" points="176.822 89.861 212.381 64.025 247.941 89.861 212.382 138.805"/>
+<polygon id="CORNERS-l0-o0" class="sticker" style="fill: #ffffff" points="212.381 199.301 168.427 199.301 154.845 157.499 212.382 138.805"/>
+<polygon id="CORNERS-l2-o0" class="sticker" style="fill: #ffffff" points="269.918 157.499 256.335 199.301 212.381 199.301 212.382 138.805"/>
+</g><g><title>F</title>
+<polygon id="CORNERS-l8-o0" class="sticker" style="fill: #008800" points="247.941 319.263 212.381 345.098 176.822 319.263 212.382 270.32"/>
+<polygon id="CORNERS-l2-o2" class="sticker" style="fill: #008800" points="212.381 209.823 256.335 209.823 269.918 251.625 212.382 270.32"/>
+<polygon id="CORNERS-l19-o1" class="sticker" style="fill: #008800" points="269.918 251.625 283.500 293.428 247.941 319.263 212.382 270.32"/>
+<polygon id="CORNERS-l0-o1" class="sticker" style="fill: #008800" points="154.845 251.625 168.427 209.823 212.381 209.823 212.382 270.32"/>
+<polygon id="CORNERS-l3-o2" class="sticker" style="fill: #008800" points="176.822 319.263 141.263 293.428 154.845 251.625 212.382 270.32"/>
+</g><g><title>L</title>
+<polygon id="CORNERS-l4-o0" class="sticker" style="fill: #8800dd" points="87.302 290.176 43.349 290.176 29.766 248.374 87.303 229.68"/>
+<polygon id="CORNERS-l0-o2" class="sticker" style="fill: #8800dd" points="122.862 180.736 158.421 206.571 144.839 248.374 87.303 229.68"/>
+<polygon id="CORNERS-l3-o1" class="sticker" style="fill: #8800dd" points="144.839 248.374 131.256 290.176 87.302 290.176 87.303 229.68"/>
+<polygon id="CORNERS-l1-o1" class="sticker" style="fill: #8800dd" points="51.743 180.736 87.302 154.901 122.862 180.736 87.303 229.68"/>
+<polygon id="CORNERS-l5-o2" class="sticker" style="fill: #8800dd" points="29.766 248.374 16.184 206.571 51.743 180.736 87.303 229.68"/>
+</g><g><title>BL</title>
+<polygon id="CORNERS-l10-o0" class="sticker" style="fill: #ffff00" points="700.480 172.224 664.921 198.059 629.361 172.224 664.921 123.281"/>
+<polygon id="CORNERS-l1-o2" class="sticker" style="fill: #ffff00" points="664.921 62.784 708.874 62.784 722.457 104.586 664.921 123.281"/>
+<polygon id="CORNERS-l5-o1" class="sticker" style="fill: #ffff00" points="722.457 104.586 736.039 146.389 700.480 172.224 664.921 123.281"/>
+<polygon id="CORNERS-l6-o1" class="sticker" style="fill: #ffff00" points="607.384 104.586 620.967 62.784 664.921 62.784 664.921 123.281"/>
+<polygon id="CORNERS-l11-o2" class="sticker" style="fill: #ffff00" points="629.361 172.224 593.802 146.389 607.384 104.586 664.921 123.281"/>
+</g><g><title>BR</title>
+<polygon id="CORNERS-l13-o0" class="sticker" style="fill: #0000ff" points="545.874 172.224 510.315 198.059 474.755 172.224 510.315 123.281"/>
+<polygon id="CORNERS-l6-o2" class="sticker" style="fill: #0000ff" points="510.315 62.784 554.269 62.784 567.851 104.586 510.315 123.281"/>
+<polygon id="CORNERS-l11-o1" class="sticker" style="fill: #0000ff" points="567.851 104.586 581.433 146.389 545.874 172.224 510.315 123.281"/>
+<polygon id="CORNERS-l7-o1" class="sticker" style="fill: #0000ff" points="452.779 104.586 466.361 62.784 510.315 62.784 510.315 123.281"/>
+<polygon id="CORNERS-l12-o2" class="sticker" style="fill: #0000ff" points="474.755 172.224 439.196 146.389 452.779 104.586 510.315 123.281"/>
+</g><g><title>R</title>
+<polygon id="CORNERS-l12-o1" class="sticker" style="fill: #ff0000" points="373.019 180.736 408.579 206.571 394.996 248.374 337.461 229.68"/>
+<polygon id="CORNERS-l2-o1" class="sticker" style="fill: #ff0000" points="279.924 248.374 266.341 206.571 301.901 180.736 337.461 229.68"/>
+<polygon id="CORNERS-l7-o2" class="sticker" style="fill: #ff0000" points="301.901 180.736 337.460 154.901 373.019 180.736 337.461 229.68"/>
+<polygon id="CORNERS-l19-o2" class="sticker" style="fill: #ff0000" points="337.460 290.176 293.506 290.176 279.924 248.374 337.461 229.68"/>
+<polygon id="CORNERS-l14-o0" class="sticker" style="fill: #ff0000" points="394.996 248.374 381.414 290.176 337.460 290.176 337.461 229.68"/>
+</g><g><title>FR</title>
+<polygon id="CORNERS-l16-o1" class="sticker" style="fill: #ffffd0" points="347.220 395.413 333.638 437.215 289.684 437.215 289.685 376.719"/>
+<polygon id="CORNERS-l19-o0" class="sticker" style="fill: #ffffd0" points="254.125 327.775 289.684 301.940 325.244 327.775 289.685 376.719"/>
+<polygon id="CORNERS-l14-o2" class="sticker" style="fill: #ffffd0" points="325.244 327.775 360.803 353.610 347.220 395.413 289.685 376.719"/>
+<polygon id="CORNERS-l8-o1" class="sticker" style="fill: #ffffd0" points="232.148 395.413 218.566 353.610 254.125 327.775 289.685 376.719"/>
+<polygon id="CORNERS-l17-o2" class="sticker" style="fill: #ffffd0" points="289.684 437.215 245.730 437.215 232.148 395.413 289.685 376.719"/>
+</g><g><title>FL</title>
+<polygon id="CORNERS-l17-o1" class="sticker" style="fill: #3399ff" points="192.615 395.413 179.032 437.215 135.078 437.215 135.079 376.719"/>
+<polygon id="CORNERS-l3-o0" class="sticker" style="fill: #3399ff" points="99.519 327.775 135.078 301.940 170.638 327.775 135.079 376.719"/>
+<polygon id="CORNERS-l8-o2" class="sticker" style="fill: #3399ff" points="170.638 327.775 206.197 353.610 192.615 395.413 135.079 376.719"/>
+<polygon id="CORNERS-l4-o1" class="sticker" style="fill: #3399ff" points="77.542 395.413 63.960 353.610 99.519 327.775 135.079 376.719"/>
+<polygon id="CORNERS-l9-o2" class="sticker" style="fill: #3399ff" points="135.078 437.215 91.125 437.215 77.542 395.413 135.079 376.719"/>
+</g><g><title>DL</title>
+<polygon id="CORNERS-l18-o2" class="sticker" style="fill: #ff6633" points="677.137 319.263 641.578 293.428 655.160 251.625 712.697 270.32"/>
+<polygon id="CORNERS-l4-o2" class="sticker" style="fill: #ff6633" points="770.233 251.625 783.815 293.428 748.256 319.263 712.697 270.32"/>
+<polygon id="CORNERS-l9-o1" class="sticker" style="fill: #ff6633" points="748.256 319.263 712.697 345.098 677.137 319.263 712.697 270.32"/>
+<polygon id="CORNERS-l5-o0" class="sticker" style="fill: #ff6633" points="712.697 209.823 756.650 209.823 770.233 251.625 712.697 270.32"/>
+<polygon id="CORNERS-l10-o1" class="sticker" style="fill: #ff6633" points="655.160 251.625 668.743 209.823 712.697 209.823 712.697 270.32"/>
+</g><g><title>B</title>
+<polygon id="CORNERS-l15-o2" class="sticker" style="fill: #99ff00" points="587.618 290.176 543.664 290.176 530.081 248.374 587.618 229.68"/>
+<polygon id="CORNERS-l10-o2" class="sticker" style="fill: #99ff00" points="623.177 180.736 658.736 206.571 645.154 248.374 587.618 229.68"/>
+<polygon id="CORNERS-l18-o1" class="sticker" style="fill: #99ff00" points="645.154 248.374 631.572 290.176 587.618 290.176 587.618 229.68"/>
+<polygon id="CORNERS-l11-o0" class="sticker" style="fill: #99ff00" points="552.058 180.736 587.618 154.901 623.177 180.736 587.618 229.68"/>
+<polygon id="CORNERS-l13-o1" class="sticker" style="fill: #99ff00" points="530.081 248.374 516.499 206.571 552.058 180.736 587.618 229.68"/>
+</g><g><title>DR</title>
+<polygon id="CORNERS-l16-o2" class="sticker" style="fill: #ff66cc" points="498.098 319.263 462.539 345.098 426.980 319.263 462.539 270.32"/>
+<polygon id="CORNERS-l13-o2" class="sticker" style="fill: #ff66cc" points="462.539 209.823 506.493 209.823 520.075 251.625 462.539 270.32"/>
+<polygon id="CORNERS-l15-o1" class="sticker" style="fill: #ff66cc" points="520.075 251.625 533.658 293.428 498.098 319.263 462.539 270.32"/>
+<polygon id="CORNERS-l12-o0" class="sticker" style="fill: #ff66cc" points="405.003 251.625 418.585 209.823 462.539 209.823 462.539 270.32"/>
+<polygon id="CORNERS-l14-o1" class="sticker" style="fill: #ff66cc" points="426.980 319.263 391.420 293.428 405.003 251.625 462.539 270.32"/>
+</g><g><title>D</title>
+<polygon id="CORNERS-l18-o0" class="sticker" style="fill: #999999" points="587.618 300.698 631.572 300.698 645.154 342.500 587.618 361.195"/>
+<polygon id="CORNERS-l16-o0" class="sticker" style="fill: #999999" points="552.058 410.138 516.499 384.303 530.081 342.500 587.618 361.195"/>
+<polygon id="CORNERS-l15-o0" class="sticker" style="fill: #999999" points="530.081 342.500 543.664 300.698 587.618 300.698 587.618 361.195"/>
+<polygon id="CORNERS-l17-o0" class="sticker" style="fill: #999999" points="623.177 410.138 587.618 435.974 552.058 410.138 587.618 361.195"/>
+<polygon id="CORNERS-l9-o0" class="sticker" style="fill: #999999" points="645.154 342.500 658.736 384.303 623.177 410.138 587.618 361.195"/>
+</g></svg>
+`,Hi=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],Hx={name:"2x2x2",orbits:[{orbitName:"SQUARES",numPieces:25,numOrientations:3}],defaultPattern:{SQUARES:{pieces:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],orientation:Hi}},moves:{U:{SQUARES:{permutation:[1,2,3,4,0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],orientationDelta:Hi}},"2U":{SQUARES:{permutation:[0,1,2,3,4,6,7,8,9,5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24],orientationDelta:Hi}},"3U":{SQUARES:{permutation:[0,1,2,3,4,5,6,7,8,9,11,12,13,14,10,15,16,17,18,19,20,21,22,23,24],orientationDelta:Hi}},"4U":{SQUARES:{permutation:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,15,20,21,22,23,24],orientationDelta:Hi}},"5U":{SQUARES:{permutation:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,22,23,24,20],orientationDelta:Hi}},R:{SQUARES:{permutation:[0,1,2,3,9,5,6,7,8,14,10,11,12,13,19,15,16,17,18,24,20,21,22,23,4],orientationDelta:Hi}},"2R":{SQUARES:{permutation:[0,1,2,8,4,5,6,7,13,9,10,11,12,18,14,15,16,17,23,19,20,21,22,3,24],orientationDelta:Hi}},"3R":{SQUARES:{permutation:[0,1,7,3,4,5,6,12,8,9,10,11,17,13,14,15,16,22,18,19,20,21,2,23,24],orientationDelta:Hi}},"4R":{SQUARES:{permutation:[0,6,2,3,4,5,11,7,8,9,10,16,12,13,14,15,21,17,18,19,20,1,22,23,24],orientationDelta:Hi}},"5R":{SQUARES:{permutation:[5,1,2,3,4,10,6,7,8,9,15,11,12,13,14,20,16,17,18,19,0,21,22,23,24],orientationDelta:Hi}}},derivedMoves:{L:"5R'","2L":"4R'","3L":"3R'","4L":"2R'","5L":"R'",D:"5U'","2D":"4U'","3D":"3U'","4D":"2U'","5D":"U'",E:"3D",M:"3L"}},Wx=`<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600px" height="600px" viewBox="-50 -50 600 600" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>3x3x3 LL</title>
+  <defs>
+    <g id="sticker">
+        <rect x="0" y="0" width="100" height="100" stroke="black" stroke-width="0.5px" />
+    </g>
+  </defs>
+  <g id="3x3x3-LL" stroke="none" stroke-width="4" style="none" stroke-linejoin="round">
+    <use id="SQUARES-l0-o0" href="#sticker" transform="translate( 00, 00)" style="fill: #E23424"/>
+    <use id="SQUARES-l1-o0" href="#sticker" transform="translate(100, 00)" style="fill: #AC2A3C"/>
+    <use id="SQUARES-l2-o0" href="#sticker" transform="translate(200, 00)" style="fill: #762668"/>
+    <use id="SQUARES-l3-o0" href="#sticker" transform="translate(300, 00)" style="fill: #412798"/>
+    <use id="SQUARES-l4-o0" href="#sticker" transform="translate(400, 00)" style="fill: #152DC9"/>
+
+    <use id="SQUARES-l5-o0" href="#sticker" transform="translate( 00,100)" style="fill: #E34F27"/>
+    <use id="SQUARES-l6-o0" href="#sticker" transform="translate(100,100)" style="fill: #AD4D3E"/>
+    <use id="SQUARES-l7-o0" href="#sticker" transform="translate(200,100)" style="fill: #794E6A"/>
+    <use id="SQUARES-l8-o0" href="#sticker" transform="translate(300,100)" style="fill: #485399"/>
+    <use id="SQUARES-l9-o0" href="#sticker" transform="translate(400,100)" style="fill: #2758CA"/>
+
+    <use id="SQUARES-l10-o0" href="#sticker" transform="translate( 00,200)" style="fill: #E67A30"/>
+    <use id="SQUARES-l11-o0" href="#sticker" transform="translate(100,200)" style="fill: #B17A44"/>
+    <use id="SQUARES-l12-o0" href="#sticker" transform="translate(200,200)" style="fill: #7F7B6D"/>
+    <use id="SQUARES-l13-o0" href="#sticker" transform="translate(300,200)" style="fill: #547F9B"/>
+    <use id="SQUARES-l14-o0" href="#sticker" transform="translate(400,200)" style="fill: #3B83CB"/>
+
+    <use id="SQUARES-l15-o0" href="#sticker" transform="translate( 00,300)" style="fill: #EAA93C"/>
+    <use id="SQUARES-l16-o0" href="#sticker" transform="translate(100,300)" style="fill: #B8A94C"/>
+    <use id="SQUARES-l17-o0" href="#sticker" transform="translate(200,300)" style="fill: #89AA72"/>
+    <use id="SQUARES-l18-o0" href="#sticker" transform="translate(300,300)" style="fill: #63AB9E"/>
+    <use id="SQUARES-l19-o0" href="#sticker" transform="translate(400,300)" style="fill: #50ADCD"/>
+
+    <use id="SQUARES-l20-o0" href="#sticker" transform="translate( 00,400)" style="fill: #F1DA49"/>
+    <use id="SQUARES-l21-o0" href="#sticker" transform="translate(100,400)" style="fill: #C1D957"/>
+    <use id="SQUARES-l22-o0" href="#sticker" transform="translate(200,400)" style="fill: #95D878"/>
+    <use id="SQUARES-l23-o0" href="#sticker" transform="translate(300,400)" style="fill: #74D7A2"/>
+    <use id="SQUARES-l24-o0" href="#sticker" transform="translate(400,400)" style="fill: #64D8D0"/>
+  </g>
+</svg>`,Xx={name:"redi_cube",orbits:[{orbitName:"EDGES",numPieces:12,numOrientations:2},{orbitName:"CORNERS",numPieces:8,numOrientations:3}],defaultPattern:{EDGES:{pieces:[0,1,2,3,4,5,6,7,8,9,10,11],orientation:[0,0,0,0,0,0,0,0,0,0,0,0]},CORNERS:{pieces:[0,1,2,3,4,5,6,7],orientation:[0,0,0,0,0,0,0,0]}},moves:{F:{EDGES:{permutation:[8,0,2,3,4,5,6,7,1,9,10,11],orientationDelta:[0,1,0,0,0,0,0,0,1,0,0,0]},CORNERS:{permutation:[0,1,2,3,4,5,6,7],orientationDelta:[1,0,0,0,0,0,0,0]}},x:{EDGES:{permutation:[4,8,0,9,6,10,2,11,5,7,1,3],orientationDelta:[1,0,1,0,1,0,1,0,0,0,0,0]},CORNERS:{permutation:[4,0,3,5,7,6,2,1],orientationDelta:[2,1,2,1,1,2,1,2]}},y:{EDGES:{permutation:[1,2,3,0,5,6,7,4,10,8,11,9],orientationDelta:[0,0,0,0,0,0,0,0,1,1,1,1]},CORNERS:{permutation:[1,2,3,0,7,4,5,6],orientationDelta:[0,0,0,0,0,0,0,0]}}},derivedMoves:{z:"[x: y]",UR:"[y: F]",U:"[y2: F]",UL:"[y': F]",D:"[x: F]",L:"[z2: F]",R:"[x2: F]",B:"[y2 x: F]"}},qx=`<?xml version="1.0" encoding="UTF-8"?>
+<svg width="546px" height="418px" viewBox="-20 -20 546 418" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>redi-cube</title>
+<g istroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+  <g transform="translate(1.000000, 1.000000)" fill-rule="nonzero" stroke="#000000" stroke-width="1.6">
+    <g id="CORNERS-l0-o0" transform="translate(208.000000, 80.000000)" style="fill: #FFFFFF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l0-o1" transform="translate(256.000000, 128.000000)" style="fill: #FF0000;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l0-o2" transform="translate(208.000000, 128.000000)" style="fill: #32CD32;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l1-o0" transform="translate(208.000000, 0.000000)" style="fill: #FFFFFF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l1-o1" transform="translate(384.000000, 128.000000)" style="fill: #2266FF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l1-o2" transform="translate(336.000000, 128.000000)" style="fill: #FF0000;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l2-o0" transform="translate(128.000000, 0.000000)" style="fill: #FFFFFF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l2-o1" transform="translate(0.000000, 128.000000)" style="fill: #FFA500;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l2-o2" transform="translate(464.000000, 128.000000)" style="fill: #2266FF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l3-o0" transform="translate(128.000000, 80.000000)" style="fill: #FFFFFF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l3-o1" transform="translate(128.000000, 128.000000)" style="fill: #32CD32;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l3-o2" transform="translate(80.000000, 128.000000)" style="fill: #FFA500;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l4-o0" transform="translate(208.000000, 256.000000)" style="fill: #FFFF00;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l4-o1" transform="translate(208.000000, 208.000000)" style="fill: #32CD32;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l4-o2" transform="translate(256.000000, 208.000000)" style="fill: #FF0000;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l5-o0" transform="translate(128.000000, 256.000000)" style="fill: #FFFF00;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l5-o1" transform="translate(80.000000, 208.000000)" style="fill: #FFA500;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l5-o2" transform="translate(128.000000, 208.000000)" style="fill: #32CD32;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l6-o0" transform="translate(128.000000, 336.000000)" style="fill: #FFFF00;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l6-o1" transform="translate(464.000000, 208.000000)" style="fill: #2266FF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l6-o2" transform="translate(0.000000, 208.000000)" style="fill: #FFA500;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l7-o0" transform="translate(208.000000, 336.000000)" style="fill: #FFFF00;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l7-o1" transform="translate(336.000000, 208.000000)" style="fill: #FF0000;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="CORNERS-l7-o2" transform="translate(384.000000, 208.000000)" style="fill: #2266FF;">
+      <rect id="Rectangle" x="0" y="0" width="40" height="40"></rect>
+    </g>
+    <g id="EDGES-l0-o0" transform="translate(168.000000, 60.000000)" style="fill: #FFFFFF;">
+      <polygon id="Rectangle" points="0 20 20 -8.8817842e-16 40 20 40 60 0 60"></polygon>
+    </g>
+    <g id="EDGES-l0-o1" transform="translate(168.000000, 128.000000)" style="fill: #32CD32;">
+      <polygon id="Rectangle" points="0 0 40 0 40 40 20 60 0 40"></polygon>
+    </g>
+    <g id="EDGES-l1-o0" transform="translate(188.000000, 40.000000)" style="fill: #FFFFFF;">
+      <polygon id="Rectangle" points="20 0 60 0 60 40 20 40 0 20"></polygon>
+    </g>
+    <g id="EDGES-l1-o1" transform="translate(296.000000, 128.000000)" style="fill: #FF0000;">
+      <polygon id="Rectangle" points="0 0 40 0 40 40 20 60 0 40"></polygon>
+    </g>
+    <g id="EDGES-l2-o0" transform="translate(168.000000, 0.000000)" style="fill: #FFFFFF;">
+      <polygon id="Rectangle" points="0 0 40 0 40 40 20 60 0 40"></polygon>
+    </g>
+    <g id="EDGES-l2-o1" transform="translate(424.000000, 128.000000)" style="fill: #2266FF;">
+      <polygon id="Rectangle" points="0 0 40 0 40 40 20 60 0 40"></polygon>
+    </g>
+    <g id="EDGES-l3-o0" transform="translate(128.000000, 40.000000)" style="fill: #FFFFFF;">
+      <polygon id="Rectangle" points="0 0 40 0 60 20 40 40 0 40"></polygon>
+    </g>
+    <g id="EDGES-l3-o1" transform="translate(40.000000, 128.000000)" style="fill: #FFA500;">
+      <polygon id="Rectangle" points="0 0 40 0 40 40 20 60 0 40"></polygon>
+    </g>
+    <g id="EDGES-l4-o0" transform="translate(168.000000, 256.000000)" style="fill: #FFFF00;">
+      <polygon id="Rectangle" points="0 0 40 0 40 40 20 60 0 40"></polygon>
+    </g>
+    <g id="EDGES-l4-o1" transform="translate(168.000000, 188.000000)" style="fill: #32CD32;">
+      <polygon id="Rectangle" points="0 20 20 0 40 20 40 60 0 60"></polygon>
+    </g>
+    <g id="EDGES-l5-o0" transform="translate(188.000000, 296.000000)" style="fill: #FFFF00;">
+      <polygon id="Rectangle" points="20 0 60 0 60 40 20 40 0 20"></polygon>
+    </g>
+    <g id="EDGES-l5-o1" transform="translate(296.000000, 188.000000)" style="fill: #FF0000;">
+      <polygon id="Rectangle" points="0 20 20 0 40 20 40 60 0 60"></polygon>
+    </g>
+    <g id="EDGES-l6-o0" transform="translate(168.000000, 316.000000)" style="fill: #FFFF00;">
+      <polygon id="Rectangle" points="0 20 20 -5.32907052e-14 40 20 40 60 0 60"></polygon>
+    </g>
+    <g id="EDGES-l6-o1" transform="translate(424.000000, 188.000000)" style="fill: #2266FF;">
+      <polygon id="Rectangle" points="0 20 20 -1.77635684e-15 40 20 40 60 0 60"></polygon>
+    </g>
+    <g id="EDGES-l7-o0" transform="translate(128.000000, 296.000000)" style="fill: #FFFF00;">
+      <polygon id="Rectangle" points="0 0 40 0 60 20 40 40 0 40"></polygon>
+    </g>
+    <g id="EDGES-l7-o1" transform="translate(40.000000, 188.000000)" style="fill: #FFA500;">
+      <polygon id="Rectangle" points="0 20 20 0 40 20 40 60 0 60"></polygon>
+    </g>
+    <g id="EDGES-l8-o0" transform="translate(188.000000, 168.000000)" style="fill: #32CD32;">
+      <polygon id="Rectangle" points="20 0 60 0 60 40 20 40 2.66453526e-14 20"></polygon>
+    </g>
+    <g id="EDGES-l8-o1" transform="translate(256.000000, 168.000000)" style="fill: #FF0000;">
+      <polygon id="Rectangle" points="0 0 40 0 60 20 40 40 0 40"></polygon>
+    </g>
+    <g id="EDGES-l9-o0" transform="translate(128.000000, 168.000000)" style="fill: #32CD32;">
+      <polygon id="Rectangle" points="0 0 40 0 60 20 40 40 0 40"></polygon>
+    </g>
+    <g id="EDGES-l9-o1" transform="translate(60.000000, 168.000000)" style="fill: #FFA500;">
+      <polygon id="Rectangle" points="20 0 60 0 60 40 20 40 0 20"></polygon>
+    </g>
+    <g id="EDGES-l10-o0" transform="translate(384.000000, 168.000000)" style="fill: #2266FF;">
+      <polygon id="Rectangle" points="0 0 40 0 60 20 40 40 0 40"></polygon>
+    </g>
+    <g id="EDGES-l10-o1" transform="translate(316.000000, 168.000000)" style="fill: #FF0000;">
+      <polygon id="Rectangle" points="20 0 60 0 60 40 20 40 5.32907052e-14 20"></polygon>
+    </g>
+    <g id="EDGES-l11-o0" transform="translate(444.000000, 168.000000)" style="fill: #2266FF;">
+      <polygon id="Rectangle" points="20 0 60 0 60 40 20 40 -3.55271368e-15 20"></polygon>
+    </g>
+    <g id="EDGES-l11-o1" transform="translate(0.000000, 168.000000)" style="fill: #FFA500;">
+      <polygon id="Rectangle" points="0 0 40 0 60 20 40 40 0 40"></polygon>
+    </g>
+  </g>
+</g>
+</svg>
+`});var Vd={};Gr(Vd,{megaminxLLSVG:()=>jx});var jx,Hd=T(()=>{jx=`<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360px" height="343px" viewBox="0 0 360 343" version="1.1">
+  <title>Megaminx LL</title>
+  <defs>
+    <g id="bogus">
+        <rect x="-10" y="-10" width="1" height="1" stroke="black" stroke-width="0.04px" />
+    </g>
+  </defs>
+  <g fill="none" fill-rule="nonzero" stroke="#000">
+    <g style="stroke: black; stroke-width: 6; stroke-linecap: butt; stroke-linejoin: round;">
+      <path id="CENTERS-l0-o0" style="fill: white;" d="M 179.5 143.480469 L 137.082031 174.296875 L 153.285156 224.164062 L 205.714844 224.164062 L 221.917969 174.296875 Z M 179.5 143.480469 "/>  />
+
+      <path id="CORNERS-l6-o0" style="fill: white;" d="M 140.175781 92.605469 L 179.5 143.480469 L 218.824219 92.605469 L 179.5 64.035156 Z M 140.175781 92.605469 "/>  />
+      <path id="CORNERS-l6-o1" style="fill: yellow;" d="M 125.15625 46.378906 L 140.175781 92.605469 L 179.5 64.035156 L 179.5 6.894531 Z M 125.15625 46.378906 "/> />
+      <path id="CORNERS-l6-o2" style="fill: rgb(34, 102, 255);" d="M 179.5 64.035156 L 218.824219 92.605469 L 233.84375 46.378906 L 179.5 6.894531 Z M 179.5 64.035156 "/>  />
+
+      <path id="EDGES-l26-o0" style="fill: white;" d="M 100.851562 121.175781 L 137.082031 174.296875 L 179.5 143.480469 L 140.175781 92.605469 Z M 100.851562 121.175781 "/> />
+      <path id="EDGES-l26-o1" style="fill: yellow;" d="M 61.527344 92.605469 L 100.851562 121.175781 L 140.175781 92.605469 L 125.15625 46.378906 Z M 61.527344 92.605469 "/> />
+
+      <path id="CORNERS-l1-o0" style="fill: white;" d="M 76.546875 195.976562 L 137.082031 174.296875 L 100.851562 121.175781 L 61.527344 149.75 Z M 76.546875 195.976562 "/> />
+      <path id="CORNERS-l1-o1" style="fill: purple;" d="M 27.9375 195.976562 L 76.546875 195.976562 L 61.527344 149.75 L 7.179688 132.089844 Z M 27.9375 195.976562 "/>  />
+      <path id="CORNERS-l1-o2" style="fill: yellow;" d="M 61.527344 149.75 L 100.851562 121.175781 L 61.527344 92.605469 L 7.179688 132.089844 Z M 61.527344 149.75 "/> />
+
+      <path id="EDGES-l1-o0" style="fill: white;" d="M 91.566406 242.207031 L 153.285156 224.164062 L 137.082031 174.296875 L 76.546875 195.976562 Z M 91.566406 242.207031 "/> />
+      <path id="EDGES-l1-o1" style="fill: purple;" d="M 52.242188 270.777344 L 91.566406 242.207031 L 76.546875 195.976562 L 27.9375 195.976562 Z M 52.242188 270.777344 "/> />
+
+      <path id="CORNERS-l0-o0" style="fill: white;" d="M 155.195312 288.4375 L 153.285156 224.164062 L 91.566406 242.207031 L 106.585938 288.4375 Z M 155.195312 288.4375 "/> />
+      <path id="CORNERS-l0-o1" style="fill: limegreen;" d="M 140.175781 334.664062 L 155.195312 288.4375 L 106.585938 288.4375 L 73 334.664062 Z M 140.175781 334.664062 "/>  />
+      <path id="CORNERS-l0-o2" style="fill: purple;" d="M 106.585938 288.4375 L 91.566406 242.207031 L 52.242188 270.777344 L 73 334.664062 Z M 106.585938 288.4375 "/>  />
+
+      <path id="EDGES-l0-o0" style="fill: white;" d="M 203.804688 288.4375 L 205.714844 224.164062 L 153.285156 224.164062 L 155.195312 288.4375 Z M 203.804688 288.4375 "/>  />
+      <path id="EDGES-l0-o1" style="fill: limegreen;" d="M 218.824219 334.664062 L 203.804688 288.4375 L 155.195312 288.4375 L 140.175781 334.664062 Z M 218.824219 334.664062 "/>  />
+
+      <path id="CORNERS-l2-o0" style="fill: white;" d="M 267.433594 242.207031 L 205.714844 224.164062 L 203.804688 288.4375 L 252.414062 288.4375 Z M 267.433594 242.207031 "/>  />
+      <path id="CORNERS-l2-o1" style="fill: red;" d="M 306.757812 270.777344 L 267.433594 242.207031 L 252.414062 288.4375 L 286 334.664062 Z M 306.757812 270.777344 "/> />
+      <path id="CORNERS-l2-o2" style="fill: limegreen;" d="M 252.414062 288.4375 L 203.804688 288.4375 L 218.824219 334.664062 L 286 334.664062 Z M 252.414062 288.4375 "/> />
+
+      <path id="EDGES-l7-o0" style="fill: white;" d="M 282.453125 195.976562 L 221.917969 174.296875 L 205.714844 224.164062 L 267.433594 242.207031 Z M 282.453125 195.976562 "/>  />
+      <path id="EDGES-l7-o1" style="fill: red;" d="M 331.0625 195.976562 L 282.453125 195.976562 L 267.433594 242.207031 L 306.757812 270.777344 Z M 331.0625 195.976562 "/>  />
+
+      <path id="CORNERS-l7-o0" style="fill: white;" d="M 258.148438 121.175781 L 221.917969 174.296875 L 282.453125 195.976562 L 297.472656 149.75 Z M 258.148438 121.175781 "/>  />
+      <path id="CORNERS-l7-o1" style="fill: rgb(34, 102, 255);" d="M 297.472656 92.605469 L 258.148438 121.175781 L 297.472656 149.75 L 351.820312 132.089844 Z M 297.472656 92.605469 "/>  />
+      <path id="CORNERS-l7-o2" style="fill: red;" d="M 297.472656 149.75 L 282.453125 195.976562 L 331.0625 195.976562 L 351.820312 132.089844 Z M 297.472656 149.75 "/>  />
+
+      <path id="EDGES-l6-o0" style="fill: white;" d="M 218.824219 92.605469 L 179.5 143.480469 L 221.917969 174.296875 L 258.148438 121.175781 Z M 218.824219 92.605469 "/> />
+      <path id="EDGES-l6-o1" style="fill: rgb(34, 102, 255);" d="M 233.84375 46.378906 L 218.824219 92.605469 L 258.148438 121.175781 L 297.472656 92.605469 Z M 233.84375 46.378906 "/>  />
+    </g>
+    <g opacity="0">
+      <g><title>U</title>
+      <polygon id="CENTERS-l0-o1" href="#bogus" style="fill: white"/>
+      <polygon id="CENTERS-l0-o2" href="#bogus" style="fill: white"/>
+      <polygon id="CENTERS-l0-o3" href="#bogus" style="fill: white"/>
+      <polygon id="CENTERS-l0-o4" href="#bogus" style="fill: white"/>
+      </g><g><title>F</title>
+      <polygon id="EDGES-l8-o0" href="#bogus" style="fill: limegreen"/>
+      <polygon id="EDGES-l2-o0" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CENTERS-l2-o0" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CENTERS-l2-o1" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CENTERS-l2-o2" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CENTERS-l2-o3" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CENTERS-l2-o4" href="#bogus" style="fill: limegreen"/>
+      <polygon id="EDGES-l27-o1" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CORNERS-l19-o1" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CORNERS-l8-o0" href="#bogus" style="fill: limegreen"/>
+      <polygon id="EDGES-l3-o0" href="#bogus" style="fill: limegreen"/>
+      <polygon id="CORNERS-l3-o2" href="#bogus" style="fill: limegreen"/>
+      </g><g><title>L</title>
+      <polygon id="EDGES-l5-o1" href="#bogus" style="fill: #660099"/>
+      <polygon id="EDGES-l8-o1" href="#bogus" style="fill: #660099"/>
+      <polygon id="CENTERS-l3-o0" href="#bogus" style="fill: #660099"/>
+      <polygon id="CENTERS-l3-o1" href="#bogus" style="fill: #660099"/>
+      <polygon id="CENTERS-l3-o2" href="#bogus" style="fill: #660099"/>
+      <polygon id="CENTERS-l3-o3" href="#bogus" style="fill: #660099"/>
+      <polygon id="CENTERS-l3-o4" href="#bogus" style="fill: #660099"/>
+      <polygon id="EDGES-l4-o1" href="#bogus" style="fill: #660099"/>
+      <polygon id="CORNERS-l3-o1" href="#bogus" style="fill: #660099"/>
+      <polygon id="CORNERS-l4-o0" href="#bogus" style="fill: #660099"/>
+      <polygon id="EDGES-l10-o1" href="#bogus" style="fill: #660099"/>
+      <polygon id="CORNERS-l5-o2" href="#bogus" style="fill: #660099"/>
+      </g><g><title>BL</title>
+      <polygon id="EDGES-l14-o1" href="#bogus" style="fill: yellow"/>
+      <polygon id="EDGES-l5-o0" href="#bogus" style="fill: yellow"/>
+      <polygon id="CENTERS-l4-o0" href="#bogus" style="fill: yellow"/>
+      <polygon id="CENTERS-l4-o1" href="#bogus" style="fill: yellow"/>
+      <polygon id="CENTERS-l4-o2" href="#bogus" style="fill: yellow"/>
+      <polygon id="CENTERS-l4-o3" href="#bogus" style="fill: yellow"/>
+      <polygon id="CENTERS-l4-o4" href="#bogus" style="fill: yellow"/>
+      <polygon id="EDGES-l12-o1" href="#bogus" style="fill: yellow"/>
+      <polygon id="CORNERS-l5-o1" href="#bogus" style="fill: yellow"/>
+      <polygon id="CORNERS-l10-o0" href="#bogus" style="fill: yellow"/>
+      <polygon id="EDGES-l16-o0" href="#bogus" style="fill: yellow"/>
+      <polygon id="CORNERS-l11-o2" href="#bogus" style="fill: yellow"/>
+      </g><g><title>BR</title>
+      <polygon id="EDGES-l21-o0" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="EDGES-l14-o0" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CENTERS-l5-o0" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CENTERS-l5-o1" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CENTERS-l5-o2" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CENTERS-l5-o3" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CENTERS-l5-o4" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="EDGES-l18-o1" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CORNERS-l11-o1" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CORNERS-l13-o0" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="EDGES-l28-o1" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      <polygon id="CORNERS-l12-o2" href="#bogus" style="fill: rgb(34, 102, 255)"/>
+      </g><g><title>R</title>
+      <polygon id="CORNERS-l19-o2" href="#bogus" style="fill: red"/>
+      <polygon id="EDGES-l19-o1" href="#bogus" style="fill: red"/>
+      <polygon id="CENTERS-l1-o0" href="#bogus" style="fill: red"/>
+      <polygon id="CENTERS-l1-o1" href="#bogus" style="fill: red"/>
+      <polygon id="CENTERS-l1-o2" href="#bogus" style="fill: red"/>
+      <polygon id="CENTERS-l1-o3" href="#bogus" style="fill: red"/>
+      <polygon id="CENTERS-l1-o4" href="#bogus" style="fill: red"/>
+      <polygon id="EDGES-l2-o1" href="#bogus" style="fill: red"/>
+      <polygon id="EDGES-l21-o1" href="#bogus" style="fill: red"/>
+      <polygon id="CORNERS-l12-o1" href="#bogus" style="fill: red"/>
+      <polygon id="EDGES-l15-o1" href="#bogus" style="fill: red"/>
+      <polygon id="CORNERS-l14-o0" href="#bogus" style="fill: red"/>
+      </g><g><title>C</title>
+      <polygon id="CORNERS-l8-o1" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="EDGES-l9-o1" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CORNERS-l19-o0" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="EDGES-l19-o0" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CENTERS-l6-o0" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CENTERS-l6-o1" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CENTERS-l6-o2" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CENTERS-l6-o3" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CENTERS-l6-o4" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="EDGES-l27-o0" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="EDGES-l29-o1" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CORNERS-l14-o2" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CORNERS-l16-o1" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="EDGES-l22-o0" href="#bogus" style="fill: #ffffd0"/>
+      <polygon id="CORNERS-l17-o2" href="#bogus" style="fill: #ffffd0"/>
+      </g><g><title>A</title>
+      <polygon id="CORNERS-l4-o1" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="EDGES-l13-o1" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CORNERS-l3-o0" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="EDGES-l3-o1" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CENTERS-l7-o0" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CENTERS-l7-o1" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CENTERS-l7-o2" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CENTERS-l7-o3" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CENTERS-l7-o4" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="EDGES-l4-o0" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="EDGES-l9-o0" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CORNERS-l8-o2" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CORNERS-l17-o1" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="EDGES-l11-o0" href="#bogus" style="fill: #3399ff"/>
+      <polygon id="CORNERS-l9-o2" href="#bogus" style="fill: #3399ff"/>
+      </g><g><title>I</title>
+      <polygon id="CORNERS-l5-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="EDGES-l12-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CORNERS-l4-o2" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="EDGES-l13-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CENTERS-l8-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CENTERS-l8-o1" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CENTERS-l8-o2" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CENTERS-l8-o3" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CENTERS-l8-o4" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="EDGES-l10-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="EDGES-l23-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CORNERS-l9-o1" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CORNERS-l18-o2" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="EDGES-l17-o0" href="#bogus" style="fill: #ff6633"/>
+      <polygon id="CORNERS-l10-o1" href="#bogus" style="fill: #ff6633"/>
+      </g><g><title>BF</title>
+      <polygon id="CORNERS-l11-o0" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="EDGES-l18-o0" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CORNERS-l10-o2" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="EDGES-l17-o1" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CENTERS-l10-o0" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CENTERS-l10-o1" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CENTERS-l10-o2" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CENTERS-l10-o3" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CENTERS-l10-o4" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="EDGES-l16-o1" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="EDGES-l20-o0" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CORNERS-l18-o1" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CORNERS-l15-o2" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="EDGES-l24-o1" href="#bogus" style="fill: #99ff00"/>
+      <polygon id="CORNERS-l13-o1" href="#bogus" style="fill: #99ff00"/>
+      </g><g><title>E</title>
+      <polygon id="CORNERS-l12-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="EDGES-l15-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CORNERS-l13-o2" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="EDGES-l24-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CENTERS-l9-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CENTERS-l9-o1" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CENTERS-l9-o2" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CENTERS-l9-o3" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CENTERS-l9-o4" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="EDGES-l28-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="EDGES-l25-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CORNERS-l15-o1" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CORNERS-l16-o2" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="EDGES-l29-o0" href="#bogus" style="fill: #ff66cc"/>
+      <polygon id="CORNERS-l14-o1" href="#bogus" style="fill: #ff66cc"/>
+      </g><g><title>D</title>
+      <polygon id="CORNERS-l17-o0" href="#bogus" style="fill: #999999"/>
+      <polygon id="EDGES-l11-o1" href="#bogus" style="fill: #999999"/>
+      <polygon id="CORNERS-l16-o0" href="#bogus" style="fill: #999999"/>
+      <polygon id="EDGES-l25-o1" href="#bogus" style="fill: #999999"/>
+      <polygon id="CENTERS-l11-o0" href="#bogus" style="fill: #999999"/>
+      <polygon id="CENTERS-l11-o1" href="#bogus" style="fill: #999999"/>
+      <polygon id="CENTERS-l11-o2" href="#bogus" style="fill: #999999"/>
+      <polygon id="CENTERS-l11-o3" href="#bogus" style="fill: #999999"/>
+      <polygon id="CENTERS-l11-o4" href="#bogus" style="fill: #999999"/>
+      <polygon id="EDGES-l22-o1" href="#bogus" style="fill: #999999"/>
+      <polygon id="EDGES-l20-o1" href="#bogus" style="fill: #999999"/>
+      <polygon id="CORNERS-l15-o0" href="#bogus" style="fill: #999999"/>
+      <polygon id="CORNERS-l18-o0" href="#bogus" style="fill: #999999"/>
+      <polygon id="EDGES-l23-o1" href="#bogus" style="fill: #999999"/>
+      <polygon id="CORNERS-l9-o0" href="#bogus" style="fill: #999999"/>
+      </g>
+    </g>
+  </g>
+</svg>
+`});async function jd(t,e){let i=await t.kpuzzle(),r=new zc(i),n=new Bc(i),s=()=>n.and([n.move("U"),n.not(n.or(n.moves(["F","BL","BR"])))]),o=()=>n.and([n.move("U"),n.not(n.move("F"))]),a=()=>n.or([o(),n.and([n.move("F"),n.not(n.or(n.moves(["U","BL","BR"])))])]),l=()=>n.not(n.or([n.and([n.move("U"),n.move("F")]),n.and([n.move("F"),n.move("BL")]),n.and([n.move("F"),n.move("BR")]),n.and([n.move("BL"),n.move("BR")])])),c=()=>n.not(n.or([n.and([n.move("F"),n.move("BL")]),n.and([n.move("F"),n.move("BR")]),n.and([n.move("BL"),n.move("BR")])]));switch(e){case"full":break;case"experimental-fto-fc":{r.set(n.not(s()),"Ignored");break}case"experimental-fto-f2t":{r.set(n.not(o()),"Ignored"),r.set(s(),"Dim");break}case"experimental-fto-sc":{r.set(n.not(a()),"Ignored"),r.set(o(),"Dim");break}case"experimental-fto-l2c":{r.set(n.not(l()),"Ignored"),r.set(a(),"Dim");break}case"experimental-fto-lbt":{r.set(n.not(c()),"Ignored"),r.set(l(),"Dim");break}case"experimental-fto-l3t":{r.set(c(),"Dim");break}default:console.warn(`Unsupported stickering for ${t.id}: ${e}. Setting all pieces to dim.`),r.set(n.and(n.moves([])),"Dim")}return r.toStickeringMask()}async function Kx(){return["full","experimental-fto-fc","experimental-fto-f2t","experimental-fto-sc","experimental-fto-l2c","experimental-fto-lbt","experimental-fto-l3t"]}async function rE(t,e){return(await Kd()).includes(e)?ts(t,e):(console.warn(`Unsupported stickering for ${t.id}: ${e}. Setting all pieces to dim.`),ts(t,"full"))}function Kd(){return nE}var Yx,RR,Xd,qd,go,Pa,Yd,Zx,Qx,$x,Jx,eE,Wd,tE,iE,nE,sE,oE,aE,lE,cE,fE,hE,dE,uE,Wc,Xc=T(()=>{rs();lo();_r();Yx={333:{puzzleID:"3x3x3",eventName:"3x3x3 Cube",scramblesImplemented:"random-state"},222:{puzzleID:"2x2x2",eventName:"2x2x2 Cube",scramblesImplemented:"random-state"},444:{puzzleID:"4x4x4",eventName:"4x4x4 Cube",scramblesImplemented:"random-state"},555:{puzzleID:"5x5x5",eventName:"5x5x5 Cube",scramblesImplemented:"random-moves"},666:{puzzleID:"6x6x6",eventName:"6x6x6 Cube",scramblesImplemented:"random-moves"},777:{puzzleID:"7x7x7",eventName:"7x7x7 Cube",scramblesImplemented:"random-moves"},"333bf":{puzzleID:"3x3x3",eventName:"3x3x3 Blindfolded",scramblesImplemented:"random-state"},"333fm":{puzzleID:"3x3x3",eventName:"3x3x3 Fewest Moves",scramblesImplemented:"random-state"},"333oh":{puzzleID:"3x3x3",eventName:"3x3x3 One-Handed",scramblesImplemented:"random-state"},clock:{puzzleID:"clock",eventName:"Clock",scramblesImplemented:"random-state"},minx:{puzzleID:"megaminx",eventName:"Megaminx",scramblesImplemented:"random-moves"},pyram:{puzzleID:"pyraminx",eventName:"Pyraminx",scramblesImplemented:"random-state"},skewb:{puzzleID:"skewb",eventName:"Skewb",scramblesImplemented:"random-state"},sq1:{puzzleID:"square1",eventName:"Square-1",scramblesImplemented:"random-state"},"444bf":{puzzleID:"4x4x4",eventName:"4x4x4 Blindfolded",scramblesImplemented:"random-state"},"555bf":{puzzleID:"5x5x5",eventName:"5x5x5 Blindfolded",scramblesImplemented:"random-moves"},"333mbf":{puzzleID:"3x3x3",eventName:"3x3x3 Multi-Blind",scramblesImplemented:"random-state"}},RR={...Yx,fto:{puzzleID:"fto",eventName:"Face-Turning Octahedron",scramblesImplemented:"random-state"},master_tetraminx:{puzzleID:"master_tetraminx",eventName:"Master Tetraminx",scramblesImplemented:"random-state"},kilominx:{puzzleID:"kilominx",eventName:"Kilominx",scramblesImplemented:"random-state"},redi_cube:{puzzleID:"redi_cube",eventName:"Redi Cube",scramblesImplemented:"random-state"},baby_fto:{puzzleID:"baby_fto",eventName:"Baby FTO",scramblesImplemented:"random-state"},loopover:{puzzleID:"loopover",eventName:"Loopover",scramblesImplemented:null}},Xd={id:"2x2x2",fullName:"2\xD72\xD72 Cube",kpuzzle:ct(async()=>{let t=new Bi((await Promise.resolve().then(()=>(Si(),yi))).cube2x2x2JSON);return t.definition.experimentalIsPatternSolved=Ud,t}),svg:async()=>(await Promise.resolve().then(()=>(Si(),yi))).cube2x2x2SVG,llSVG:ct(async()=>(await Promise.resolve().then(()=>(Si(),yi))).cube2x2x2LLSVG),pg:ct(async()=>Ia("2x2x2")),stickeringMask:t=>ts(Xd,t),stickerings:()=>po("2x2x2",{use3x3x3Fallbacks:!0}),algTransformData:ka},qd={...Hc,KeyZ:new b("m'"),KeyB:new b("m"),Period:new b("m'")},go=new is({id:"4x4x4",fullName:"4\xD74\xD74 Cube",inventedBy:["Peter Sebest\xE9ny"],inventionYear:1981});go.llSVG=ct(async()=>(await Promise.resolve().then(()=>(Gd(),Bd))).cube4x4x4LLSVG);go.keyMapping=async()=>qd;go.kpuzzle=ct(async()=>{let t=await Vi.prototype.kpuzzle.call(go);t.definition.defaultPattern.CENTERS.pieces=[0,0,0,0,4,4,4,4,8,8,8,8,12,12,12,12,16,16,16,16,20,20,20,20];let{experimentalIsBigCubeSolved:e}=await Vc();return t.definition.experimentalIsPatternSolved=e,t});Pa=new is({id:"5x5x5",fullName:"5\xD75\xD75 Cube",inventedBy:["Udo Krell"],inventionYear:1981});Pa.keyMapping=async()=>qd;Pa.kpuzzle=ct(async()=>{let t=await Vi.prototype.kpuzzle.call(Pa),e=[0,0,0,0,4,4,4,4,8,8,8,8,12,12,12,12,16,16,16,16,20,20,20,20];t.definition.defaultPattern.CENTERS.pieces=e,t.definition.defaultPattern.CENTERS2.pieces=e,t.definition.defaultPattern.CENTERS3.orientationMod=new Array(6).fill(1);let{experimentalIsBigCubeSolved:i}=await Vc();return t.definition.experimentalIsPatternSolved=i,t});Yd={KeyI:new b("R"),KeyK:new b("R'"),KeyW:new b("B"),KeyO:new b("B'"),KeyS:new b("D"),KeyL:new b("D'"),KeyD:new b("L"),KeyE:new b("L'"),KeyJ:new b("U"),KeyF:new b("U'"),KeyH:new b("F"),KeyG:new b("F'"),KeyN:new b("Rv'"),KeyC:new b("l"),KeyR:new b("l'"),KeyU:new b("r"),KeyM:new b("r'"),KeyX:new b("d"),Comma:new b("d'"),KeyT:new b("Lv'"),KeyY:new b("Rv"),KeyV:new b("Lv"),Semicolon:new b("Uv"),KeyA:new b("Uv'"),KeyP:new b("BR'"),KeyQ:new b("BL"),KeyZ:new b("BL'"),KeyB:new b("T"),Period:new b("BR"),Backquote:new Ft},Zx=class extends Vi{constructor(){super({pgID:"skewb diamond",id:"baby_fto",fullName:"Baby FTO",inventedBy:["Uwe M\xE8ffert"],setOrientationModTo1ForPiecesOfOrbits:["CENTERS"]})}stickeringMask(t){return jd(this,t)}svg=ct(async()=>(await Promise.resolve().then(()=>(jr(),qr))).babyFTOSVG);keyMapping=async()=>Yd},Qx=new Zx,$x={id:"clock",fullName:"Clock",inventedBy:["Christopher C. Wiggs","Christopher J. Taylor"],inventionYear:1988,kpuzzle:ct(async()=>new Bi((await Promise.resolve().then(()=>(Si(),yi))).clockJSON)),svg:ct(async()=>(await Promise.resolve().then(()=>(Si(),yi))).clockSVG)},Jx=class extends Vi{constructor(){super({pgID:"FTO",id:"fto",fullName:"Face-Turning Octahedron",inventedBy:["Karl Rohrbach","David Pitcher"],inventionYear:1983})}stickeringMask(t){return jd(this,t)}stickerings=Kx;svg=ct(async()=>(await Promise.resolve().then(()=>(jr(),qr))).ftoSVG);keyMapping=async()=>Yd;algTransformData={"\u2194 Mirror (x)":{replaceMovesByFamily:{L:"R",R:"L",l:"r",r:"l",Lw:"Rw",Rw:"Lw",Lv:"Rv",Rv:"Lv",BL:"BR",BR:"BL",bl:"br",br:"bl",BLw:"BRw",BRw:"BLw",BLv:"BRv",BRv:"BLv"},invertExceptByFamily:new Set(["x"])}}},eE=new Jx,Wd="d f 0.56",tE={id:"kilominx",fullName:"Kilominx",kpuzzle:ct(()=>Gc(Wd,{includeCenterOrbits:!1,includeEdgeOrbits:!1})),pg:()=>es(Wd,{includeCenterOrbits:!1,includeEdgeOrbits:!1}),svg:ct(async()=>(await Promise.resolve().then(()=>(jr(),qr))).kilominxSVG)},iE={id:"loopover",fullName:"Loopover",inventedBy:["Cary Huang"],inventionYear:2018,kpuzzle:ct(async()=>new Bi((await Promise.resolve().then(()=>(jr(),qr))).loopoverJSON)),svg:async()=>(await Promise.resolve().then(()=>(jr(),qr))).loopoverSVG};nE=Na(()=>po("megaminx"));sE={KeyI:new b("R"),KeyK:new b("R'"),KeyW:new b("B"),KeyO:new b("B'"),KeyS:new b("FR"),KeyL:new b("FR'"),KeyD:new b("L"),KeyE:new b("L'"),KeyJ:new b("U"),KeyF:new b("U'"),KeyH:new b("F"),KeyG:new b("F'"),KeyC:new b("Lw"),KeyR:new b("Lw'"),KeyU:new b("Rw"),KeyM:new b("Rw'"),KeyX:new b("d"),Comma:new b("d'"),KeyT:new b("Rv"),KeyY:new b("Rv"),KeyV:new b("Rv'"),KeyN:new b("Rv'"),Semicolon:new b("y"),KeyA:new b("y'"),KeyP:new b("z"),KeyQ:new b("z'"),KeyZ:new b("2L'"),KeyB:new b("2R"),Period:new b("2R'"),Backquote:new Ft},oE=class extends Vi{constructor(){super({id:"megaminx",fullName:"Megaminx",inventionYear:1981})}stickeringMask(t){return rE(this,t)}stickerings=Kd;llSVG=ct(async()=>(await Promise.resolve().then(()=>(Hd(),Vd))).megaminxLLSVG);keyMapping=async()=>sE},aE=new oE,lE={id:"melindas2x2x2x2",fullName:"Melinda's 2\xD72\xD72\xD72",inventedBy:["Melinda Green"],kpuzzle:ct(async()=>new Bi((await Promise.resolve().then(()=>(Si(),yi))).melindas2x2x2x2OrbitJSON)),svg:ct(async()=>(await Promise.resolve().then(()=>(Si(),yi))).melindas2x2x2x2OrbitSVG)},cE=class extends Vi{constructor(){super({id:"pyraminx",fullName:"Pyraminx",inventedBy:["Uwe Meffert"]})}svg=ct(async()=>(await Promise.resolve().then(()=>(Si(),yi))).pyraminxSVG);algTransformData={"\u2194 Mirror (x)":{replaceMovesByFamily:{L:"R",R:"L",l:"r",r:"l",Lw:"Rw",Rw:"Lw",Lv:"Rv",Rv:"Lv"},invertExceptByFamily:new Set([])}}},fE=new cE,hE={id:"redi_cube",fullName:"Redi Cube",inventedBy:["Oskar van Deventer"],inventionYear:2009,kpuzzle:ct(async()=>new Bi((await Promise.resolve().then(()=>(jr(),qr))).rediCubeJSON)),svg:async()=>(await Promise.resolve().then(()=>(jr(),qr))).rediCubeSVG},dE={id:"square1",fullName:"Square-1",inventedBy:["Karel Hr\u0161el","Vojtech Kopsk\xFD"],inventionYear:1990,kpuzzle:ct(async()=>new Bi((await Promise.resolve().then(()=>(Si(),yi))).sq1HyperOrbitJSON)),svg:ct(async()=>(await Promise.resolve().then(()=>(Si(),yi))).sq1HyperOrbitSVG)},uE={id:"tri_quad",fullName:"TriQuad",inventedBy:["Bram Cohen","Carl Hoff"],inventionYear:2018,kpuzzle:ct(async()=>new Bi((await Promise.resolve().then(()=>(Si(),yi))).triQuadJSON)),svg:ct(async()=>(await Promise.resolve().then(()=>(Si(),yi))).triQuadSVG)},Wc={"3x3x3":wn,"2x2x2":Xd,"4x4x4":go,"5x5x5":Pa,"6x6x6":new is({id:"6x6x6",fullName:"6\xD76\xD76 Cube"}),"7x7x7":new is({id:"7x7x7",fullName:"7\xD77\xD77 Cube"}),"40x40x40":new is({id:"40x40x40",fullName:"40\xD740\xD740 Cube"}),clock:$x,megaminx:aE,pyraminx:fE,skewb:new Vi({id:"skewb",fullName:"Skewb",inventedBy:["Tony Durham"]}),square1:dE,fto:eE,gigaminx:new Vi({id:"gigaminx",fullName:"Gigaminx",inventedBy:["Tyler Fox"],inventionYear:2006}),master_tetraminx:new Vi({pgID:"master tetraminx",id:"master_tetraminx",fullName:"Master Tetraminx",inventedBy:["Katsuhiko Okamoto"],inventionYear:2002}),kilominx:tE,redi_cube:hE,melindas2x2x2x2:lE,loopover:iE,tri_quad:uE,baby_fto:Qx}});var Zd,Qd,qc,$d,Ua,Jd,Wi,Lt,nt,qt,Ci,wr,jc,Yc,Kc,eu,Mr,tu,iu,ru,nu,su,ou,au,lu,yo,So,cu,fu,hu,du,uu,pu,mu,gu,yu,Fa,Oa,za,Yr,Ba,Ga,Va,Ha,Wa,Su,vu,Ai,xu,Eu,_u,wu,Mu,Ru,bu,Zc,Xi,or,vo,xo,Kr,Eo,qi,_o,Zt,Cu,wo,ii,Xa,ji,Qt,qa,ja,Rr,ss,vi,ri,ar,os,as,Yi,Ya,Ka,Za,Gt,Qa,$a,lr,cr,Ja,ls,el,cs,fs,hs,ds,us,ps,Mo,Ro,bo,Co,Ao,To,Do,Lo,No,Io,ko,Po,Uo,Fo,Oo,zo,Bo,Go,Vo,Ho,Wo,ms,Xo,qo,tl,jo,Yo,Ko,Au,Tu,Du,Lu,Ti,ni,Ki,Rn,$e,bn,Qc,Nu,Iu,ku,il,Pu,Uu,Fu,Ou,$c,Jc,di,Cn,je=T(()=>{Zd="170",Qd=0,qc=1,$d=2,Ua=1,Jd=2,Wi=3,Lt=0,nt=1,qt=2,Ci=0,wr=1,jc=2,Yc=3,Kc=4,eu=5,Mr=100,tu=101,iu=102,ru=103,nu=104,su=200,ou=201,au=202,lu=203,yo=204,So=205,cu=206,fu=207,hu=208,du=209,uu=210,pu=211,mu=212,gu=213,yu=214,Fa=0,Oa=1,za=2,Yr=3,Ba=4,Ga=5,Va=6,Ha=7,Wa=0,Su=1,vu=2,Ai=0,xu=1,Eu=2,_u=3,wu=4,Mu=5,Ru=6,bu=7,Zc=300,Xi=301,or=302,vo=303,xo=304,Kr=306,Eo=1e3,qi=1001,_o=1002,Zt=1003,Cu=1004,wo=1005,ii=1006,Xa=1007,ji=1008,Qt=1009,qa=1010,ja=1011,Rr=1012,ss=1013,vi=1014,ri=1015,ar=1016,os=1017,as=1018,Yi=1020,Ya=35902,Ka=1021,Za=1022,Gt=1023,Qa=1024,$a=1025,lr=1026,cr=1027,Ja=1028,ls=1029,el=1030,cs=1031,fs=1033,hs=33776,ds=33777,us=33778,ps=33779,Mo=35840,Ro=35841,bo=35842,Co=35843,Ao=36196,To=37492,Do=37496,Lo=37808,No=37809,Io=37810,ko=37811,Po=37812,Uo=37813,Fo=37814,Oo=37815,zo=37816,Bo=37817,Go=37818,Vo=37819,Ho=37820,Wo=37821,ms=36492,Xo=36494,qo=36495,tl=36283,jo=36284,Yo=36285,Ko=36286,Au=3200,Tu=3201,Du=0,Lu=1,Ti="",ni="srgb",Ki="srgb-linear",Rn="linear",$e="srgb",bn=7680,Qc=519,Nu=512,Iu=513,ku=514,il=515,Pu=516,Uu=517,Fu=518,Ou=519,$c=35044,Jc="300 es",di=2e3,Cn=2001});function fr(){let t=Math.random()*4294967295|0,e=Math.random()*4294967295|0,i=Math.random()*4294967295|0,r=Math.random()*4294967295|0;return($t[t&255]+$t[t>>8&255]+$t[t>>16&255]+$t[t>>24&255]+"-"+$t[e&255]+$t[e>>8&255]+"-"+$t[e>>16&15|64]+$t[e>>24&255]+"-"+$t[i&63|128]+$t[i>>8&255]+"-"+$t[i>>16&255]+$t[i>>24&255]+$t[r&255]+$t[r>>8&255]+$t[r>>16&255]+$t[r>>24&255]).toLowerCase()}function Ct(t,e,i){return Math.max(e,Math.min(i,t))}function zu(t,e){return(t%e+e)%e}function nl(t,e,i){return(1-i)*t+i*e}function gs(t,e){switch(e.constructor){case Float32Array:return t;case Uint32Array:return t/4294967295;case Uint16Array:return t/65535;case Uint8Array:return t/255;case Int32Array:return Math.max(t/2147483647,-1);case Int16Array:return Math.max(t/32767,-1);case Int8Array:return Math.max(t/127,-1);default:throw new Error("Invalid component type.")}}function si(t,e){switch(e.constructor){case Float32Array:return t;case Uint32Array:return Math.round(t*4294967295);case Uint16Array:return Math.round(t*65535);case Uint8Array:return Math.round(t*255);case Int32Array:return Math.round(t*2147483647);case Int16Array:return Math.round(t*32767);case Int8Array:return Math.round(t*127);default:throw new Error("Invalid component type.")}}var $t,rl,Zo,oi=T(()=>{$t=["00","01","02","03","04","05","06","07","08","09","0a","0b","0c","0d","0e","0f","10","11","12","13","14","15","16","17","18","19","1a","1b","1c","1d","1e","1f","20","21","22","23","24","25","26","27","28","29","2a","2b","2c","2d","2e","2f","30","31","32","33","34","35","36","37","38","39","3a","3b","3c","3d","3e","3f","40","41","42","43","44","45","46","47","48","49","4a","4b","4c","4d","4e","4f","50","51","52","53","54","55","56","57","58","59","5a","5b","5c","5d","5e","5f","60","61","62","63","64","65","66","67","68","69","6a","6b","6c","6d","6e","6f","70","71","72","73","74","75","76","77","78","79","7a","7b","7c","7d","7e","7f","80","81","82","83","84","85","86","87","88","89","8a","8b","8c","8d","8e","8f","90","91","92","93","94","95","96","97","98","99","9a","9b","9c","9d","9e","9f","a0","a1","a2","a3","a4","a5","a6","a7","a8","a9","aa","ab","ac","ad","ae","af","b0","b1","b2","b3","b4","b5","b6","b7","b8","b9","ba","bb","bc","bd","be","bf","c0","c1","c2","c3","c4","c5","c6","c7","c8","c9","ca","cb","cc","cd","ce","cf","d0","d1","d2","d3","d4","d5","d6","d7","d8","d9","da","db","dc","dd","de","df","e0","e1","e2","e3","e4","e5","e6","e7","e8","e9","ea","eb","ec","ed","ee","ef","f0","f1","f2","f3","f4","f5","f6","f7","f8","f9","fa","fb","fc","fd","fe","ff"],rl=Math.PI/180,Zo=180/Math.PI});var Di,Qo=T(()=>{oi();Di=class{constructor(e=0,i=0,r=0,n=1){this.isQuaternion=!0,this._x=e,this._y=i,this._z=r,this._w=n}static slerpFlat(e,i,r,n,s,o,a){let l=r[n+0],c=r[n+1],f=r[n+2],h=r[n+3],u=s[o+0],p=s[o+1],d=s[o+2],y=s[o+3];if(a===0){e[i+0]=l,e[i+1]=c,e[i+2]=f,e[i+3]=h;return}if(a===1){e[i+0]=u,e[i+1]=p,e[i+2]=d,e[i+3]=y;return}if(h!==y||l!==u||c!==p||f!==d){let g=1-a,m=l*u+c*p+f*d+h*y,w=m>=0?1:-1,M=1-m*m;if(M>Number.EPSILON){let k=Math.sqrt(M),A=Math.atan2(k,m*w);g=Math.sin(g*A)/k,a=Math.sin(a*A)/k}let x=a*w;if(l=l*g+u*x,c=c*g+p*x,f=f*g+d*x,h=h*g+y*x,g===1-a){let k=1/Math.sqrt(l*l+c*c+f*f+h*h);l*=k,c*=k,f*=k,h*=k}}e[i]=l,e[i+1]=c,e[i+2]=f,e[i+3]=h}static multiplyQuaternionsFlat(e,i,r,n,s,o){let a=r[n],l=r[n+1],c=r[n+2],f=r[n+3],h=s[o],u=s[o+1],p=s[o+2],d=s[o+3];return e[i]=a*d+f*h+l*p-c*u,e[i+1]=l*d+f*u+c*h-a*p,e[i+2]=c*d+f*p+a*u-l*h,e[i+3]=f*d-a*h-l*u-c*p,e}get x(){return this._x}set x(e){this._x=e,this._onChangeCallback()}get y(){return this._y}set y(e){this._y=e,this._onChangeCallback()}get z(){return this._z}set z(e){this._z=e,this._onChangeCallback()}get w(){return this._w}set w(e){this._w=e,this._onChangeCallback()}set(e,i,r,n){return this._x=e,this._y=i,this._z=r,this._w=n,this._onChangeCallback(),this}clone(){return new this.constructor(this._x,this._y,this._z,this._w)}copy(e){return this._x=e.x,this._y=e.y,this._z=e.z,this._w=e.w,this._onChangeCallback(),this}setFromEuler(e,i=!0){let r=e._x,n=e._y,s=e._z,o=e._order,a=Math.cos,l=Math.sin,c=a(r/2),f=a(n/2),h=a(s/2),u=l(r/2),p=l(n/2),d=l(s/2);switch(o){case"XYZ":this._x=u*f*h+c*p*d,this._y=c*p*h-u*f*d,this._z=c*f*d+u*p*h,this._w=c*f*h-u*p*d;break;case"YXZ":this._x=u*f*h+c*p*d,this._y=c*p*h-u*f*d,this._z=c*f*d-u*p*h,this._w=c*f*h+u*p*d;break;case"ZXY":this._x=u*f*h-c*p*d,this._y=c*p*h+u*f*d,this._z=c*f*d+u*p*h,this._w=c*f*h-u*p*d;break;case"ZYX":this._x=u*f*h-c*p*d,this._y=c*p*h+u*f*d,this._z=c*f*d-u*p*h,this._w=c*f*h+u*p*d;break;case"YZX":this._x=u*f*h+c*p*d,this._y=c*p*h+u*f*d,this._z=c*f*d-u*p*h,this._w=c*f*h-u*p*d;break;case"XZY":this._x=u*f*h-c*p*d,this._y=c*p*h-u*f*d,this._z=c*f*d+u*p*h,this._w=c*f*h+u*p*d;break;default:console.warn("THREE.Quaternion: .setFromEuler() encountered an unknown order: "+o)}return i===!0&&this._onChangeCallback(),this}setFromAxisAngle(e,i){let r=i/2,n=Math.sin(r);return this._x=e.x*n,this._y=e.y*n,this._z=e.z*n,this._w=Math.cos(r),this._onChangeCallback(),this}setFromRotationMatrix(e){let i=e.elements,r=i[0],n=i[4],s=i[8],o=i[1],a=i[5],l=i[9],c=i[2],f=i[6],h=i[10],u=r+a+h;if(u>0){let p=.5/Math.sqrt(u+1);this._w=.25/p,this._x=(f-l)*p,this._y=(s-c)*p,this._z=(o-n)*p}else if(r>a&&r>h){let p=2*Math.sqrt(1+r-a-h);this._w=(f-l)/p,this._x=.25*p,this._y=(n+o)/p,this._z=(s+c)/p}else if(a>h){let p=2*Math.sqrt(1+a-r-h);this._w=(s-c)/p,this._x=(n+o)/p,this._y=.25*p,this._z=(l+f)/p}else{let p=2*Math.sqrt(1+h-r-a);this._w=(o-n)/p,this._x=(s+c)/p,this._y=(l+f)/p,this._z=.25*p}return this._onChangeCallback(),this}setFromUnitVectors(e,i){let r=e.dot(i)+1;return r<Number.EPSILON?(r=0,Math.abs(e.x)>Math.abs(e.z)?(this._x=-e.y,this._y=e.x,this._z=0,this._w=r):(this._x=0,this._y=-e.z,this._z=e.y,this._w=r)):(this._x=e.y*i.z-e.z*i.y,this._y=e.z*i.x-e.x*i.z,this._z=e.x*i.y-e.y*i.x,this._w=r),this.normalize()}angleTo(e){return 2*Math.acos(Math.abs(Ct(this.dot(e),-1,1)))}rotateTowards(e,i){let r=this.angleTo(e);if(r===0)return this;let n=Math.min(1,i/r);return this.slerp(e,n),this}identity(){return this.set(0,0,0,1)}invert(){return this.conjugate()}conjugate(){return this._x*=-1,this._y*=-1,this._z*=-1,this._onChangeCallback(),this}dot(e){return this._x*e._x+this._y*e._y+this._z*e._z+this._w*e._w}lengthSq(){return this._x*this._x+this._y*this._y+this._z*this._z+this._w*this._w}length(){return Math.sqrt(this._x*this._x+this._y*this._y+this._z*this._z+this._w*this._w)}normalize(){let e=this.length();return e===0?(this._x=0,this._y=0,this._z=0,this._w=1):(e=1/e,this._x=this._x*e,this._y=this._y*e,this._z=this._z*e,this._w=this._w*e),this._onChangeCallback(),this}multiply(e){return this.multiplyQuaternions(this,e)}premultiply(e){return this.multiplyQuaternions(e,this)}multiplyQuaternions(e,i){let r=e._x,n=e._y,s=e._z,o=e._w,a=i._x,l=i._y,c=i._z,f=i._w;return this._x=r*f+o*a+n*c-s*l,this._y=n*f+o*l+s*a-r*c,this._z=s*f+o*c+r*l-n*a,this._w=o*f-r*a-n*l-s*c,this._onChangeCallback(),this}slerp(e,i){if(i===0)return this;if(i===1)return this.copy(e);let r=this._x,n=this._y,s=this._z,o=this._w,a=o*e._w+r*e._x+n*e._y+s*e._z;if(a<0?(this._w=-e._w,this._x=-e._x,this._y=-e._y,this._z=-e._z,a=-a):this.copy(e),a>=1)return this._w=o,this._x=r,this._y=n,this._z=s,this;let l=1-a*a;if(l<=Number.EPSILON){let p=1-i;return this._w=p*o+i*this._w,this._x=p*r+i*this._x,this._y=p*n+i*this._y,this._z=p*s+i*this._z,this.normalize(),this}let c=Math.sqrt(l),f=Math.atan2(c,a),h=Math.sin((1-i)*f)/c,u=Math.sin(i*f)/c;return this._w=o*h+this._w*u,this._x=r*h+this._x*u,this._y=n*h+this._y*u,this._z=s*h+this._z*u,this._onChangeCallback(),this}slerpQuaternions(e,i,r){return this.copy(e).slerp(i,r)}random(){let e=2*Math.PI*Math.random(),i=2*Math.PI*Math.random(),r=Math.random(),n=Math.sqrt(1-r),s=Math.sqrt(r);return this.set(n*Math.sin(e),n*Math.cos(e),s*Math.sin(i),s*Math.cos(i))}equals(e){return e._x===this._x&&e._y===this._y&&e._z===this._z&&e._w===this._w}fromArray(e,i=0){return this._x=e[i],this._y=e[i+1],this._z=e[i+2],this._w=e[i+3],this._onChangeCallback(),this}toArray(e=[],i=0){return e[i]=this._x,e[i+1]=this._y,e[i+2]=this._z,e[i+3]=this._w,e}fromBufferAttribute(e,i){return this._x=e.getX(i),this._y=e.getY(i),this._z=e.getZ(i),this._w=e.getW(i),this._onChangeCallback(),this}toJSON(){return this.toArray()}_onChange(e){return this._onChangeCallback=e,this}_onChangeCallback(){}*[Symbol.iterator](){yield this._x,yield this._y,yield this._z,yield this._w}}});var F,ef,Bu,xt=T(()=>{oi();Qo();F=class t{constructor(e=0,i=0,r=0){t.prototype.isVector3=!0,this.x=e,this.y=i,this.z=r}set(e,i,r){return r===void 0&&(r=this.z),this.x=e,this.y=i,this.z=r,this}setScalar(e){return this.x=e,this.y=e,this.z=e,this}setX(e){return this.x=e,this}setY(e){return this.y=e,this}setZ(e){return this.z=e,this}setComponent(e,i){switch(e){case 0:this.x=i;break;case 1:this.y=i;break;case 2:this.z=i;break;default:throw new Error("index is out of range: "+e)}return this}getComponent(e){switch(e){case 0:return this.x;case 1:return this.y;case 2:return this.z;default:throw new Error("index is out of range: "+e)}}clone(){return new this.constructor(this.x,this.y,this.z)}copy(e){return this.x=e.x,this.y=e.y,this.z=e.z,this}add(e){return this.x+=e.x,this.y+=e.y,this.z+=e.z,this}addScalar(e){return this.x+=e,this.y+=e,this.z+=e,this}addVectors(e,i){return this.x=e.x+i.x,this.y=e.y+i.y,this.z=e.z+i.z,this}addScaledVector(e,i){return this.x+=e.x*i,this.y+=e.y*i,this.z+=e.z*i,this}sub(e){return this.x-=e.x,this.y-=e.y,this.z-=e.z,this}subScalar(e){return this.x-=e,this.y-=e,this.z-=e,this}subVectors(e,i){return this.x=e.x-i.x,this.y=e.y-i.y,this.z=e.z-i.z,this}multiply(e){return this.x*=e.x,this.y*=e.y,this.z*=e.z,this}multiplyScalar(e){return this.x*=e,this.y*=e,this.z*=e,this}multiplyVectors(e,i){return this.x=e.x*i.x,this.y=e.y*i.y,this.z=e.z*i.z,this}applyEuler(e){return this.applyQuaternion(Bu.setFromEuler(e))}applyAxisAngle(e,i){return this.applyQuaternion(Bu.setFromAxisAngle(e,i))}applyMatrix3(e){let i=this.x,r=this.y,n=this.z,s=e.elements;return this.x=s[0]*i+s[3]*r+s[6]*n,this.y=s[1]*i+s[4]*r+s[7]*n,this.z=s[2]*i+s[5]*r+s[8]*n,this}applyNormalMatrix(e){return this.applyMatrix3(e).normalize()}applyMatrix4(e){let i=this.x,r=this.y,n=this.z,s=e.elements,o=1/(s[3]*i+s[7]*r+s[11]*n+s[15]);return this.x=(s[0]*i+s[4]*r+s[8]*n+s[12])*o,this.y=(s[1]*i+s[5]*r+s[9]*n+s[13])*o,this.z=(s[2]*i+s[6]*r+s[10]*n+s[14])*o,this}applyQuaternion(e){let i=this.x,r=this.y,n=this.z,s=e.x,o=e.y,a=e.z,l=e.w,c=2*(o*n-a*r),f=2*(a*i-s*n),h=2*(s*r-o*i);return this.x=i+l*c+o*h-a*f,this.y=r+l*f+a*c-s*h,this.z=n+l*h+s*f-o*c,this}project(e){return this.applyMatrix4(e.matrixWorldInverse).applyMatrix4(e.projectionMatrix)}unproject(e){return this.applyMatrix4(e.projectionMatrixInverse).applyMatrix4(e.matrixWorld)}transformDirection(e){let i=this.x,r=this.y,n=this.z,s=e.elements;return this.x=s[0]*i+s[4]*r+s[8]*n,this.y=s[1]*i+s[5]*r+s[9]*n,this.z=s[2]*i+s[6]*r+s[10]*n,this.normalize()}divide(e){return this.x/=e.x,this.y/=e.y,this.z/=e.z,this}divideScalar(e){return this.multiplyScalar(1/e)}min(e){return this.x=Math.min(this.x,e.x),this.y=Math.min(this.y,e.y),this.z=Math.min(this.z,e.z),this}max(e){return this.x=Math.max(this.x,e.x),this.y=Math.max(this.y,e.y),this.z=Math.max(this.z,e.z),this}clamp(e,i){return this.x=Math.max(e.x,Math.min(i.x,this.x)),this.y=Math.max(e.y,Math.min(i.y,this.y)),this.z=Math.max(e.z,Math.min(i.z,this.z)),this}clampScalar(e,i){return this.x=Math.max(e,Math.min(i,this.x)),this.y=Math.max(e,Math.min(i,this.y)),this.z=Math.max(e,Math.min(i,this.z)),this}clampLength(e,i){let r=this.length();return this.divideScalar(r||1).multiplyScalar(Math.max(e,Math.min(i,r)))}floor(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this.z=Math.floor(this.z),this}ceil(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this.z=Math.ceil(this.z),this}round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this.z=Math.round(this.z),this}roundToZero(){return this.x=Math.trunc(this.x),this.y=Math.trunc(this.y),this.z=Math.trunc(this.z),this}negate(){return this.x=-this.x,this.y=-this.y,this.z=-this.z,this}dot(e){return this.x*e.x+this.y*e.y+this.z*e.z}lengthSq(){return this.x*this.x+this.y*this.y+this.z*this.z}length(){return Math.sqrt(this.x*this.x+this.y*this.y+this.z*this.z)}manhattanLength(){return Math.abs(this.x)+Math.abs(this.y)+Math.abs(this.z)}normalize(){return this.divideScalar(this.length()||1)}setLength(e){return this.normalize().multiplyScalar(e)}lerp(e,i){return this.x+=(e.x-this.x)*i,this.y+=(e.y-this.y)*i,this.z+=(e.z-this.z)*i,this}lerpVectors(e,i,r){return this.x=e.x+(i.x-e.x)*r,this.y=e.y+(i.y-e.y)*r,this.z=e.z+(i.z-e.z)*r,this}cross(e){return this.crossVectors(this,e)}crossVectors(e,i){let r=e.x,n=e.y,s=e.z,o=i.x,a=i.y,l=i.z;return this.x=n*l-s*a,this.y=s*o-r*l,this.z=r*a-n*o,this}projectOnVector(e){let i=e.lengthSq();if(i===0)return this.set(0,0,0);let r=e.dot(this)/i;return this.copy(e).multiplyScalar(r)}projectOnPlane(e){return ef.copy(this).projectOnVector(e),this.sub(ef)}reflect(e){return this.sub(ef.copy(e).multiplyScalar(2*this.dot(e)))}angleTo(e){let i=Math.sqrt(this.lengthSq()*e.lengthSq());if(i===0)return Math.PI/2;let r=this.dot(e)/i;return Math.acos(Ct(r,-1,1))}distanceTo(e){return Math.sqrt(this.distanceToSquared(e))}distanceToSquared(e){let i=this.x-e.x,r=this.y-e.y,n=this.z-e.z;return i*i+r*r+n*n}manhattanDistanceTo(e){return Math.abs(this.x-e.x)+Math.abs(this.y-e.y)+Math.abs(this.z-e.z)}setFromSpherical(e){return this.setFromSphericalCoords(e.radius,e.phi,e.theta)}setFromSphericalCoords(e,i,r){let n=Math.sin(i)*e;return this.x=n*Math.sin(r),this.y=Math.cos(i)*e,this.z=n*Math.cos(r),this}setFromCylindrical(e){return this.setFromCylindricalCoords(e.radius,e.theta,e.y)}setFromCylindricalCoords(e,i,r){return this.x=e*Math.sin(i),this.y=r,this.z=e*Math.cos(i),this}setFromMatrixPosition(e){let i=e.elements;return this.x=i[12],this.y=i[13],this.z=i[14],this}setFromMatrixScale(e){let i=this.setFromMatrixColumn(e,0).length(),r=this.setFromMatrixColumn(e,1).length(),n=this.setFromMatrixColumn(e,2).length();return this.x=i,this.y=r,this.z=n,this}setFromMatrixColumn(e,i){return this.fromArray(e.elements,i*4)}setFromMatrix3Column(e,i){return this.fromArray(e.elements,i*3)}setFromEuler(e){return this.x=e._x,this.y=e._y,this.z=e._z,this}setFromColor(e){return this.x=e.r,this.y=e.g,this.z=e.b,this}equals(e){return e.x===this.x&&e.y===this.y&&e.z===this.z}fromArray(e,i=0){return this.x=e[i],this.y=e[i+1],this.z=e[i+2],this}toArray(e=[],i=0){return e[i]=this.x,e[i+1]=this.y,e[i+2]=this.z,e}fromBufferAttribute(e,i){return this.x=e.getX(i),this.y=e.getY(i),this.z=e.getZ(i),this}random(){return this.x=Math.random(),this.y=Math.random(),this.z=Math.random(),this}randomDirection(){let e=Math.random()*Math.PI*2,i=Math.random()*2-1,r=Math.sqrt(1-i*i);return this.x=r*Math.cos(e),this.y=i,this.z=r*Math.sin(e),this}*[Symbol.iterator](){yield this.x,yield this.y,yield this.z}},ef=new F,Bu=new Di});var Ue,ai=T(()=>{oi();Ue=class t{constructor(e=0,i=0){t.prototype.isVector2=!0,this.x=e,this.y=i}get width(){return this.x}set width(e){this.x=e}get height(){return this.y}set height(e){this.y=e}set(e,i){return this.x=e,this.y=i,this}setScalar(e){return this.x=e,this.y=e,this}setX(e){return this.x=e,this}setY(e){return this.y=e,this}setComponent(e,i){switch(e){case 0:this.x=i;break;case 1:this.y=i;break;default:throw new Error("index is out of range: "+e)}return this}getComponent(e){switch(e){case 0:return this.x;case 1:return this.y;default:throw new Error("index is out of range: "+e)}}clone(){return new this.constructor(this.x,this.y)}copy(e){return this.x=e.x,this.y=e.y,this}add(e){return this.x+=e.x,this.y+=e.y,this}addScalar(e){return this.x+=e,this.y+=e,this}addVectors(e,i){return this.x=e.x+i.x,this.y=e.y+i.y,this}addScaledVector(e,i){return this.x+=e.x*i,this.y+=e.y*i,this}sub(e){return this.x-=e.x,this.y-=e.y,this}subScalar(e){return this.x-=e,this.y-=e,this}subVectors(e,i){return this.x=e.x-i.x,this.y=e.y-i.y,this}multiply(e){return this.x*=e.x,this.y*=e.y,this}multiplyScalar(e){return this.x*=e,this.y*=e,this}divide(e){return this.x/=e.x,this.y/=e.y,this}divideScalar(e){return this.multiplyScalar(1/e)}applyMatrix3(e){let i=this.x,r=this.y,n=e.elements;return this.x=n[0]*i+n[3]*r+n[6],this.y=n[1]*i+n[4]*r+n[7],this}min(e){return this.x=Math.min(this.x,e.x),this.y=Math.min(this.y,e.y),this}max(e){return this.x=Math.max(this.x,e.x),this.y=Math.max(this.y,e.y),this}clamp(e,i){return this.x=Math.max(e.x,Math.min(i.x,this.x)),this.y=Math.max(e.y,Math.min(i.y,this.y)),this}clampScalar(e,i){return this.x=Math.max(e,Math.min(i,this.x)),this.y=Math.max(e,Math.min(i,this.y)),this}clampLength(e,i){let r=this.length();return this.divideScalar(r||1).multiplyScalar(Math.max(e,Math.min(i,r)))}floor(){return this.x=Math.floor(this.x),this.y=Math.floor(this.y),this}ceil(){return this.x=Math.ceil(this.x),this.y=Math.ceil(this.y),this}round(){return this.x=Math.round(this.x),this.y=Math.round(this.y),this}roundToZero(){return this.x=Math.trunc(this.x),this.y=Math.trunc(this.y),this}negate(){return this.x=-this.x,this.y=-this.y,this}dot(e){return this.x*e.x+this.y*e.y}cross(e){return this.x*e.y-this.y*e.x}lengthSq(){return this.x*this.x+this.y*this.y}length(){return Math.sqrt(this.x*this.x+this.y*this.y)}manhattanLength(){return Math.abs(this.x)+Math.abs(this.y)}normalize(){return this.divideScalar(this.length()||1)}angle(){return Math.atan2(-this.y,-this.x)+Math.PI}angleTo(e){let i=Math.sqrt(this.lengthSq()*e.lengthSq());if(i===0)return Math.PI/2;let r=this.dot(e)/i;return Math.acos(Ct(r,-1,1))}distanceTo(e){return Math.sqrt(this.distanceToSquared(e))}distanceToSquared(e){let i=this.x-e.x,r=this.y-e.y;return i*i+r*r}manhattanDistanceTo(e){return Math.abs(this.x-e.x)+Math.abs(this.y-e.y)}setLength(e){return this.normalize().multiplyScalar(e)}lerp(e,i){return this.x+=(e.x-this.x)*i,this.y+=(e.y-this.y)*i,this}lerpVectors(e,i,r){return this.x=e.x+(i.x-e.x)*r,this.y=e.y+(i.y-e.y)*r,this}equals(e){return e.x===this.x&&e.y===this.y}fromArray(e,i=0){return this.x=e[i],this.y=e[i+1],this}toArray(e=[],i=0){return e[i]=this.x,e[i+1]=this.y,e}fromBufferAttribute(e,i){return this.x=e.getX(i),this.y=e.getY(i),this}rotateAround(e,i){let r=Math.cos(i),n=Math.sin(i),s=this.x-e.x,o=this.y-e.y;return this.x=s*r-o*n+e.x,this.y=s*n+o*r+e.y,this}random(){return this.x=Math.random(),this.y=Math.random(),this}*[Symbol.iterator](){yield this.x,yield this.y}}});var Dt,sl,_t,ys,Ss,Li,br=T(()=>{xt();ai();oi();je();Dt=new F,sl=new Ue,_t=class{constructor(e,i,r=!1){if(Array.isArray(e))throw new TypeError("THREE.BufferAttribute: array should be a Typed Array.");this.isBufferAttribute=!0,this.name="",this.array=e,this.itemSize=i,this.count=e!==void 0?e.length/i:0,this.normalized=r,this.usage=$c,this.updateRanges=[],this.gpuType=ri,this.version=0}onUploadCallback(){}set needsUpdate(e){e===!0&&this.version++}setUsage(e){return this.usage=e,this}addUpdateRange(e,i){this.updateRanges.push({start:e,count:i})}clearUpdateRanges(){this.updateRanges.length=0}copy(e){return this.name=e.name,this.array=new e.array.constructor(e.array),this.itemSize=e.itemSize,this.count=e.count,this.normalized=e.normalized,this.usage=e.usage,this.gpuType=e.gpuType,this}copyAt(e,i,r){e*=this.itemSize,r*=i.itemSize;for(let n=0,s=this.itemSize;n<s;n++)this.array[e+n]=i.array[r+n];return this}copyArray(e){return this.array.set(e),this}applyMatrix3(e){if(this.itemSize===2)for(let i=0,r=this.count;i<r;i++)sl.fromBufferAttribute(this,i),sl.applyMatrix3(e),this.setXY(i,sl.x,sl.y);else if(this.itemSize===3)for(let i=0,r=this.count;i<r;i++)Dt.fromBufferAttribute(this,i),Dt.applyMatrix3(e),this.setXYZ(i,Dt.x,Dt.y,Dt.z);return this}applyMatrix4(e){for(let i=0,r=this.count;i<r;i++)Dt.fromBufferAttribute(this,i),Dt.applyMatrix4(e),this.setXYZ(i,Dt.x,Dt.y,Dt.z);return this}applyNormalMatrix(e){for(let i=0,r=this.count;i<r;i++)Dt.fromBufferAttribute(this,i),Dt.applyNormalMatrix(e),this.setXYZ(i,Dt.x,Dt.y,Dt.z);return this}transformDirection(e){for(let i=0,r=this.count;i<r;i++)Dt.fromBufferAttribute(this,i),Dt.transformDirection(e),this.setXYZ(i,Dt.x,Dt.y,Dt.z);return this}set(e,i=0){return this.array.set(e,i),this}getComponent(e,i){let r=this.array[e*this.itemSize+i];return this.normalized&&(r=gs(r,this.array)),r}setComponent(e,i,r){return this.normalized&&(r=si(r,this.array)),this.array[e*this.itemSize+i]=r,this}getX(e){let i=this.array[e*this.itemSize];return this.normalized&&(i=gs(i,this.array)),i}setX(e,i){return this.normalized&&(i=si(i,this.array)),this.array[e*this.itemSize]=i,this}getY(e){let i=this.array[e*this.itemSize+1];return this.normalized&&(i=gs(i,this.array)),i}setY(e,i){return this.normalized&&(i=si(i,this.array)),this.array[e*this.itemSize+1]=i,this}getZ(e){let i=this.array[e*this.itemSize+2];return this.normalized&&(i=gs(i,this.array)),i}setZ(e,i){return this.normalized&&(i=si(i,this.array)),this.array[e*this.itemSize+2]=i,this}getW(e){let i=this.array[e*this.itemSize+3];return this.normalized&&(i=gs(i,this.array)),i}setW(e,i){return this.normalized&&(i=si(i,this.array)),this.array[e*this.itemSize+3]=i,this}setXY(e,i,r){return e*=this.itemSize,this.normalized&&(i=si(i,this.array),r=si(r,this.array)),this.array[e+0]=i,this.array[e+1]=r,this}setXYZ(e,i,r,n){return e*=this.itemSize,this.normalized&&(i=si(i,this.array),r=si(r,this.array),n=si(n,this.array)),this.array[e+0]=i,this.array[e+1]=r,this.array[e+2]=n,this}setXYZW(e,i,r,n,s){return e*=this.itemSize,this.normalized&&(i=si(i,this.array),r=si(r,this.array),n=si(n,this.array),s=si(s,this.array)),this.array[e+0]=i,this.array[e+1]=r,this.array[e+2]=n,this.array[e+3]=s,this}onUpload(e){return this.onUploadCallback=e,this}clone(){return new this.constructor(this.array,this.itemSize).copy(this)}toJSON(){let e={itemSize:this.itemSize,type:this.array.constructor.name,array:Array.from(this.array),normalized:this.normalized};return this.name!==""&&(e.name=this.name),this.usage!==$c&&(e.usage=this.usage),e}},ys=class extends _t{constructor(e,i,r){super(new Uint16Array(e),i,r)}},Ss=class extends _t{constructor(e,i,r){super(new Uint32Array(e),i,r)}},Li=class extends _t{constructor(e,i,r){super(new Float32Array(e),i,r)}}});function tf(t,e,i,r,n){for(let s=0,o=t.length-3;s<=o;s+=3){Tn.fromArray(t,s);let a=n.x*Math.abs(Tn.x)+n.y*Math.abs(Tn.y)+n.z*Math.abs(Tn.z),l=e.dot(Tn),c=i.dot(Tn),f=r.dot(Tn);if(Math.max(-Math.max(l,c,f),Math.min(l,c,f))>a)return!1}return!0}var Ar,Cr,Zi,ol,vs,xs,Es,Zr,Qr,An,$o,al,ll,Tn,rf=T(()=>{xt();Ar=class{constructor(e=new F(1/0,1/0,1/0),i=new F(-1/0,-1/0,-1/0)){this.isBox3=!0,this.min=e,this.max=i}set(e,i){return this.min.copy(e),this.max.copy(i),this}setFromArray(e){this.makeEmpty();for(let i=0,r=e.length;i<r;i+=3)this.expandByPoint(Zi.fromArray(e,i));return this}setFromBufferAttribute(e){this.makeEmpty();for(let i=0,r=e.count;i<r;i++)this.expandByPoint(Zi.fromBufferAttribute(e,i));return this}setFromPoints(e){this.makeEmpty();for(let i=0,r=e.length;i<r;i++)this.expandByPoint(e[i]);return this}setFromCenterAndSize(e,i){let r=Zi.copy(i).multiplyScalar(.5);return this.min.copy(e).sub(r),this.max.copy(e).add(r),this}setFromObject(e,i=!1){return this.makeEmpty(),this.expandByObject(e,i)}clone(){return new this.constructor().copy(this)}copy(e){return this.min.copy(e.min),this.max.copy(e.max),this}makeEmpty(){return this.min.x=this.min.y=this.min.z=1/0,this.max.x=this.max.y=this.max.z=-1/0,this}isEmpty(){return this.max.x<this.min.x||this.max.y<this.min.y||this.max.z<this.min.z}getCenter(e){return this.isEmpty()?e.set(0,0,0):e.addVectors(this.min,this.max).multiplyScalar(.5)}getSize(e){return this.isEmpty()?e.set(0,0,0):e.subVectors(this.max,this.min)}expandByPoint(e){return this.min.min(e),this.max.max(e),this}expandByVector(e){return this.min.sub(e),this.max.add(e),this}expandByScalar(e){return this.min.addScalar(-e),this.max.addScalar(e),this}expandByObject(e,i=!1){e.updateWorldMatrix(!1,!1);let r=e.geometry;if(r!==void 0){let s=r.getAttribute("position");if(i===!0&&s!==void 0&&e.isInstancedMesh!==!0)for(let o=0,a=s.count;o<a;o++)e.isMesh===!0?e.getVertexPosition(o,Zi):Zi.fromBufferAttribute(s,o),Zi.applyMatrix4(e.matrixWorld),this.expandByPoint(Zi);else e.boundingBox!==void 0?(e.boundingBox===null&&e.computeBoundingBox(),ol.copy(e.boundingBox)):(r.boundingBox===null&&r.computeBoundingBox(),ol.copy(r.boundingBox)),ol.applyMatrix4(e.matrixWorld),this.union(ol)}let n=e.children;for(let s=0,o=n.length;s<o;s++)this.expandByObject(n[s],i);return this}containsPoint(e){return e.x>=this.min.x&&e.x<=this.max.x&&e.y>=this.min.y&&e.y<=this.max.y&&e.z>=this.min.z&&e.z<=this.max.z}containsBox(e){return this.min.x<=e.min.x&&e.max.x<=this.max.x&&this.min.y<=e.min.y&&e.max.y<=this.max.y&&this.min.z<=e.min.z&&e.max.z<=this.max.z}getParameter(e,i){return i.set((e.x-this.min.x)/(this.max.x-this.min.x),(e.y-this.min.y)/(this.max.y-this.min.y),(e.z-this.min.z)/(this.max.z-this.min.z))}intersectsBox(e){return e.max.x>=this.min.x&&e.min.x<=this.max.x&&e.max.y>=this.min.y&&e.min.y<=this.max.y&&e.max.z>=this.min.z&&e.min.z<=this.max.z}intersectsSphere(e){return this.clampPoint(e.center,Zi),Zi.distanceToSquared(e.center)<=e.radius*e.radius}intersectsPlane(e){let i,r;return e.normal.x>0?(i=e.normal.x*this.min.x,r=e.normal.x*this.max.x):(i=e.normal.x*this.max.x,r=e.normal.x*this.min.x),e.normal.y>0?(i+=e.normal.y*this.min.y,r+=e.normal.y*this.max.y):(i+=e.normal.y*this.max.y,r+=e.normal.y*this.min.y),e.normal.z>0?(i+=e.normal.z*this.min.z,r+=e.normal.z*this.max.z):(i+=e.normal.z*this.max.z,r+=e.normal.z*this.min.z),i<=-e.constant&&r>=-e.constant}intersectsTriangle(e){if(this.isEmpty())return!1;this.getCenter($o),al.subVectors(this.max,$o),vs.subVectors(e.a,$o),xs.subVectors(e.b,$o),Es.subVectors(e.c,$o),Zr.subVectors(xs,vs),Qr.subVectors(Es,xs),An.subVectors(vs,Es);let i=[0,-Zr.z,Zr.y,0,-Qr.z,Qr.y,0,-An.z,An.y,Zr.z,0,-Zr.x,Qr.z,0,-Qr.x,An.z,0,-An.x,-Zr.y,Zr.x,0,-Qr.y,Qr.x,0,-An.y,An.x,0];return!tf(i,vs,xs,Es,al)||(i=[1,0,0,0,1,0,0,0,1],!tf(i,vs,xs,Es,al))?!1:(ll.crossVectors(Zr,Qr),i=[ll.x,ll.y,ll.z],tf(i,vs,xs,Es,al))}clampPoint(e,i){return i.copy(e).clamp(this.min,this.max)}distanceToPoint(e){return this.clampPoint(e,Zi).distanceTo(e)}getBoundingSphere(e){return this.isEmpty()?e.makeEmpty():(this.getCenter(e.center),e.radius=this.getSize(Zi).length()*.5),e}intersect(e){return this.min.max(e.min),this.max.min(e.max),this.isEmpty()&&this.makeEmpty(),this}union(e){return this.min.min(e.min),this.max.max(e.max),this}applyMatrix4(e){return this.isEmpty()?this:(Cr[0].set(this.min.x,this.min.y,this.min.z).applyMatrix4(e),Cr[1].set(this.min.x,this.min.y,this.max.z).applyMatrix4(e),Cr[2].set(this.min.x,this.max.y,this.min.z).applyMatrix4(e),Cr[3].set(this.min.x,this.max.y,this.max.z).applyMatrix4(e),Cr[4].set(this.max.x,this.min.y,this.min.z).applyMatrix4(e),Cr[5].set(this.max.x,this.min.y,this.max.z).applyMatrix4(e),Cr[6].set(this.max.x,this.max.y,this.min.z).applyMatrix4(e),Cr[7].set(this.max.x,this.max.y,this.max.z).applyMatrix4(e),this.setFromPoints(Cr),this)}translate(e){return this.min.add(e),this.max.add(e),this}equals(e){return e.min.equals(this.min)&&e.max.equals(this.max)}},Cr=[new F,new F,new F,new F,new F,new F,new F,new F],Zi=new F,ol=new Ar,vs=new F,xs=new F,Es=new F,Zr=new F,Qr=new F,An=new F,$o=new F,al=new F,ll=new F,Tn=new F});var ui,Dn=T(()=>{ui=class{addEventListener(e,i){this._listeners===void 0&&(this._listeners={});let r=this._listeners;r[e]===void 0&&(r[e]=[]),r[e].indexOf(i)===-1&&r[e].push(i)}hasEventListener(e,i){if(this._listeners===void 0)return!1;let r=this._listeners;return r[e]!==void 0&&r[e].indexOf(i)!==-1}removeEventListener(e,i){if(this._listeners===void 0)return;let n=this._listeners[e];if(n!==void 0){let s=n.indexOf(i);s!==-1&&n.splice(s,1)}}dispatchEvent(e){if(this._listeners===void 0)return;let r=this._listeners[e.type];if(r!==void 0){e.target=this;let n=r.slice(0);for(let s=0,o=n.length;s<o;s++)n[s].call(this,e);e.target=null}}}});var pE,Jo,nf,$r,cl=T(()=>{rf();xt();pE=new Ar,Jo=new F,nf=new F,$r=class{constructor(e=new F,i=-1){this.isSphere=!0,this.center=e,this.radius=i}set(e,i){return this.center.copy(e),this.radius=i,this}setFromPoints(e,i){let r=this.center;i!==void 0?r.copy(i):pE.setFromPoints(e).getCenter(r);let n=0;for(let s=0,o=e.length;s<o;s++)n=Math.max(n,r.distanceToSquared(e[s]));return this.radius=Math.sqrt(n),this}copy(e){return this.center.copy(e.center),this.radius=e.radius,this}isEmpty(){return this.radius<0}makeEmpty(){return this.center.set(0,0,0),this.radius=-1,this}containsPoint(e){return e.distanceToSquared(this.center)<=this.radius*this.radius}distanceToPoint(e){return e.distanceTo(this.center)-this.radius}intersectsSphere(e){let i=this.radius+e.radius;return e.center.distanceToSquared(this.center)<=i*i}intersectsBox(e){return e.intersectsSphere(this)}intersectsPlane(e){return Math.abs(e.distanceToPoint(this.center))<=this.radius}clampPoint(e,i){let r=this.center.distanceToSquared(e);return i.copy(e),r>this.radius*this.radius&&(i.sub(this.center).normalize(),i.multiplyScalar(this.radius).add(this.center)),i}getBoundingBox(e){return this.isEmpty()?(e.makeEmpty(),e):(e.set(this.center,this.center),e.expandByScalar(this.radius),e)}applyMatrix4(e){return this.center.applyMatrix4(e),this.radius=this.radius*e.getMaxScaleOnAxis(),this}translate(e){return this.center.add(e),this}expandByPoint(e){if(this.isEmpty())return this.center.copy(e),this.radius=0,this;Jo.subVectors(e,this.center);let i=Jo.lengthSq();if(i>this.radius*this.radius){let r=Math.sqrt(i),n=(r-this.radius)*.5;this.center.addScaledVector(Jo,n/r),this.radius+=n}return this}union(e){return e.isEmpty()?this:this.isEmpty()?(this.copy(e),this):(this.center.equals(e.center)===!0?this.radius=Math.max(this.radius,e.radius):(nf.subVectors(e.center,this.center).setLength(e.radius),this.expandByPoint(Jo.copy(e.center).add(nf)),this.expandByPoint(Jo.copy(e.center).sub(nf))),this)}equals(e){return e.center.equals(this.center)&&e.radius===this.radius}clone(){return new this.constructor().copy(this)}}});var Ye,_s,Qi,mE,gE,Jr,fl,xi,Ni=T(()=>{je();xt();Ye=class t{constructor(e,i,r,n,s,o,a,l,c,f,h,u,p,d,y,g){t.prototype.isMatrix4=!0,this.elements=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1],e!==void 0&&this.set(e,i,r,n,s,o,a,l,c,f,h,u,p,d,y,g)}set(e,i,r,n,s,o,a,l,c,f,h,u,p,d,y,g){let m=this.elements;return m[0]=e,m[4]=i,m[8]=r,m[12]=n,m[1]=s,m[5]=o,m[9]=a,m[13]=l,m[2]=c,m[6]=f,m[10]=h,m[14]=u,m[3]=p,m[7]=d,m[11]=y,m[15]=g,this}identity(){return this.set(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1),this}clone(){return new t().fromArray(this.elements)}copy(e){let i=this.elements,r=e.elements;return i[0]=r[0],i[1]=r[1],i[2]=r[2],i[3]=r[3],i[4]=r[4],i[5]=r[5],i[6]=r[6],i[7]=r[7],i[8]=r[8],i[9]=r[9],i[10]=r[10],i[11]=r[11],i[12]=r[12],i[13]=r[13],i[14]=r[14],i[15]=r[15],this}copyPosition(e){let i=this.elements,r=e.elements;return i[12]=r[12],i[13]=r[13],i[14]=r[14],this}setFromMatrix3(e){let i=e.elements;return this.set(i[0],i[3],i[6],0,i[1],i[4],i[7],0,i[2],i[5],i[8],0,0,0,0,1),this}extractBasis(e,i,r){return e.setFromMatrixColumn(this,0),i.setFromMatrixColumn(this,1),r.setFromMatrixColumn(this,2),this}makeBasis(e,i,r){return this.set(e.x,i.x,r.x,0,e.y,i.y,r.y,0,e.z,i.z,r.z,0,0,0,0,1),this}extractRotation(e){let i=this.elements,r=e.elements,n=1/_s.setFromMatrixColumn(e,0).length(),s=1/_s.setFromMatrixColumn(e,1).length(),o=1/_s.setFromMatrixColumn(e,2).length();return i[0]=r[0]*n,i[1]=r[1]*n,i[2]=r[2]*n,i[3]=0,i[4]=r[4]*s,i[5]=r[5]*s,i[6]=r[6]*s,i[7]=0,i[8]=r[8]*o,i[9]=r[9]*o,i[10]=r[10]*o,i[11]=0,i[12]=0,i[13]=0,i[14]=0,i[15]=1,this}makeRotationFromEuler(e){let i=this.elements,r=e.x,n=e.y,s=e.z,o=Math.cos(r),a=Math.sin(r),l=Math.cos(n),c=Math.sin(n),f=Math.cos(s),h=Math.sin(s);if(e.order==="XYZ"){let u=o*f,p=o*h,d=a*f,y=a*h;i[0]=l*f,i[4]=-l*h,i[8]=c,i[1]=p+d*c,i[5]=u-y*c,i[9]=-a*l,i[2]=y-u*c,i[6]=d+p*c,i[10]=o*l}else if(e.order==="YXZ"){let u=l*f,p=l*h,d=c*f,y=c*h;i[0]=u+y*a,i[4]=d*a-p,i[8]=o*c,i[1]=o*h,i[5]=o*f,i[9]=-a,i[2]=p*a-d,i[6]=y+u*a,i[10]=o*l}else if(e.order==="ZXY"){let u=l*f,p=l*h,d=c*f,y=c*h;i[0]=u-y*a,i[4]=-o*h,i[8]=d+p*a,i[1]=p+d*a,i[5]=o*f,i[9]=y-u*a,i[2]=-o*c,i[6]=a,i[10]=o*l}else if(e.order==="ZYX"){let u=o*f,p=o*h,d=a*f,y=a*h;i[0]=l*f,i[4]=d*c-p,i[8]=u*c+y,i[1]=l*h,i[5]=y*c+u,i[9]=p*c-d,i[2]=-c,i[6]=a*l,i[10]=o*l}else if(e.order==="YZX"){let u=o*l,p=o*c,d=a*l,y=a*c;i[0]=l*f,i[4]=y-u*h,i[8]=d*h+p,i[1]=h,i[5]=o*f,i[9]=-a*f,i[2]=-c*f,i[6]=p*h+d,i[10]=u-y*h}else if(e.order==="XZY"){let u=o*l,p=o*c,d=a*l,y=a*c;i[0]=l*f,i[4]=-h,i[8]=c*f,i[1]=u*h+y,i[5]=o*f,i[9]=p*h-d,i[2]=d*h-p,i[6]=a*f,i[10]=y*h+u}return i[3]=0,i[7]=0,i[11]=0,i[12]=0,i[13]=0,i[14]=0,i[15]=1,this}makeRotationFromQuaternion(e){return this.compose(mE,e,gE)}lookAt(e,i,r){let n=this.elements;return xi.subVectors(e,i),xi.lengthSq()===0&&(xi.z=1),xi.normalize(),Jr.crossVectors(r,xi),Jr.lengthSq()===0&&(Math.abs(r.z)===1?xi.x+=1e-4:xi.z+=1e-4,xi.normalize(),Jr.crossVectors(r,xi)),Jr.normalize(),fl.crossVectors(xi,Jr),n[0]=Jr.x,n[4]=fl.x,n[8]=xi.x,n[1]=Jr.y,n[5]=fl.y,n[9]=xi.y,n[2]=Jr.z,n[6]=fl.z,n[10]=xi.z,this}multiply(e){return this.multiplyMatrices(this,e)}premultiply(e){return this.multiplyMatrices(e,this)}multiplyMatrices(e,i){let r=e.elements,n=i.elements,s=this.elements,o=r[0],a=r[4],l=r[8],c=r[12],f=r[1],h=r[5],u=r[9],p=r[13],d=r[2],y=r[6],g=r[10],m=r[14],w=r[3],M=r[7],x=r[11],k=r[15],A=n[0],C=n[4],L=n[8],S=n[12],v=n[1],D=n[5],U=n[9],I=n[13],V=n[2],q=n[6],H=n[10],Z=n[14],G=n[3],$=n[7],ne=n[11],Se=n[15];return s[0]=o*A+a*v+l*V+c*G,s[4]=o*C+a*D+l*q+c*$,s[8]=o*L+a*U+l*H+c*ne,s[12]=o*S+a*I+l*Z+c*Se,s[1]=f*A+h*v+u*V+p*G,s[5]=f*C+h*D+u*q+p*$,s[9]=f*L+h*U+u*H+p*ne,s[13]=f*S+h*I+u*Z+p*Se,s[2]=d*A+y*v+g*V+m*G,s[6]=d*C+y*D+g*q+m*$,s[10]=d*L+y*U+g*H+m*ne,s[14]=d*S+y*I+g*Z+m*Se,s[3]=w*A+M*v+x*V+k*G,s[7]=w*C+M*D+x*q+k*$,s[11]=w*L+M*U+x*H+k*ne,s[15]=w*S+M*I+x*Z+k*Se,this}multiplyScalar(e){let i=this.elements;return i[0]*=e,i[4]*=e,i[8]*=e,i[12]*=e,i[1]*=e,i[5]*=e,i[9]*=e,i[13]*=e,i[2]*=e,i[6]*=e,i[10]*=e,i[14]*=e,i[3]*=e,i[7]*=e,i[11]*=e,i[15]*=e,this}determinant(){let e=this.elements,i=e[0],r=e[4],n=e[8],s=e[12],o=e[1],a=e[5],l=e[9],c=e[13],f=e[2],h=e[6],u=e[10],p=e[14],d=e[3],y=e[7],g=e[11],m=e[15];return d*(+s*l*h-n*c*h-s*a*u+r*c*u+n*a*p-r*l*p)+y*(+i*l*p-i*c*u+s*o*u-n*o*p+n*c*f-s*l*f)+g*(+i*c*h-i*a*p-s*o*h+r*o*p+s*a*f-r*c*f)+m*(-n*a*f-i*l*h+i*a*u+n*o*h-r*o*u+r*l*f)}transpose(){let e=this.elements,i;return i=e[1],e[1]=e[4],e[4]=i,i=e[2],e[2]=e[8],e[8]=i,i=e[6],e[6]=e[9],e[9]=i,i=e[3],e[3]=e[12],e[12]=i,i=e[7],e[7]=e[13],e[13]=i,i=e[11],e[11]=e[14],e[14]=i,this}setPosition(e,i,r){let n=this.elements;return e.isVector3?(n[12]=e.x,n[13]=e.y,n[14]=e.z):(n[12]=e,n[13]=i,n[14]=r),this}invert(){let e=this.elements,i=e[0],r=e[1],n=e[2],s=e[3],o=e[4],a=e[5],l=e[6],c=e[7],f=e[8],h=e[9],u=e[10],p=e[11],d=e[12],y=e[13],g=e[14],m=e[15],w=h*g*c-y*u*c+y*l*p-a*g*p-h*l*m+a*u*m,M=d*u*c-f*g*c-d*l*p+o*g*p+f*l*m-o*u*m,x=f*y*c-d*h*c+d*a*p-o*y*p-f*a*m+o*h*m,k=d*h*l-f*y*l-d*a*u+o*y*u+f*a*g-o*h*g,A=i*w+r*M+n*x+s*k;if(A===0)return this.set(0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0);let C=1/A;return e[0]=w*C,e[1]=(y*u*s-h*g*s-y*n*p+r*g*p+h*n*m-r*u*m)*C,e[2]=(a*g*s-y*l*s+y*n*c-r*g*c-a*n*m+r*l*m)*C,e[3]=(h*l*s-a*u*s-h*n*c+r*u*c+a*n*p-r*l*p)*C,e[4]=M*C,e[5]=(f*g*s-d*u*s+d*n*p-i*g*p-f*n*m+i*u*m)*C,e[6]=(d*l*s-o*g*s-d*n*c+i*g*c+o*n*m-i*l*m)*C,e[7]=(o*u*s-f*l*s+f*n*c-i*u*c-o*n*p+i*l*p)*C,e[8]=x*C,e[9]=(d*h*s-f*y*s-d*r*p+i*y*p+f*r*m-i*h*m)*C,e[10]=(o*y*s-d*a*s+d*r*c-i*y*c-o*r*m+i*a*m)*C,e[11]=(f*a*s-o*h*s-f*r*c+i*h*c+o*r*p-i*a*p)*C,e[12]=k*C,e[13]=(f*y*n-d*h*n+d*r*u-i*y*u-f*r*g+i*h*g)*C,e[14]=(d*a*n-o*y*n-d*r*l+i*y*l+o*r*g-i*a*g)*C,e[15]=(o*h*n-f*a*n+f*r*l-i*h*l-o*r*u+i*a*u)*C,this}scale(e){let i=this.elements,r=e.x,n=e.y,s=e.z;return i[0]*=r,i[4]*=n,i[8]*=s,i[1]*=r,i[5]*=n,i[9]*=s,i[2]*=r,i[6]*=n,i[10]*=s,i[3]*=r,i[7]*=n,i[11]*=s,this}getMaxScaleOnAxis(){let e=this.elements,i=e[0]*e[0]+e[1]*e[1]+e[2]*e[2],r=e[4]*e[4]+e[5]*e[5]+e[6]*e[6],n=e[8]*e[8]+e[9]*e[9]+e[10]*e[10];retu
