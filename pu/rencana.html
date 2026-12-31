@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koordinasi Penalaran Umum – SMA ABBS Surakarta</title>
+<meta name="claude:search" content="Halaman presentasi hasil koordinasi pengajar Penalaran Umum SMA ABBS Surakarta. Satu layar 16:9 berisi jadwal mengajar enam pekan, tenggat bahan ajar, pembagian materi pengenalan, dan tim pengajar.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaff;--ink:#2b2257;--card:#fff;--teal:#d5f3ee;--sun:#ffe9ad;--coral:#ff6f61;--mint:#14a89a;--back:#221b45}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--back:#0f0c22}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--back)}
+#s{position:absolute;left:50%;top:50%;width:1600px;height:900px;padding:44px 56px;background:var(--bg);color:var(--ink);font:500 21px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15}
+header{height:120px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid var(--sun)}
+h1{font-size:64px}header p{text-align:right;font-weight:700;font-size:24px}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;height:290px}
+.wk{display:flex;flex-direction:column;gap:8px}
+.wk h3{background:var(--ink);color:#fff;border-radius:40px;text-align:center;padding:8px;font-size:24px}
+.a,.b{flex:1;border-radius:18px;padding:16px 8px;text-align:center;font-weight:700}
+.a{background:var(--teal)}.b{background:var(--sun)}
+small{display:block;font-size:16px;font-weight:500;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:20px;height:260px}
+.box{background:var(--card);border-radius:24px;padding:22px 28px;border:2px solid #e8e4f7;border-top:10px solid var(--mint)}
+.box:nth-child(2){border-top-color:var(--coral)}.box:nth-child(3){border-top-color:var(--ink)}
+h2{font-size:29px;margin-bottom:12px}ul{padding-left:22px;line-height:1.8}.box p{margin-bottom:12px}
+footer{height:70px;display:flex;align-items:center;gap:12px}
+footer b{font:700 26px Fraunces,Georgia,serif;margin-right:auto}
+footer span{border:2px solid var(--coral);background:var(--card);border-radius:40px;padding:9px 24px;font-weight:700}
+</style>
+</head>
+<body>
+<main id="s" title="Klik dua kali untuk layar penuh">
+<header><h1>Penalaran Umum</h1><p>SMA ABBS Surakarta<br>Hasil koordinasi pengajar</p></header>
+<div class="tl"><div class="wk"><h3>Pekan 0</h3><div class="a"><small>Diajarkan</small>Persiapan</div><div class="b"><small>Tenggat</small>Bahan pengenalan</div></div><div class="wk"><h3>Pekan 1</h3><div class="a"><small>Diajarkan</small>Pengenalan materi</div><div class="b"><small>Tenggat</small>Paket 1 & 2</div></div><div class="wk"><h3>Pekan 2</h3><div class="a"><small>Diajarkan</small>Paket 1 & 2</div><div class="b"><small>Tenggat</small>Paket 3 & 4</div></div><div class="wk"><h3>Pekan 3</h3><div class="a"><small>Diajarkan</small>Paket 3 & 4</div><div class="b"><small>Tenggat</small>Paket 5 & 6</div></div><div class="wk"><h3>Pekan 4</h3><div class="a"><small>Diajarkan</small>Paket 5 & 6</div><div class="b"><small>Tenggat</small>Paket 7 & 8</div></div><div class="wk"><h3>Pekan 5</h3><div class="a"><small>Diajarkan</small>Paket 7 & 8</div><div class="b"><small>Tenggat</small>Paket 9 & 10</div></div><div class="wk"><h3>Pekan 6</h3><div class="a"><small>Diajarkan</small>Paket 9 & 10</div><div class="b"><small>Tenggat</small>Semua selesai</div></div></div>
+<div class="row">
+<div class="box"><h2>Pengenalan: guru 1</h2><ul><li>Pola bilangan</li><li>Berhitung sederhana</li><li>Analisis data sederhana</li></ul></div>
+<div class="box"><h2>Pengenalan: guru 2</h2><ul><li>Kesesuaian pernyataan</li><li>Logika matematika</li><li>Pemodelan matematika</li></ul></div>
+<div class="box"><h2>Kesepakatan paket soal</h2><p>Sumber soal dari Ruangguru.</p><p>Dikompilasi guru sesuai daftar penugasan.</p><p>Selesai satu pekan sebelum diajarkan.</p></div>
+</div>
+<footer><b>Tim pengajar</b><span>Mr Alfi</span><span>Mr Azhar</span><span>Ms Rini</span><span>Ms Salma</span><span>Ms Rahma</span><span>Ms Vian</span></footer>
+</main>
+<script>
+const s=document.getElementById('s');
+function fit(){s.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1600,innerHeight/900)})`}
+addEventListener('resize',fit);fit();
+s.ondblclick=()=>{const d=document;d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.()?.catch(()=>{})};
+</script>
+</body>
+</html>
